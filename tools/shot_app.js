@@ -2,7 +2,7 @@
 const {chromium}=require(process.env.HOME+'/.dev-browser/node_modules/playwright-core');
 const U=process.argv[2]||'http://localhost:8831/app/';
 (async()=>{const b=await chromium.launch({channel:'chrome'});let bad=0;require('fs').mkdirSync('shots/app',{recursive:true});
-for(const tab of ['news','map','plan','area','set'])for(const [w,h,tag] of [[1440,900,'pc'],[390,844,'sp']]){
+for(const tab of ['news','map','plan','cal','area','set'])for(const [w,h,tag] of [[1440,900,'pc'],[390,844,'sp']]){
  const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:2});const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.goto(U+'#'+tab);await p.waitForTimeout(800);await p.evaluate(()=>document.querySelectorAll('img').forEach(i=>i.loading='eager'));await p.waitForTimeout(2500);
  await p.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=600){scrollTo(0,y);await new Promise(r=>setTimeout(r,120))}scrollTo(0,0)});await p.waitForTimeout(800);

@@ -54,18 +54,6 @@
    "photo": "img/kogane.jpg",
    "photo_credit": "写真: 黄金湯 公式サイト（館内フロント。サウナ室の写真は公式に無し）",
    "photo_src": "https://storage.googleapis.com/studio-design-asset-files/projects/YPqrxXwkW5/s-1654x1127_v-fms_webp_90ec2178-059c-4c95-ad7f-8f86387e2933.jpg",
-   "news": [
-    {
-     "date": "2026-11-30",
-     "title": "【東京店12月薬湯予定表】定休日14日",
-     "url": "https://koganeyu.com/posts/20261130_01"
-    },
-    {
-     "date": "2026-11-28",
-     "title": "J-WAVE『JUST A LITTLE LOVIN'』にて黄金湯 東京店が紹介されました",
-     "url": "https://koganeyu.com/news"
-    }
-   ],
    "near": [],
    "region": "東"
   },
@@ -100,18 +88,6 @@
    "photo": "img/edoyu.jpg",
    "photo_credit": "写真: 両国湯屋 江戸遊 公式サイト",
    "photo_src": "https://www.edoyu.com/ryougoku/wp-content/themes/edoyu/ryougoku/assets/images/facility/sauna_image_01_01.jpg",
-   "news": [
-    {
-     "date": "2026-10-23",
-     "title": "お食事処営業休止のお知らせ（10/23〜11/3）",
-     "url": "https://www.edoyu.com/ryougoku/news/"
-    },
-    {
-     "date": "2026-10-03",
-     "title": "休館日のご案内（10/20〜10/22）",
-     "url": "https://www.edoyu.com/ryougoku/news/"
-    }
-   ],
    "near": [
     {
      "name": "江戸蕎麦 ほそ川",
@@ -168,18 +144,6 @@
    "photo": "img/hokuo.jpg",
    "photo_credit": "写真: サウナ&カプセルホテル北欧 公式サイト",
    "photo_src": "https://cdn.r-corona.jp/prd.jln.r-corona.jp/assets/site_files/je4nhdf4/246264/z248.jpg",
-   "news": [
-    {
-     "date": "2026-01-03",
-     "title": "レストラン営業時間変更",
-     "url": "https://www.saunahokuou.com/news/215846"
-    },
-    {
-     "date": "2025-05-29",
-     "title": "北欧特製レトルトカレー新発売！",
-     "url": "https://www.saunahokuou.com/news/208783"
-    }
-   ],
    "near": [
     {
      "name": "一蘭 上野山下口店",
@@ -236,18 +200,6 @@
    "photo": "img/center.jpg",
    "photo_credit": "写真: サウナセンター 公式サイト",
    "photo_src": "https://www.sauna-center.jp/img/store_sauna-center/floor-guide/floor-guide_6f-04.jpg",
-   "news": [
-    {
-     "date": "2026-05",
-     "title": "6月10日レディースデーの受付開始",
-     "url": "https://www.sauna-center.jp/sauna-center.html"
-    },
-    {
-     "date": "2026-03",
-     "title": "お得な宿泊割引キャンペーン（3/9〜4/9）",
-     "url": "https://www.sauna-center.jp/sauna-center.html"
-    }
-   ],
    "near": [
     {
      "name": "ラーメン長山",
@@ -304,18 +256,6 @@
    "photo": "img/karumaru.jpg",
    "photo_credit": "写真: かるまる池袋 公式サイト",
    "photo_src": "https://karumaru.jp/ikebukuro/img/spa/obj-sauna-01.jpg",
-   "news": [
-    {
-     "date": "2026-09-30",
-     "title": "個人情報漏洩に関するお知らせ（予約管理システム提供元の不正アクセス）",
-     "url": "https://karumaru.jp/ikebukuro/media.html"
-    },
-    {
-     "date": "2026-01-08",
-     "title": "youtube「土佐兄弟青春チャンネル」でかるまるをご紹介頂きました",
-     "url": "https://karumaru.jp/ikebukuro/media.html"
-    }
-   ],
    "near": [
     {
      "name": "ラーメン・餃子・定食 小次郎 池袋店",
@@ -372,18 +312,6 @@
    "photo": "img/kairyo.jpg",
    "photo_credit": "写真: 改良湯 公式サイト",
    "photo_src": "https://kairyou-yu.com/wp-content/uploads/2019/02/spa1.jpg",
-   "news": [
-    {
-     "date": "2026-11-30",
-     "title": "センテラの湯 12月6日まで！",
-     "url": "https://kairyou-yu.com/blog/%e3%82%bb%e3%83%b3%e3%83%86%e3%83%a9%e3%81%ae%e6%b9%af%e3%80%8012%e6%9c%886%e6%97%a5%e3%81%be%e3%81%a7%ef%bc%81/"
-    },
-    {
-     "date": "2026-08-10",
-     "title": "8月14日(金)入浴剤変更のお知らせ",
-     "url": "https://kairyou-yu.com/information/8%e6%9c%8814%e6%97%a5%e9%87%91%e5%85%a5%e6%b5%b4%e5%89%a4%e5%a4%89%e6%9b%b4%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/"
-    }
-   ],
    "near": [],
    "region": "南"
   },
@@ -417,18 +345,6 @@
    "photo": "img/saunas.jpg",
    "photo_credit": "写真: 渋谷SAUNAS 公式サイト",
    "photo_src": "https://saunas-saunas.com/shibuya/wp-content/themes/saunas-shibuya/assets/img/home/HomeSlideslide--02.jpg",
-   "news": [
-    {
-     "date": "2026-11-22",
-     "title": "11/24(火)休館日のお知らせ",
-     "url": "https://saunas-saunas.com/shibuya/news/382/"
-    },
-    {
-     "date": "2026-10-23",
-     "title": "10/24(土)『SOUND RETREAT DAY』開催",
-     "url": "https://saunas-saunas.com/shibuya/news/366/"
-    }
-   ],
    "near": [
     {
      "name": "中華ソバ 櫻坂",
@@ -486,18 +402,6 @@
    "photo": "img/bunka.jpg",
    "photo_credit": "写真: 文化浴泉 公式サイト",
    "photo_src": "https://bunkayokusen.com/assets/top_4.jpg",
-   "news": [
-    {
-     "date": "2026-09-01",
-     "title": "9月のお知らせ",
-     "url": "https://bunkayokusen.com/#news"
-    },
-    {
-     "date": "2026-08-25",
-     "title": "営業時間変更のお知らせ",
-     "url": "https://bunkayokusen.com/#news"
-    }
-   ],
    "near": [
     {
      "name": "万豚記 池尻大橋店",
@@ -519,6 +423,62 @@
      "walk": "徒歩約3分",
      "url": "https://tabelog.com/tokyo/A1317/A131705/13284171/",
      "note": "定休日は月曜（食べログ）"
+    }
+   ],
+   "region": "南"
+  },
+  {
+   "id": "oimachi",
+   "name": "おふろの王様 大井町店",
+   "short": "王様大井",
+   "area": "大井町",
+   "addr": "東京都品川区大井1-50-5（阪急大井町ガーデン内）",
+   "lat": 35.606041,
+   "lng": 139.734039,
+   "url": "https://www.ousama2603.com/ooimachi/",
+   "price": "入館（9:30〜翌2:00・最終受付翌1:00・タオルセット込）平日 大人¥1,500／土日祝 大人¥1,950・朝風呂（6:30〜8:30）平日¥1,050／土日祝¥1,250・岩盤浴 平日¥800・2:00以降の滞在は深夜料金¥2,600別途",
+   "hours": "9:30〜翌8:30（最終受付7:30）／1:00〜6:30は入館不可、2:00〜6:30は清掃のため入浴不可",
+   "closed": "年中無休（ただし2027年1月12日〜4月上旬はリニューアル休館予定）",
+   "sauna": "キングスサウナ（約98℃・サウナイキタイ記載。公式ページに温度の記載なし）",
+   "sauna_max": 98,
+   "water": "約15℃（サウナイキタイ記載。公式に温度の記載なし）",
+   "water_min": 15,
+   "outdoor": null,
+   "loyly": "プロジェクションマッピングのロウリュウ体験（岩盤浴「炎の間」）",
+   "gender": null,
+   "src": {
+    "price": "https://www.ousama2603.com/ooimachi/",
+    "hours": "https://www.ousama2603.com/ooimachi/",
+    "sauna": "https://sauna-ikitai.com/saunas/2031",
+    "water": "https://sauna-ikitai.com/saunas/2031",
+    "outdoor": null,
+    "loyly": "https://www.ousama2603.com/ooimachi/"
+   },
+   "checked": "2026-12-06",
+   "photo": "img/oimachi.jpg",
+   "photo_credit": "写真: おふろの王様 大井町店 公式サイト",
+   "photo_src": "https://www.ousama2603.com/ooimachi/ofuro/images/img_sauna1-3.webp",
+   "near": [
+    {
+     "name": "日高屋 阪急大井町ガーデン店",
+     "genre": "中華食堂",
+     "walk": "徒歩1分",
+     "url": "https://tabelog.com/tokyo/A1315/A131501/13127374/",
+     "note": "同じ阪急大井町ガーデン1階（大井1-50-5）。食べログ記載の営業時間は平日9:45〜翌2:30"
+    },
+    {
+     "name": "武蔵家 大井町店",
+     "genre": "家系ラーメン",
+     "walk": "徒歩3分",
+     "url": "https://tabelog.com/tokyo/A1315/A131501/13090508/",
+     "note": "東大井5-4-10。食べログ記載の営業時間 11:00〜翌2:00・予算〜¥999"
+    },
+    {
+     "name": "麺壱 吉兆",
+     "genre": "ラーメン",
+     "walk": "徒歩4分",
+     "url": "https://tabelog.com/tokyo/A1315/A131501/13134691/",
+     "note": "東大井5-6-6。水〜日営業・月火定休（食べログ記載）・7席ほどの店"
     }
    ],
    "region": "南"
@@ -554,7 +514,6 @@
    "photo": "img/matsumoto.jpg",
    "photo_credit": "写真: 松本湯 公式サイト",
    "photo_src": "https://matsumoto-yu.com/assets/sauna-men-455.jpg",
-   "news": [],
    "near": [],
    "region": "西"
   },
@@ -588,18 +547,6 @@
    "photo": "img/rooftop.jpg",
    "photo_credit": "写真: ROOFTOP 公式サイト",
    "photo_src": "https://rooftopsauna.jp/wp-content/uploads/slider_pc-2.jpg",
-   "news": [
-    {
-     "date": "2026-11-30",
-     "title": "12月イベントカレンダー公開！",
-     "url": "https://rooftopsauna.jp/news/4624"
-    },
-    {
-     "date": "2026-11-27",
-     "title": "5周年記念「特別回数券」100セット限定販売のお知らせ",
-     "url": "https://rooftopsauna.jp/news/4619"
-    }
-   ],
    "near": [
     {
      "name": "熊本ラーメン ひごもんず 西荻窪店",
@@ -656,13 +603,6 @@
    "photo": "img/marushin.jpg",
    "photo_credit": "写真: マルシンスパ 公式サイト",
    "photo_src": "https://marushinspa.jp/images/site/bg_hero_2.jpg",
-   "news": [
-    {
-     "date": "2026-10-17",
-     "title": "10月20日（火）より料金を改定します",
-     "url": "https://marushinspa.jp/news.html"
-    }
-   ],
    "near": [
     {
      "name": "長浜や 笹塚店",
@@ -720,18 +660,6 @@
    "photo": "img/spajapo.jpg",
    "photo_credit": "写真: スパジアムジャポン 公式サイト",
    "photo_src": "https://spajapo.com/fcms_image/5_3/2254a0cb35e7f4afeb26a829760361de.jpg",
-   "news": [
-    {
-     "date": "2026-11-30",
-     "title": "12月新メニューのご案内",
-     "url": "https://spajapo.com/news/"
-    },
-    {
-     "date": "2026-11-29",
-     "title": "12月イベントのご案内",
-     "url": "https://spajapo.com/news/"
-    }
-   ],
    "near": [
     {
      "name": "らーめん 虎たん",
@@ -780,18 +708,6 @@
    "photo": "img/skyspa.jpg",
    "photo_credit": "写真: スカイスパYOKOHAMA 公式サイト",
    "photo_src": "https://www.skyspa.co.jp/wp-content/uploads/2021/11/fbdb8691fea38fc6003359a35d7aef00.jpg",
-   "news": [
-    {
-     "date": "2026-12-02",
-     "title": "12/03＿男性メインサウナメンテナンスのご案内",
-     "url": "https://www.skyspa.co.jp/skyspa-news/44830/"
-    },
-    {
-     "date": "2026-11-02",
-     "title": "12/01＿料金改定のおしらせ",
-     "url": "https://www.skyspa.co.jp/skyspa-news/44473/"
-    }
-   ],
    "near": [
     {
      "name": "玉泉亭 横浜ポルタ店",
@@ -817,6 +733,62 @@
    ],
    "checked": "2026-12-06",
    "region": "浜"
+  }
+ ],
+ "seedNext": {
+  "id": "oimachi",
+  "date": "2026-12-07",
+  "time": "18:00",
+  "with": "めしあぴ"
+ },
+ "news": [
+  {
+   "date": "2026-09-18",
+   "kind": "新規開店",
+   "id": null,
+   "name": "門仲SAUNAS LO",
+   "title": "門前仲町にグランドオープン。男性3室・女性1室",
+   "url": "https://prtimes.jp/main/html/rd/p/000000018.000070556.html"
+  },
+  {
+   "date": "2026-07-28",
+   "kind": "リニューアル",
+   "id": null,
+   "name": "横浜天然温泉SPA EAS",
+   "title": "映像演出サウナ「SAUNA IMMERSIA」新設しグランドオープン",
+   "url": "https://prtimes.jp/main/html/rd/p/000000343.000070816.html"
+  },
+  {
+   "date": "2026-07-07",
+   "kind": "新規開店",
+   "id": null,
+   "name": "黄金湯 新宿",
+   "title": "東新宿の金沢浴場を改装し、サウナ付き銭湯として開業",
+   "url": "https://prtimes.jp/main/html/rd/p/000000011.000169331.html"
+  },
+  {
+   "date": "2026-07-06",
+   "kind": "新規開店",
+   "id": null,
+   "name": "サウナリゾート&スパ BlueOcean",
+   "title": "新横浜に体験型サウナリゾートがグランドオープン",
+   "url": "https://www.zaikei.co.jp/releases/3530876/"
+  },
+  {
+   "date": "2024-09",
+   "kind": "改装",
+   "id": "hokuo",
+   "name": "サウナ&カプセルホテル北欧",
+   "title": "第1サウナ室を全面改装（9/1〜9/20サウナ休止）",
+   "url": "https://www.saunahokuou.com/news/199472"
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "改装",
+   "id": "oimachi",
+   "name": "おふろの王様 大井町店",
+   "title": "2027年1月12日〜4月上旬にリニューアル休館",
+   "url": "https://www.ousama2603.com/news/697/"
   }
  ],
  "seedLog": [
