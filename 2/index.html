@@ -1,0 +1,58 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>案2 タイルの神殿 | ゲッターザウナ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23cfe9dc'/%3E%3Crect x='8' width='8' height='8' fill='%23fa4028'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#00063d;--co:#fa4028;--me:#5a003c;--fo:#103a00;--mi:#ffe8e2;--mt:#d3ecdf;--sk:#d6e6f5;--bt:#f5edc4;--sub:#4a4e6e;--SR:"DM Serif Display","Shippori Mincho B1",serif;--MJ:"Shippori Mincho B1",serif}
+*{box-sizing:border-box;margin:0}
+body{color:var(--ink);font:500 15px/1.65 "Zen Kaku Gothic New",sans-serif;background:#fbfaf7;
+ background-image:linear-gradient(#ebe6dc 1px,transparent 1px),linear-gradient(90deg,#ebe6dc 1px,transparent 1px);background-size:22px 22px}
+.w{max-width:1240px;margin:0 auto;padding:14px 12px 40px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;padding:10px 4px 16px}
+.logo{font:400 30px/1 var(--SR);letter-spacing:-.01em}.logo small{display:block;font:700 12px/1.6 "Zen Kaku Gothic New";letter-spacing:.24em;color:var(--sub)}
+.seal{width:58px;height:58px;border-radius:50%;background:var(--co);color:#fff;display:grid;place-items:center;text-align:center;font:800 12px/1.2 var(--MJ);transform:rotate(-8deg)}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.t{border-radius:6px;padding:16px;position:relative;overflow:hidden;background:#fff;
+ box-shadow:inset 0 0 0 1px rgba(0,6,61,.08),inset 0 -3px 0 rgba(0,6,61,.06)}
+.s2{grid-column:span 2}
+.k{font:700 12px/1 "Zen Kaku Gothic New";letter-spacing:.2em;color:var(--sub);margin-bottom:10px;display:block}
+.next{background:var(--mi)}.next h2{font:800 30px/1.25 var(--MJ);margin:4px 0 6px}
+.next .dt{font:400 46px/1 var(--SR);color:var(--co)}.next .dt small{font:700 15px "Zen Kaku Gothic New";color:var(--ink);margin-left:6px}
+.next p{font-size:13px;color:var(--sub)}
+.pill{display:inline-block;margin-top:12px;background:var(--ink);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:5px 14px}
+.next::after{content:"";position:absolute;right:-34px;bottom:-34px;width:84px;height:84px;background:
+ linear-gradient(#ffd1c6 0 0) 0 0/50% 50% no-repeat,linear-gradient(#fa4028 0 0) 100% 100%/50% 50% no-repeat,linear-gradient(#fff 0 0) 100% 0/50% 50% no-repeat;border-radius:6px;transform:rotate(45deg);opacity:.85}
+.num{background:var(--bt)}.num b{font:400 54px/1 var(--SR)}.num small{font-size:13px;font-weight:700}.num p{font-size:12px;color:var(--sub);font-weight:700}
+.rank{background:var(--me);color:#fff}.rank .k{color:#f3c9d9}.rank b{display:block;font:800 19px/1.35 var(--MJ)}.rank p{font-size:12px;margin-top:6px;color:#f3c9d9;font-weight:700}
+.map{background:var(--mt);padding:12px}.map .mp{border-radius:4px;overflow:hidden}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:700;margin-top:8px;padding:0 4px}
+h3{font:800 22px/1.3 var(--MJ);margin:22px 4px 10px;display:flex;align-items:baseline;gap:8px}h3 small{font:400 15px var(--SR);color:var(--co)}
+.c{background:#fff}.c.o{background:var(--sk)}.c.d{background:#f1efea}
+.c .ar{font-size:12px;font-weight:700;color:var(--sub)}.c h4{font:800 17px/1.35 var(--MJ);margin:2px 0 10px;min-height:46px}
+.tp{display:flex;gap:6px}.tp div{flex:1;border-radius:4px;padding:6px 8px;background:var(--mi)}.tp div+div{background:#cfe0f3}
+.tp small{display:block;font-size:12px;font-weight:700}.tp b{font:400 28px/1 var(--SR)}
+.sp{font-size:12px;margin-top:10px;line-height:1.8;color:var(--sub)}.sp b{color:var(--ink);font-weight:700}
+.badge{position:absolute;top:12px;right:12px;font:800 12px/1 var(--MJ);padding:5px 7px;border-radius:3px;background:var(--co);color:#fff}.badge.d{background:var(--fo)}.badge.u{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.wl{background:var(--sk)}.wl li{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px dashed rgba(0,6,61,.2)}.wl ul{padding:0}
+.wl li b{font:800 16px var(--MJ)}.wl li.o b{color:var(--co)}.wl li.o b::before{content:"神託 ";font-size:12px;background:var(--co);color:#fff;padding:2px 5px;border-radius:3px;vertical-align:2px;margin-right:4px}
+.wl span{font-size:12px;font-weight:700;color:var(--sub);white-space:nowrap}
+.lg{background:var(--bt)}.lg .e{padding:10px 0;border-bottom:1px dashed rgba(0,6,61,.2)}.lg .e b{font:800 16px var(--MJ)}.lg .e i{font:400 18px var(--SR);font-style:normal;color:var(--co);margin-right:8px}
+.lg .st{font-size:12px;font-weight:700}.lg .st span{color:var(--co)}.lg p{font-size:13px;color:var(--sub)}
+@media(min-width:960px){.w{padding:24px 32px 60px}.bento{grid-template-columns:repeat(4,1fr);gap:10px}.s2{grid-column:span 2}.r2{grid-row:span 2}
+ .next h2{font-size:40px}.next .dt{font-size:64px}.cards{grid-template-columns:repeat(4,1fr)}.logo{font-size:40px}}
+</style></head><body><div class="w" id="app"></div>
+<script src="../shared/data.js"></script><script>
+const {S,NEXT,LOG,by,todo,oracle,done,RANK,map,star,who}=GS,n=by(NEXT.id);
+const c=s=>`<article class="t c ${s.done?'d':s.oracle?'o':''}"><span class="badge ${s.done?'d':s.oracle?'':'u'}">${s.done?'巡礼済':s.oracle?'神託':'未踏'}</span><p class="ar">${s.area}</p><h4>${s.name}</h4>
+<div class="tp"><div><small>サウナ</small><b>${s.st}°</b></div><div><small>水風呂</small><b>${s.wt}°</b></div></div>
+<p class="sp"><b>${s.price}</b>・${s.hours}<br>外気浴 <b>${s.out}</b>・ロウリュ <b>${s.loyly}</b></p></article>`;
+document.getElementById('app').innerHTML=`<header class="top"><div class="logo">Göttersauna<small>ゲッターザウナ 神々のサウナ</small></div><div class="seal">神々の<br>浴場</div></header>
+<div class="bento"><section class="t next s2 r2"><span class="k">次の神託</span><p class="dt">12.14<small>(日) 13:00</small></p><h2>${n.name}</h2><p>${n.area}・集合 ${NEXT.meet}<br>サウナ ${n.st}° ／ 水風呂 ${n.wt}° ／ ロウリュ ${n.loyly}</p><span class="pill">あと ${NEXT.left} 日・${NEXT.yes.join('と')}</span></section>
+<div class="t num"><span class="k">巡礼済</span><b>${done.length}</b><small> 聖地</small><p>未踏 ${todo.length}</p></div>
+<div class="t rank"><span class="k">位階</span><b>${RANK.title}<br>${RANK.name}</b><p>次の位階まで ${RANK.next-RANK.n} 聖地</p></div>
+<section class="t map s2 r2"><span class="k" style="padding:4px 4px 0">聖地図</span><div class="mp">${map({land:'#f4fbf7',sea:'#b9dcf0',river:'#b9dcf0',grid:'#e2f1e9',done:'#103a00',todo:'#00063d',oracle:'#fa4028',label:'#00063d',halo:'#f4fbf7',font:'Zen Kaku Gothic New',seaText:'#4a6f8c'})}</div>
+<div class="leg"><span>● 巡礼済</span><span style="color:#fa4028">◆ 神託</span><span>○ 未踏</span></div></section>
+<section class="t wl s2"><span class="k">行きたい</span><ul>${todo.sort((a,b)=>b.oracle-a.oracle).map(s=>`<li class="${s.oracle?'o':''}"><b>${s.name}</b><span>${who(s)}が行きたい</span></li>`).join('')}</ul></section></div>
+<h3>サウナ札 <small>Cards</small></h3><div class="bento cards">${S.map(c).join('')}</div>
+<h3>巡礼記録 <small>Chronicle</small></h3><div class="bento"><section class="t lg s2" style="grid-column:1/-1">${LOG.map(l=>`<div class="e"><b><i>${l.date}</i>${by(l.id).name}</b><p class="st">ユウキ <span>${star(l.y)}</span>　めしあぴ <span>${star(l.m)}</span></p><p>${l.memo}</p></div>`).join('')}</section></div>`;
+</script></body></html>
