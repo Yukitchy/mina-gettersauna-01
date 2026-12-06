@@ -24,34 +24,61 @@ a{color:var(--bl)}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 48' preserveAspectRatio='none'%3E%3Cpath d='M0 24C50 4 100 4 150 24S250 44 300 24 350 4 400 24V48H0Z' fill='%23f6ecc8'/%3E%3C/svg%3E") 0 0/100% 100%}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .logo{font:800 22px/1 var(--O);letter-spacing:-.01em;color:#fff;text-decoration:none}.logo small{display:block;font:700 12px/1.6 "Zen Kaku Gothic New";letter-spacing:.2em;opacity:.85}
-.rk{background:var(--ye);color:var(--nv);border-radius:999px;font-size:12px;font-weight:900;padding:6px 12px;white-space:nowrap}
 .pcnav{display:none}
-.nx{margin-top:26px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+.nx{margin-top:26px}
 .nx .k{font-size:12px;font-weight:900;letter-spacing:.2em;opacity:.9}.nx h1{font:900 30px/1.25 "Zen Kaku Gothic New";margin:6px 0;word-break:keep-all;overflow-wrap:anywhere}
 .nx p{font-size:14px;opacity:.92}.nx .dt{font:800 20px/1.3 var(--O);opacity:1}
-.cd{width:92px;height:92px;border-radius:50%;background:var(--ye);color:var(--nv);display:grid;place-content:center;text-align:center;font-size:12px;font-weight:900;line-height:1.2}.cd b{font:800 38px/1 var(--O);display:block}
 .nx .go{display:inline-block;margin-top:12px;background:#fff;color:var(--bl);border-radius:999px;padding:8px 16px;font-weight:900;font-size:14px}
 /* layout */
 main{padding:8px 16px calc(var(--nav) + 40px + env(safe-area-inset-bottom))}
 section[data-tab]{display:none}section[data-tab].on{display:block}
 h2{font:900 24px/1.25 "Zen Kaku Gothic New";margin:26px 0 4px}h2+p.lead{font-size:13px;color:var(--vi);margin-bottom:14px}
 h3.sub{font:900 17px/1.3 "Zen Kaku Gothic New";margin:22px 0 10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .box{background:var(--ow);border-radius:22px;padding:16px 18px}
 .chipsel{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .chipsel button{background:var(--ow);border-radius:999px;padding:8px 14px;font-weight:900;font-size:14px}
 .chipsel button[aria-pressed=true]{background:var(--nv);color:#fff}
-/* map */
-#map.far .pin:not(.sel) span{display:none}
-.leaflet-tile-pane{filter:saturate(.35) sepia(.15) brightness(1.03)}
-#map{height:56vh;min-height:340px;border-radius:22px;overflow:hidden;background:var(--ow);z-index:0}
+/* map（SGJ式の全画面） */
+body.mapmode{overflow:hidden}
+body.mapmode .nx,body.mapmode .hero::after{display:none}
+body.mapmode .hero{padding-bottom:14px}
+body.mapmode main{padding:0}
+.mstage{position:fixed;left:0;right:0;top:var(--hh,64px);bottom:var(--bh,72px);z-index:1;background:#e8e8e4}
+#map{position:absolute;inset:0;z-index:0;background:inherit}
 .leaflet-container{font-family:"Zen Kaku Gothic New",sans-serif}
+.leaflet-control-attribution{font-size:12px!important}
+.mstage .chipsel{position:absolute;z-index:500;left:0;right:0;top:10px;margin:0;padding:0 12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.mstage .chipsel::-webkit-scrollbar{display:none}
+.mstage .chipsel button{flex:none;background:#fff;box-shadow:0 2px 8px rgba(0,15,46,.2)}
+.mstage .chipsel button[aria-pressed=true]{background:var(--nv)}
+#map.far .pin:not(.sel) span{display:none}
 .pin{display:grid;place-items:center}
-.pin i{display:block;width:16px;height:16px;border-radius:50%;background:var(--ow);border:3px solid var(--nv)}
+.pin i{display:block;width:16px;height:16px;border-radius:50%;background:var(--ow);border:3px solid var(--nv);transition:transform .2s}
+#map.dk .pin:not(.d) i{box-shadow:0 0 0 2px #fff}#map.dk .pin.sel i{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ye)}
 .pin.d i{background:var(--bl);border-color:#fff;box-shadow:0 0 0 2px var(--bl)}
 .pin.o i{width:18px;height:18px;border-radius:3px;transform:rotate(45deg);background:var(--ye);border:3px solid var(--nv)}
-.pin.sel i{outline:3px solid var(--bl);outline-offset:3px}
+.pin.sel i{transform:scale(1.45);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--nv)}.pin.o.sel i{transform:rotate(45deg) scale(1.45)}
 .pin span{position:absolute;left:24px;top:0;white-space:nowrap;font-size:12px;font-weight:900;color:var(--nv);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
-.leg{display:flex;gap:14px;font-size:12px;font-weight:700;padding:10px 4px 0;flex-wrap:wrap}
+.pin.sel span{left:28px;font-size:14px}
+.mcr{position:absolute;z-index:600;left:0;right:0;bottom:12px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 7%;scrollbar-width:none}
+.mcr::-webkit-scrollbar{display:none}
+.mc{flex:none;width:86%;scroll-snap-align:center;display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:10px 14px 10px 10px;text-align:left;box-shadow:0 4px 18px rgba(0,15,46,.22);transition:box-shadow .2s}
+.mc>span{min-width:0}
+.mc.on{box-shadow:0 0 0 3px var(--nv),0 4px 18px rgba(0,15,46,.22)}
+.mc img,.mc .ni{width:84px;height:84px;border-radius:12px;object-fit:cover;background:#dfe6f2;display:block}
+.mc .ar{font-size:12px;font-weight:700;color:var(--vi);display:flex;gap:6px;align-items:center}
+.mc .tg{font-size:12px;font-weight:900;border-radius:999px;padding:0 8px;background:var(--cr);color:var(--nv)}
+.mc .tg.d{background:var(--bl);color:#fff}.mc .tg.o{background:var(--ye)}.mc .tg.n{background:var(--nv);color:#fff}
+.mc b{display:block;font-size:17px;font-weight:900;line-height:1.3;margin:2px 0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc .tp{display:flex;gap:14px;font-size:12px;font-weight:700;color:var(--vi);align-items:baseline}
+.mc .tp em{font:800 20px/1 var(--O);font-style:normal;color:var(--nv);margin-left:3px}.mc .tp .w em{color:var(--bl)}
+.msh{position:absolute;inset:0;z-index:900;background:rgba(0,15,46,.35);display:none}
+.msh.on{display:block}
+.msh .in{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow:auto;background:var(--cr);border-radius:22px 22px 0 0;padding:12px 12px 16px;animation:up .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(30%)}}
+@media(prefers-reduced-motion:reduce){.msh .in{animation:none}}
+.msx{display:block;margin:0 0 10px auto;width:40px;height:40px;border-radius:50%;background:var(--ow);font:800 20px/1 var(--O)}
 /* card */
 .cards{display:grid;gap:14px}
 .c{position:relative;background:var(--ow);border-radius:22px;overflow:hidden}
@@ -161,11 +188,14 @@ textarea.inp{width:100%;height:90px;font:500 13px/1.4 ui-monospace,monospace}
  .pcnav button[aria-current=page]{background:#fff;color:var(--bl);opacity:1}
  .pcnav button.mid{background:var(--ye);color:var(--nv);opacity:1}
  .pcnav button.mid[aria-current=page]{box-shadow:0 0 0 3px #fff}
- .nx{max-width:760px}.nx h1{font-size:48px}.cd{width:126px;height:126px}.cd b{font-size:54px}
+ .nx{max-width:760px}.nx h1{font-size:48px}
  main{max-width:1180px;margin:0 auto;padding:0 40px 80px}
+ body.mapmode .hero{padding-bottom:18px}
+ .mc{width:340px}.mcr{padding:0 24px;scroll-snap-type:none}
+ .msh{background:none;pointer-events:none}
+ .msh .in{pointer-events:auto;left:auto;right:24px;top:70px;bottom:auto;width:420px;max-height:calc(100% - 200px);border-radius:22px;box-shadow:0 12px 40px rgba(0,15,46,.3);animation:none}
  .split{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:start}
  .split .side{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding-bottom:8px}
- #map{height:calc(100vh - 140px);min-height:520px}
  .cards.grid{grid-template-columns:repeat(3,1fr)}.cards.g2{grid-template-columns:repeat(2,1fr)}
  .plan{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
  .feed{grid-template-columns:1fr 1fr}
@@ -176,15 +206,12 @@ textarea.inp{width:100%;height:90px;font:500 13px/1.4 ui-monospace,monospace}
 }
 </style></head><body>
 <header class="hero"><div class="in">
- <div class="top"><a class="logo" href="#news">Göttersauna<small>ゲッターザウナ</small></a><nav class="pcnav" id="pcnav"></nav><span class="tr"><span class="rk" id="rk"></span><button class="gear" id="gear" data-go="set" aria-label="設定"></button></span></div>
+ <div class="top"><a class="logo" href="#news">Göttersauna<small>ゲッターザウナ</small></a><nav class="pcnav" id="pcnav"></nav><span class="tr"><button class="gear" id="gear" data-go="set" aria-label="設定"></button></span></div>
  <div class="nx" id="nx"></div>
 </div></header>
 <main>
  <section data-tab="news"><h2>神殿の新着</h2><p class="lead">リニューアル・新規開店・閉店・移転・大規模改装だけを載せる。細かいお知らせは各施設の公式で。</p><div class="feed" id="feed"></div></section>
- <section data-tab="map"><div class="split"><div><h2>聖泉マップ</h2><p class="lead">巡礼済みは青、2人の神託は黄の菱形、未踏は白丸。拡大すると名前が出る。</p>
-  <div class="chipsel" id="mf"></div><div id="map"></div>
-  <div class="leg"><span style="color:#0067e5">● 巡礼済 <b id="lgd"></b></span><span style="color:#8a6d00">◆ 神託 <b id="lgo"></b></span><span>○ 未踏 <b id="lgt"></b></span></div></div>
-  <div class="side"><h2 id="mlh">聖泉カード</h2><p class="lead" id="mll">ピンを押すとここにカードが出る。</p><div class="cards" id="mcards"></div></div></div></section>
+ <section data-tab="map"><h2 class="vh">聖泉マップ</h2><div class="mstage" id="mstage"><div id="map"></div><div class="chipsel" id="mf"></div><div class="mcr" id="mcr"></div><div class="msh" id="msh"><div class="in" id="mshi"></div></div></div></section>
  <section data-tab="plan"><h2>日程調整</h2><p class="lead">候補日とサウナに2人で○△×を付けて、次回サ活を決める。</p><div class="plan"><div id="plan1"></div><div id="plan2"></div></div></section>
  <section data-tab="cal"><div class="split"><div><h2>サ活カレンダー</h2><p class="lead">行ったサ活と、これからの予定。日にちを押すと詳細。</p><div class="cal" id="calv"></div>
   <div class="cleg"><span class="ev e-log">巡礼済</span><span class="ev e-next">次回サ活</span><span class="ev e-cand">候補日</span></div></div>
@@ -218,17 +245,13 @@ const oracle=s=>st.want.y.includes(s.id)&&st.want.m.includes(s.id);
 const stars=n=>'★'.repeat(n||0)+'☆'.repeat(5-(n||0));
 const fmtD=d=>{if(!d)return'';const t=new Date(d+'T00:00:00');return`${t.getMonth()+1}月${t.getDate()}日（${'日月火水木金土'[t.getDay()]}）`};
 const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
-const RANKS=[[0,'見習いの蒸気'],[3,'蒸気の巡礼者'],[5,'水風呂の司祭'],[8,'灼熱の枢機卿'],[13,'ととのいの教皇']];
 
 /* ---------- hero ---------- */
 function hero(){
- const n=new Set(st.log.map(l=>l.id)).size;let r=RANKS[0],nx=RANKS[1];
- RANKS.forEach((x,i)=>{if(n>=x[0]){r=x;nx=RANKS[i+1]}});
- $('#rk').textContent=`${r[1]} ${n}${nx?'/'+nx[0]:''}`;
  const N=st.next;
  if(N&&N.date&&new Date(N.date+'T23:59')>=today()){
-  const s=by(N.id),left=Math.round((new Date(N.date+'T00:00')-today())/864e5);
-  $('#nx').innerHTML=`<div><p class="k">次の神託</p><h1>${esc(s?s.name:'サウナ未定')}</h1><p class="dt">${fmtD(N.date)}${N.time?' '+esc(N.time):''}</p><p>${N.with?esc(N.with)+'と・':''}${s?esc(s.area):''}${N.meet?'・集合 '+esc(N.meet):''}</p></div><div class="cd">${left?'あと<b>'+left+'</b>日':'<b>今日</b>'}</div>`;
+  const s=by(N.id);
+  $('#nx').innerHTML=`<div><p class="k">次の神託</p><h1>${esc(s?s.name:'サウナ未定')}</h1><p class="dt">${fmtD(N.date)}${N.time?' '+esc(N.time):''}</p><p>${N.with?esc(N.with)+'と・':''}${s?esc(s.area):''}${N.meet?'・集合 '+esc(N.meet):''}</p></div>`;
  }else{
   $('#nx').innerHTML=`<div><p class="k">次の神託</p><h1>まだ降りていない</h1><p>次回サ活は未定。2人で候補を出し合う。</p><button class="go" data-go="plan">日程調整を開く</button></div>`;
  }
@@ -238,7 +261,7 @@ function v(x){return x==null||x===''?'<dd class="na">未確認</dd>':`<dd>${esc(
 function card(s){
  const d=done(s.id),o=oracle(s),last=st.log.filter(l=>l.id===s.id).map(l=>l.date).sort().pop();
  return`<article class="c ${d?'d':o?'o':''}" id="c-${s.id}">
- <div class="ph">${s.photo?`<img src="${esc(s.photo)}" alt="${esc(s.name)}" loading="lazy">`:''}<span class="st">${d?'巡礼済 '+esc(last.slice(5).replace('-','/')):st.next?.id===s.id&&st.next.date?'次回 '+esc(st.next.date.slice(5).replace('-','/')):o?'神託':'未踏'}</span>${s.photo?`<span class="cr">${s.photo_src?`<a href="${esc(s.photo_src)}" target="_blank" rel="noopener">${esc(s.photo_credit||'写真: 公式サイト')}</a>`:esc(s.photo_credit||'')}</span>`:''}</div>
+ <div class="ph">${s.photo?`<img src="${esc(s.photo)}" alt="${esc(s.name)}" loading="lazy">`:''}<span class="st">${d?'巡礼済 '+esc(last.slice(5).replace('-','/')):esc(stat(s)[1])}</span>${s.photo?`<span class="cr">${s.photo_src?`<a href="${esc(s.photo_src)}" target="_blank" rel="noopener">${esc(s.photo_credit||'写真: 公式サイト')}</a>`:esc(s.photo_credit||'')}</span>`:''}</div>
  <div class="cb"><div class="h"><div><p class="ar">${esc(s.area)}</p><h3>${esc(s.name)}</h3></div>${s.water_min!=null?`<p class="wt">${s.water_min}°<small>水風呂</small></p>`:''}</div>
  <dl class="sp"><dt>料金</dt>${v(s.price)}<dt>営業時間</dt>${v(s.hours+(s.closed?'（'+s.closed+'）':''))}<dt>サウナ</dt>${v(s.sauna)}<dt>水風呂</dt>${v(s.water)}<dt>外気浴</dt>${v(s.outdoor)}<dt>ロウリュ</dt>${v(s.loyly)}</dl>
  <div class="act">${['y','m'].map(p=>`<button class="want" data-want="${p}:${s.id}" aria-pressed="${st.want[p].includes(s.id)}">${WHO[p]} 行きたい</button>`).join('')}${s.url?`<a class="offi" href="${esc(s.url)}" target="_blank" rel="noopener">公式サイト</a>`:''}</div>
@@ -252,31 +275,53 @@ function news(){
  +`<div class="fi" style="grid-template-columns:1fr"><div><span class="d">${esc(D.checked)}</span><b>全${S.length}施設の料金・温度・営業時間を公式サイトで確認</b><small>確認できなかった項目は「未確認」と表示</small></div></div>`;
 }
 /* ---------- map ---------- */
+// 地図の見た目。5案ボード（/tiles/）は ?tile=N で切り替える。ユウキが番号を選んだら TILE_DEFAULT を変える
+const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/',GSI='https://cyberjapandata.gsi.go.jp/xyz/';
+const TILES={
+ 1:{l:[ESRI+'Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',ESRI+'Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}'],a:'Tiles &copy; Esri',z:16,bg:'#e8e8e4'},
+ 2:{l:[ESRI+'Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',ESRI+'Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}'],a:'Tiles &copy; Esri',z:16,bg:'#262626',dk:1},
+ 3:{l:[GSI+'pale/{z}/{x}/{y}.png'],a:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">地理院タイル</a>',z:18,bg:'#efe4cc',f:'grayscale(1) sepia(.6) contrast(.88) brightness(1.04)'},
+ 4:{l:[GSI+'pale/{z}/{x}/{y}.png'],a:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">地理院タイル</a>',z:18,bg:'#dde9f7',f:'grayscale(1) sepia(1) hue-rotate(178deg) saturate(1.6) brightness(1.04) contrast(.92)'},
+ 5:{l:[ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}',ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],a:'Tiles &copy; Esri',z:18,bg:'#3a4a3a',dk:1}};
+const TILE_DEFAULT=1,TILE=TILES[new URLSearchParams(location.search).get('tile')]||TILES[TILE_DEFAULT];
+function stat(s){return done(s.id)?['d','巡礼済']:st.next?.id===s.id&&st.next.date?['n','次回 '+st.next.date.slice(5).replace('-','/')]:oracle(s)?['o','神託']:['','未踏']}
+const zbase=s=>done(s.id)?0:oracle(s)?200:100;
 function pinIcon(s){const c=done(s.id)?'d':oracle(s)?'o':'';return L.divIcon({className:'',html:`<div class="pin ${c} ${sel===s.id?'sel':''}"><i></i><span>${esc(s.short||s.name)}</span></div>`,iconSize:[22,22],iconAnchor:[11,11]})}
 function mapInit(){
  if(map||typeof L==='undefined')return;
- map=L.map('map',{scrollWheelZoom:false,zoomControl:true}).setView([35.69,139.72],11);
- L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+ map=L.map('map',{zoomControl:false,attributionControl:true}).setView([35.69,139.72],11);
+ $('#mstage').style.background=TILE.bg;
+ TILE.l.forEach(u=>L.tileLayer(u,{maxZoom:18,maxNativeZoom:TILE.z,attribution:TILE.a}).addTo(map));
+ $('#map').classList.toggle('dk',!!TILE.dk);
+ if(TILE.f)map.getPane('tilePane').style.filter=TILE.f;
  const zl=()=>$('#map').classList.toggle('far',map.getZoom()<13);map.on('zoomend',zl);zl();
- drawPins();
+ drawPins(true);
 }
 function vis(s){return mfilter==='all'||(mfilter==='todo'&&!done(s.id))||(mfilter==='oracle'&&oracle(s)&&!done(s.id))||(mfilter==='done'&&done(s.id))}
-function drawPins(){
+const mlist=()=>S.filter(s=>s.lat&&vis(s)).sort((a,b)=>a.lng-b.lng); // 西→東に並べて、スワイプで地図を横に旅する
+function drawPins(fit){
  if(!map)return;Object.values(markers).forEach(m=>m.remove());markers={};
- const V=S.filter(s=>s.lat&&vis(s));
- V.forEach(s=>{markers[s.id]=L.marker([s.lat,s.lng],{icon:pinIcon(s),zIndexOffset:done(s.id)?0:oracle(s)?200:100}).addTo(map).on('click',()=>pick(s.id))});
- if(V.length)map.fitBounds(L.latLngBounds(V.map(s=>[s.lat,s.lng])).pad(.15),{maxZoom:13});
- const t=S.filter(s=>!done(s.id));
- $('#lgd').textContent=S.length-t.length;$('#lgo').textContent=t.filter(oracle).length;$('#lgt').textContent=t.filter(s=>!oracle(s)).length;
- mcards();
+ const V=mlist();if(!V.some(s=>s.id===sel))sel=V[0]?.id||null;
+ V.forEach(s=>{markers[s.id]=L.marker([s.lat,s.lng],{icon:pinIcon(s),zIndexOffset:sel===s.id?1000:zbase(s)}).addTo(map).on('click',()=>pick(s.id))});
+ if(fit&&V.length)map.fitBounds(L.latLngBounds(V.map(s=>[s.lat,s.lng])),{paddingTopLeft:[30,60],paddingBottomRight:[30,130],maxZoom:13});
+ $('#mcr').innerHTML=V.map(mini).join('');mark(sel);
 }
-function pick(id){sel=id;Object.entries(markers).forEach(([k,m])=>m.setIcon(pinIcon(by(k))));mcards();
- const e=$('#c-'+id);if(e&&innerWidth<960)e.scrollIntoView({behavior:'smooth',block:'start'});}
-function mcards(){
- const L2=S.filter(vis);
- if(sel&&L2.some(s=>s.id===sel)){const rest=innerWidth>=960?L2.filter(s=>s.id!==sel):[];$('#mlh').textContent=by(sel).name;$('#mll').textContent='ピンを押すと切り替わる。';$('#mcards').innerHTML=card(by(sel))+rest.map(card).join('')}
- else{$('#mlh').textContent='聖泉カード';$('#mll').textContent=`${L2.length}件。ピンを押すとそのカードが先頭に来る。`;$('#mcards').innerHTML=L2.map(card).join('')}
-}
+function mini(s){const[c,t]=stat(s);
+ return`<button class="mc" data-mc="${s.id}">${s.photo?`<img src="${esc(s.photo)}" alt="" loading="lazy">`:'<span class="ni"></span>'}<span><span class="ar"><span class="tg ${c}">${esc(t)}</span>${esc(s.area)}</span><b>${esc(s.name)}</b><span class="tp"><span>サウナ<em>${s.sauna_max!=null?s.sauna_max+'°':'–'}</em></span><span class="w">水風呂<em>${s.water_min!=null?s.water_min+'°':'–'}</em></span></span></span></button>`}
+function mark(id){sel=id;Object.entries(markers).forEach(([k,m])=>{const s=by(k);m.setIcon(pinIcon(s));m.setZIndexOffset(k===id?1000:zbase(s))});
+ document.querySelectorAll('.mc').forEach(c=>c.classList.toggle('on',c.dataset.mc===id))}
+let mlock=false,mt;
+function pick(id){mark(id);const cr=$('#mcr'),el=cr.querySelector(`[data-mc="${id}"]`);if(!el)return;
+ mlock=true;cr.scrollTo({left:el.offsetLeft-(cr.clientWidth-el.offsetWidth)/2,behavior:'smooth'});clearTimeout(mt);mt=setTimeout(()=>mlock=false,700)}
+function mscroll(){if(mlock)return;clearTimeout(mt);mt=setTimeout(()=>{const cr=$('#mcr'),mid=cr.scrollLeft+cr.clientWidth/2;
+ const c=[...cr.children].reduce((a,b)=>Math.abs(b.offsetLeft+b.offsetWidth/2-mid)<Math.abs(a.offsetLeft+a.offsetWidth/2-mid)?b:a,cr.children[0]);
+ if(c&&c.dataset.mc!==sel){mark(c.dataset.mc);const s=by(sel);map.panTo([s.lat,s.lng],{animate:true})}},120)}
+function sheet(id){const e=$('#msh');if(!id){e.classList.remove('on');e.dataset.id='';return}
+ e.dataset.id=id;$('#mshi').innerHTML=`<button class="msx" data-msx aria-label="閉じる">×</button>${card(by(id)).replace(/ id="c-[^"]+"/,'')}`;e.classList.add('on');$('#mshi').scrollTop=0}
+function mlayout(){const h=$('.hero').getBoundingClientRect().bottom,bn=$('#bn');
+ document.documentElement.style.setProperty('--hh',h+'px');
+ document.documentElement.style.setProperty('--bh',(getComputedStyle(bn).display==='none'?0:innerHeight-bn.getBoundingClientRect().top)+'px');map&&map.invalidateSize()}
+addEventListener('resize',()=>document.body.classList.contains('mapmode')&&mlayout());
 /* ---------- area ---------- */
 function area(){
  $('#af').innerHTML=[['all','すべて'],...D.regions.map(r=>[r.k,r.name])].map(([k,n])=>`<button data-af="${k}" aria-pressed="${afilter===k}">${n}</button>`).join('');
@@ -358,8 +403,10 @@ function importCode(t){
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,[data-go]');if(!t)return;const d=t.dataset;
  if(d.go)return go(d.go);
- if(d.want){const[p,id]=d.want.split(':'),a=st.want[p];a.includes(id)?a.splice(a.indexOf(id),1):a.push(id);save();const y=scrollY;all(true);scrollTo(0,y);if(oracle(by(id)))toast('2人がそろった。神託が降りた');return}
- if(d.mf){mfilter=d.mf;sel=null;mf();drawPins();return}
+ if(d.want){const[p,id]=d.want.split(':'),a=st.want[p];a.includes(id)?a.splice(a.indexOf(id),1):a.push(id);save();const y=scrollY;all(true);scrollTo(0,y);if($('#msh').dataset.id)sheet($('#msh').dataset.id);if(oracle(by(id)))toast('2人がそろった。神託が降りた');return}
+ if(d.mf){mfilter=d.mf;sheet();mf();drawPins(true);return}
+ if(d.mc){if(d.mc===sel)sheet(sel);else{pick(d.mc);map.panTo([by(d.mc).lat,by(d.mc).lng],{animate:true})}return}
+ if('msx' in d)return sheet();
  if(d.af){afilter=d.af;area();return}
  if(d.vote){const[k,key,p]=d.vote.split('|'),cur=st.votes[p][k][key],nx=cur==null?2:cur===0?null:cur-1;if(nx==null)delete st.votes[p][k][key];else st.votes[p][k][key]=nx;save();plan();return}
  if(d.deldate){st.dates=st.dates.filter(x=>x!==d.deldate);save();plan();return}
@@ -378,7 +425,8 @@ document.addEventListener('click',e=>{
  if(a==='import')importCode($('#imp').value);
  if(a==='reset'&&confirm('この端末の記録・行きたい・候補日を消して初期状態に戻す？')){localStorage.removeItem(KEY);init0();all();toast('戻した')}
 });
-function mf(){$('#mf').innerHTML=[['all','すべて'],['todo','未踏だけ'],['oracle','神託だけ'],['done','巡礼済だけ']].map(([k,n])=>`<button data-mf="${k}" aria-pressed="${mfilter===k}">${n}</button>`).join('')}
+function mf(){const t=S.filter(s=>!done(s.id)),n={all:S.length,todo:t.length,oracle:t.filter(oracle).length,done:S.length-t.length};
+ $('#mf').innerHTML=[['all','すべて'],['done','● 巡礼済'],['oracle','◆ 神託'],['todo','○ 未踏']].map(([k,l])=>`<button data-mf="${k}" aria-pressed="${mfilter===k}">${l} ${n[k]}</button>`).join('')}
 function nav(){const cur=(location.hash||'#news').slice(1);
  $('#gear').innerHTML=`<svg viewBox="0 0 24 24">${IC.set}</svg>`;cur==='set'?$('#gear').setAttribute('aria-current','page'):$('#gear').removeAttribute('aria-current');
  $('#bn').innerHTML=TABS.filter(t=>BN.includes(t[0])).map(([k,n])=>k==='plan'?`<button class="mid" data-go="${k}" ${cur===k?'aria-current="page"':''}><span class="r"><svg viewBox="0 0 24 24">${IC[k]}</svg></span><span>${n}</span></button>`:`<button data-go="${k}" ${cur===k?'aria-current="page"':''}><svg viewBox="0 0 24 24">${IC[k]}</svg>${n}</button>`).join('');
@@ -386,12 +434,13 @@ function nav(){const cur=(location.hash||'#news').slice(1);
 function go(k){if(location.hash!=='#'+k)location.hash=k;else show()}
 function show(){let k=(location.hash||'#news').slice(1);if(!TABS.some(t=>t[0]===k))k='news';
  document.querySelectorAll('section[data-tab]').forEach(s=>s.classList.toggle('on',s.dataset.tab===k));nav();
- if(k==='map'){mapInit();setTimeout(()=>map&&map.invalidateSize(),50)}scrollTo(0,0)}
+ document.body.classList.toggle('mapmode',k==='map');scrollTo(0,0);
+ if(k==='map'){mlayout();mapInit();mlayout()}else sheet()}
 addEventListener('hashchange',show);
 function roll(){ // 日付を過ぎた次回サ活は巡礼記録へ移す
  if(D.seedNext&&st.seedNext!==D.seedNext.id+D.seedNext.date){st.next={...D.seedNext};st.nextAt=Date.now();st.seedNext=D.seedNext.id+D.seedNext.date;save()}
  const N=st.next;if(N&&N.date&&N.id&&new Date(N.date+'T23:59')<today()){if(!st.log.some(l=>l.id===N.id&&l.date===N.date))st.log.push({id:N.id,date:N.date});st.next=null;st.nextAt=Date.now();save()}}
-function all(keep){roll();hero();news();mf();drawPins();area();plan();cal();setv();if(!keep)nav()}
+function all(keep){if(!$('#mcr').onscroll)$('#mcr').onscroll=mscroll;roll();hero();news();mf();drawPins();area();plan();cal();setv();if(!keep)nav()}
 function init0(){st={me:'y',want:{y:[],m:[]},votes:{y:{d:{},s:{}},m:{d:{},s:{}}},dates:[],next:null,nextAt:0,log:D.seedLog.map(l=>({...l})),at:0}}
 fetch('data/saunas.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;S=j.saunas;st=load();if(!st)init0();all();show()});
 </script>
