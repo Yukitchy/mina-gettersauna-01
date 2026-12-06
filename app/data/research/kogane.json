@@ -1,0 +1,45 @@
+{
+ "id": "kogane",
+ "name": "黄金湯",
+ "short": "黄金湯",
+ "area": "錦糸町",
+ "addr": "東京都墨田区太平4丁目14-6",
+ "lat": 35.702477,
+ "lng": 139.815292,
+ "url": "https://koganeyu.com/tokyo",
+ "price": "入浴 ¥600（90分）＋サウナ 平日 男性+¥550・女性+¥350 / 土日祝 男性+¥600・女性+¥400（2時間）",
+ "hours": "6:00–9:00 / 11:00–24:30（サウナは24:15まで）",
+ "closed": "第2・第4月曜日",
+ "sauna": "男湯 オートロウリュサウナ（麦飯石）/ 女湯 セルフロウリュサウナ（温度の公式記載なし）",
+ "sauna_max": null,
+ "water": "大水風呂 13℃（深さ90cm）※同ページ内に15℃の記載もあり",
+ "water_min": 13,
+ "outdoor": "開放的な外気浴スペースあり",
+ "loyly": "オートロウリュ（男湯）・セルフロウリュ（女湯）",
+ "gender": "男女（水曜のみ男女入れ替え）",
+ "src": {
+  "price": "https://koganeyu.com/tokyo",
+  "hours": "https://koganeyu.com/tokyo",
+  "sauna": "https://koganeyu.com/tokyo/facility",
+  "water": "https://koganeyu.com/tokyo/facility",
+  "outdoor": "https://koganeyu.com/tokyo/facility",
+  "loyly": "https://koganeyu.com/tokyo/facility"
+ },
+ "checked": "2026-12-06",
+ "photo": "img/kogane.jpg",
+ "photo_credit": "写真: 黄金湯 公式サイト（館内フロント。サウナ室の写真は公式に無し）",
+ "photo_src": "https://storage.googleapis.com/studio-design-asset-files/projects/YPqrxXwkW5/s-1654x1127_v-fms_webp_90ec2178-059c-4c95-ad7f-8f86387e2933.jpg",
+ "news": [
+  {
+   "date": "2026-11-30",
+   "title": "【東京店12月薬湯予定表】定休日14日",
+   "url": "https://koganeyu.com/posts/20261130_01"
+  },
+  {
+   "date": "2026-11-28",
+   "title": "J-WAVE『JUST A LITTLE LOVIN'』にて黄金湯 東京店が紹介されました",
+   "url": "https://koganeyu.com/news"
+  }
+ ],
+ "near": []
+}

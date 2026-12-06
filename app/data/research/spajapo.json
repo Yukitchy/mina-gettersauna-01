@@ -1,0 +1,39 @@
+{
+ "id": "spajapo",
+ "name": "スパジアムジャポン",
+ "short": "スパジャポ",
+ "area": "東久留米",
+ "addr": "東京都東久留米市上の原2-7-7",
+ "lat": 35.772564, "lng": 139.54422,
+ "url": "https://spajapo.com/",
+ "price": "平日 ¥850 / 土日祝 ¥950（タオル別・レンタルセット¥300）",
+ "hours": "8:00–翌1:00（最終受付0:20）※公式トップの本日表示。曜日で変わる場合あり（月〜木は9:00開始とする掲載あり）",
+ "closed": "無休（メンテナンス休館は告知）",
+ "sauna": "ドライ（高温スチーム＆灼熱旋風・熱熱ロウリュウサウナ）約80℃ / ミネラル塩サウナ約70℃",
+ "sauna_max": 80,
+ "water": "名水の水風呂16〜17℃ / 炭酸水風呂12〜13℃",
+ "water_min": 12,
+ "outdoor": null,
+ "loyly": "オートロウリュ（男性10分・女性15分ごと）",
+ "gender": "男女",
+ "src": {
+  "price": "https://onsen.nifty.com/suginami-onsen/onsen016397/ ・ https://sauna-ikitai.com/saunas/5483（公式サイトに料金のテキスト記載なし。第三者掲載）",
+  "hours": "https://spajapo.com/info/",
+  "sauna": "https://sauna-ikitai.com/saunas/5483（温度は公式に記載なし。サウナイキタイ掲載値）／ロウリュ仕様は https://spajapo.com/spa/",
+  "water": "https://sauna-ikitai.com/saunas/5483（温度は公式に記載なし。サウナイキタイ掲載値）／水風呂・炭酸水風呂の存在は https://spajapo.com/spa/",
+  "outdoor": null,
+  "loyly": "https://spajapo.com/spa/"
+ },
+ "checked": "2026-12-06",
+ "photo": "img/spajapo.jpg",
+ "photo_credit": "写真: スパジアムジャポン 公式サイト",
+ "photo_src": "https://spajapo.com/fcms_image/5_3/2254a0cb35e7f4afeb26a829760361de.jpg",
+ "news": [
+  {"date":"2026-11-30","title":"12月新メニューのご案内","url":"https://spajapo.com/news/"},
+  {"date":"2026-11-29","title":"12月イベントのご案内","url":"https://spajapo.com/news/"}
+ ],
+ "near": [
+  {"name":"らーめん 虎たん","genre":"ラーメン・つけ麺","walk":"館内3階","url":"https://tabelog.com/en/tokyo/A1328/A132802/13236102/","note":"スパジャポ館内。食べログ掲載住所は施設と同じ上の原2-7-7"},
+  {"name":"味の民芸 アクロスプラザ東久留米店","genre":"和食","walk":null,"url":"https://gurunavi.com/en/gczk149/rst","note":"上の原1-4-32。営業11:00-21:30（L.O.21:00）。徒歩分数は未確認"}
+ ]
+}

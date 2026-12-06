@@ -1,0 +1,67 @@
+{
+ "id": "karumaru",
+ "name": "サウナ&ホテル かるまる池袋",
+ "short": "かるまる",
+ "area": "池袋",
+ "addr": "東京都豊島区池袋2丁目7-7 6階",
+ "lat": 35.732449,
+ "lng": 139.708633,
+ "url": "https://karumaru.jp/ikebukuro/",
+ "price": "一般 3,480円（会員 2,980円）／120分 2,880円／60分 1,980円／早朝(4–10時) 平日1,980円。深夜+1,980円・金曜/休前日+480円・土日祝+980円（男性専用）",
+ "hours": "11:00〜翌10:00（浴場は翌9:00まで）",
+ "closed": "無休（特定日を除く）",
+ "sauna": "ケロサウナ 約90℃ / 岩サウナ 約80℃ / 薪サウナ 約80℃ / 蒸サウナ 約50℃",
+ "sauna_max": 90,
+ "water": "サンダートルネード 約10℃未満 / アクリルアヴァント 約14℃ / やすらぎ 約25℃ / 昇天 約33℃",
+ "water_min": null,
+ "outdoor": null,
+ "loyly": "セルフロウリュ（ケロサウナ）・オートロウリュ／アウフグース（岩サウナ）",
+ "gender": "男性のみ",
+ "src": {
+  "price": "https://karumaru.jp/ikebukuro/spa.html",
+  "hours": "https://karumaru.jp/ikebukuro/spa.html",
+  "sauna": "https://karumaru.jp/ikebukuro/spa.html",
+  "water": "https://karumaru.jp/ikebukuro/spa.html",
+  "outdoor": null,
+  "loyly": "https://karumaru.jp/ikebukuro/spa.html"
+ },
+ "checked": "2026-12-06",
+ "photo": "img/karumaru.jpg",
+ "photo_credit": "写真: かるまる池袋 公式サイト",
+ "photo_src": "https://karumaru.jp/ikebukuro/img/spa/obj-sauna-01.jpg",
+ "news": [
+  {
+   "date": "2026-09-30",
+   "title": "個人情報漏洩に関するお知らせ（予約管理システム提供元の不正アクセス）",
+   "url": "https://karumaru.jp/ikebukuro/media.html"
+  },
+  {
+   "date": "2026-01-08",
+   "title": "youtube「土佐兄弟青春チャンネル」でかるまるをご紹介頂きました",
+   "url": "https://karumaru.jp/ikebukuro/media.html"
+  }
+ ],
+ "near": [
+  {
+   "name": "ラーメン・餃子・定食 小次郎 池袋店",
+   "genre": "ラーメン・定食",
+   "walk": "徒歩約1分",
+   "url": "https://tabelog.com/tokyo/A1305/A130501/13113036/",
+   "note": "24時間営業。ラーメン・餃子・定食が揃う（食べログ掲載）"
+  },
+  {
+   "name": "麺堂にしき 池袋西口",
+   "genre": "ラーメン",
+   "walk": "徒歩約4分",
+   "url": "https://tabelog.com/tokyo/A1305/A130501/13306454/",
+   "note": "池袋西口のラーメン店（食べログ掲載）"
+  },
+  {
+   "name": "環七土佐っ子ラーメン",
+   "genre": "ラーメン",
+   "walk": "徒歩約5分",
+   "url": "https://tabelog.com/tokyo/A1305/A130501/13016969/",
+   "note": "背脂チャッチャ系ラーメン（食べログ掲載）"
+  }
+ ]
+}

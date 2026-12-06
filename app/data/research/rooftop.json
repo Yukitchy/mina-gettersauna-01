@@ -1,0 +1,67 @@
+{
+ "id": "rooftop",
+ "name": "ROOFTOP（西荻窪）",
+ "short": "ROOFTOP",
+ "area": "西荻窪",
+ "addr": "東京都杉並区西荻南3-14-7 4F",
+ "lat": 35.703617,
+ "lng": 139.600555,
+ "url": "https://rooftopsauna.jp/",
+ "price": "平日 午前1h ¥1,180・2h ¥1,680 / 午後1h ¥1,680 / 1day ¥3,980（土日祝は午前1h ¥1,680〜・1day ¥4,480）",
+ "hours": "8:00〜24:00（最終受付23:00）",
+ "closed": "年中無休",
+ "sauna": null,
+ "sauna_max": null,
+ "water": "屋外のパーソナル水風呂（温度の公式記載なし）",
+ "water_min": null,
+ "outdoor": "屋上の外気浴スペース（屋内・屋外2か所）",
+ "loyly": "オートロウリュ",
+ "gender": "男女",
+ "src": {
+  "price": "https://rooftopsauna.jp/",
+  "hours": "https://rooftopsauna.jp/",
+  "sauna": null,
+  "water": "https://rooftopsauna.jp/",
+  "outdoor": "https://rooftopsauna.jp/",
+  "loyly": "https://rooftopsauna.jp/"
+ },
+ "photo": "img/rooftop.jpg",
+ "photo_credit": "写真: ROOFTOP 公式サイト",
+ "photo_src": "https://rooftopsauna.jp/wp-content/uploads/slider_pc-2.jpg",
+ "news": [
+  {
+   "date": "2026-11-30",
+   "title": "12月イベントカレンダー公開！",
+   "url": "https://rooftopsauna.jp/news/4624"
+  },
+  {
+   "date": "2026-11-27",
+   "title": "5周年記念「特別回数券」100セット限定販売のお知らせ",
+   "url": "https://rooftopsauna.jp/news/4619"
+  }
+ ],
+ "near": [
+  {
+   "name": "熊本ラーメン ひごもんず 西荻窪店",
+   "genre": "熊本ラーメン",
+   "walk": "徒歩約2分",
+   "url": "https://tabelog.com/tokyo/A1319/A131907/13000650/",
+   "note": "11:00〜翌2:00（食べログ）。サウナ後の遅い時間にも"
+  },
+  {
+   "name": "丸福中華そば 西荻店",
+   "genre": "中華そば",
+   "walk": "徒歩約2分",
+   "url": "https://tabelog.com/tokyo/A1319/A131907/13011823/",
+   "note": "11:30〜22:00（食べログ）"
+  },
+  {
+   "name": "コタン",
+   "genre": "ラーメン",
+   "walk": "徒歩約3分",
+   "url": "https://tabelog.com/tokyo/A1319/A131907/13065850/",
+   "note": "昼夜営業（11:45〜14:00 / 18:00〜翌1:00、食べログ）"
+  }
+ ],
+ "checked": "2026-12-06"
+}

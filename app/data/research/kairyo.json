@@ -1,0 +1,28 @@
+{
+ "id": "kairyo",
+ "name": "改良湯",
+ "short": "改良湯",
+ "area": "渋谷・恵比寿",
+ "addr": "東京都渋谷区東2-19-9",
+ "lat": 35.65316, "lng": 139.709366,
+ "url": "https://kairyou-yu.com/",
+ "price": "入浴 大人¥600 + サウナ¥550（入浴料別）",
+ "hours": "12:00–23:30（最終入場は閉店30分前）",
+ "closed": "土曜（営業する場合は公式SNSで告知）",
+ "sauna": "男性 対流式サウナ / 女性 ケロサウナ（温度の公式記載なし）",
+ "sauna_max": null,
+ "water": "水風呂あり（温度の公式記載なし）", "water_min": null,
+ "outdoor": null,
+ "loyly": "アウフグース（毎日実施・時刻はその日のお楽しみ・できない日あり）",
+ "gender": "男女",
+ "src": {"price":"https://kairyou-yu.com/about","hours":"https://kairyou-yu.com/about","sauna":"https://kairyou-yu.com/spa","water":"https://kairyou-yu.com/spa","outdoor":null,"loyly":"https://kairyou-yu.com/information/%e3%82%a2%e3%82%a6%e3%83%95%e3%82%b0%e3%83%bc%e3%82%b9%e3%80%81%e3%82%b2%e3%83%aa%e3%83%a9%e3%81%a7%e3%81%99%e3%80%82/"},
+ "checked": "2026-12-06",
+ "photo": "img/kairyo.jpg",
+ "photo_credit": "写真: 改良湯 公式サイト",
+ "photo_src": "https://kairyou-yu.com/wp-content/uploads/2019/02/spa1.jpg",
+ "news": [
+  {"date":"2026-11-30","title":"センテラの湯 12月6日まで！","url":"https://kairyou-yu.com/blog/%e3%82%bb%e3%83%b3%e3%83%86%e3%83%a9%e3%81%ae%e6%b9%af%e3%80%8012%e6%9c%886%e6%97%a5%e3%81%be%e3%81%a7%ef%bc%81/"},
+  {"date":"2026-08-10","title":"8月14日(金)入浴剤変更のお知らせ","url":"https://kairyou-yu.com/information/8%e6%9c%8814%e6%97%a5%e9%87%91%e5%85%a5%e6%b5%b4%e5%89%a4%e5%a4%89%e6%9b%b4%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/"}
+ ],
+ "near": []
+}

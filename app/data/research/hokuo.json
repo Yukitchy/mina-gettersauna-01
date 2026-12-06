@@ -1,0 +1,39 @@
+{
+ "id": "hokuo",
+ "name": "サウナ&カプセルホテル北欧",
+ "short": "北欧",
+ "area": "上野",
+ "addr": "東京都台東区上野7-2-16",
+ "lat": 35.713093, "lng": 139.777985,
+ "url": "https://www.saunahokuou.com/",
+ "price": "3時間コース 平日¥2,000／休前日・土日祝¥2,200（12:00〜21:50入館）・早朝3時間 平日¥1,600／休前日・土日祝¥1,800（5:00〜10:00入館）・ナイト 平日¥3,600／休前日・土日祝¥3,900（22:00〜翌5:00入館）",
+ "hours": "24時間（10:00〜12:00と4:00〜5:00は清掃で浴室・サウナ利用不可）／12:00〜21:59は完全予約制、22:00〜翌10:00は予約なし",
+ "closed": null,
+ "sauna": "100℃越えの高温サウナ（第1・第2サウナ室）",
+ "sauna_max": null,
+ "water": null, "water_min": null,
+ "outdoor": "7階に露天風呂（上野初のトゴールの湯）・外気浴用のチェアあり",
+ "loyly": "プレミアムアウフグース（18:00〜21:00の毎時・1日4回・1回¥500・要予約）",
+ "gender": null,
+ "src": {
+  "price": "https://www.saunahokuou.com/plan",
+  "hours": "https://www.saunahokuou.com/facility",
+  "sauna": "https://www.saunahokuou.com/hot_spring",
+  "water": null,
+  "outdoor": "https://www.saunahokuou.com/hot_spring",
+  "loyly": "https://www.saunahokuou.com/"
+ },
+ "checked": "2026-12-06",
+ "photo": "img/hokuo.jpg",
+ "photo_credit": "写真: サウナ&カプセルホテル北欧 公式サイト",
+ "photo_src": "https://cdn.r-corona.jp/prd.jln.r-corona.jp/assets/site_files/je4nhdf4/246264/z248.jpg",
+ "news": [
+  {"date":"2026-01-03","title":"レストラン営業時間変更","url":"https://www.saunahokuou.com/news/215846"},
+  {"date":"2025-05-29","title":"北欧特製レトルトカレー新発売！","url":"https://www.saunahokuou.com/news/208783"}
+ ],
+ "near": [
+  {"name":"一蘭 上野山下口店","genre":"ラーメン","walk":"徒歩2分","url":"https://ichiran.com/shop/tokyo/atre-ueno/","note":"アトレ上野内（上野7-1-1）。とんこつラーメン専門・カウンター36席"},
+  {"name":"富士そば 上野店","genre":"そば","walk":"徒歩1分","url":"https://www.fujisoba.co.jp/shop/","note":"上野駅浅草口前（上野7-2-1）。北欧の公式アクセス案内に目印として登場"},
+  {"name":"北欧 5階レストラン","genre":"館内食堂","walk":"館内","url":"https://www.saunahokuou.com/food","note":"6:30〜翌4:00（L.O.3:00）。北欧特製カレーライスが看板"}
+ ]
+}

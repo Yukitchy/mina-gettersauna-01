@@ -1,0 +1,62 @@
+{
+ "id": "marushin",
+ "name": "天空のアジト マルシンスパ",
+ "short": "マルシン",
+ "area": "笹塚",
+ "addr": "東京都渋谷区笹塚1-58-6 マルシンビル10F（受付）",
+ "lat": 35.673801,
+ "lng": 139.665848,
+ "url": "https://marushinspa.jp/",
+ "price": "2時間 ¥2,600 / 4時間 ¥3,000（0:00〜4:59入館は ¥3,800 / ¥4,200）",
+ "hours": "9:00〜翌8:00",
+ "closed": null,
+ "sauna": "約90〜100℃（上段ほど高温）",
+ "sauna_max": 100,
+ "water": "約15℃（地下水）",
+ "water_min": 15,
+ "outdoor": null,
+ "loyly": "セルフロウリュ・アウフグース（時間限定）",
+ "gender": "男性のみ（女性は不定期のレディースデー）",
+ "src": {
+  "price": "https://marushinspa.jp/price.html",
+  "hours": "https://marushinspa.jp/news.html",
+  "sauna": "https://marushinspa.jp/about_saunaroom.html",
+  "water": "https://marushinspa.jp/about_saunaroom.html",
+  "outdoor": null,
+  "loyly": "https://marushinspa.jp/about_saunaroom.html"
+ },
+ "photo": "img/marushin.jpg",
+ "photo_credit": "写真: マルシンスパ 公式サイト",
+ "photo_src": "https://marushinspa.jp/images/site/bg_hero_2.jpg",
+ "news": [
+  {
+   "date": "2026-10-17",
+   "title": "10月20日（火）より料金を改定します",
+   "url": "https://marushinspa.jp/news.html"
+  }
+ ],
+ "near": [
+  {
+   "name": "長浜や 笹塚店",
+   "genre": "博多ラーメン",
+   "walk": "徒歩約1分",
+   "url": "https://tabelog.com/tokyo/A1318/A131808/13019974/",
+   "note": "隣接ビル。11:00〜翌4:00（食べログ）"
+  },
+  {
+   "name": "とんくる",
+   "genre": "豚骨ラーメン",
+   "walk": "徒歩約5分",
+   "url": "https://tabelog.com/tokyo/A1318/A131808/13151488/",
+   "note": "11:00〜15:30 / 17:30〜20:00（月曜、食べログ）"
+  },
+  {
+   "name": "麺屋福丸",
+   "genre": "ラーメン",
+   "walk": "徒歩約10分",
+   "url": "https://tabelog.com/tokyo/A1318/A131808/13208773/",
+   "note": "火曜は7:30〜21:30（食べログ）。月曜定休"
+  }
+ ],
+ "checked": "2026-12-06"
+}

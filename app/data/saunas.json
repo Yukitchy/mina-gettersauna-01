@@ -1,0 +1,836 @@
+{
+ "checked": "2026-12-06",
+ "regions": [
+  {
+   "k": "東",
+   "name": "東の聖域"
+  },
+  {
+   "k": "北",
+   "name": "北の聖域"
+  },
+  {
+   "k": "南",
+   "name": "南の聖域"
+  },
+  {
+   "k": "西",
+   "name": "西の聖域"
+  },
+  {
+   "k": "浜",
+   "name": "海の聖域"
+  }
+ ],
+ "saunas": [
+  {
+   "id": "kogane",
+   "name": "黄金湯",
+   "short": "黄金湯",
+   "area": "錦糸町",
+   "addr": "東京都墨田区太平4丁目14-6",
+   "lat": 35.702477,
+   "lng": 139.815292,
+   "url": "https://koganeyu.com/tokyo",
+   "price": "入浴 ¥600（90分）＋サウナ 平日 男性+¥550・女性+¥350 / 土日祝 男性+¥600・女性+¥400（2時間）",
+   "hours": "6:00–9:00 / 11:00–24:30（サウナは24:15まで）",
+   "closed": "第2・第4月曜日",
+   "sauna": "男湯 オートロウリュサウナ（麦飯石）/ 女湯 セルフロウリュサウナ（温度の公式記載なし）",
+   "sauna_max": null,
+   "water": "大水風呂 13℃（深さ90cm）※同ページ内に15℃の記載もあり",
+   "water_min": 13,
+   "outdoor": "開放的な外気浴スペースあり",
+   "loyly": "オートロウリュ（男湯）・セルフロウリュ（女湯）",
+   "gender": "男女（水曜のみ男女入れ替え）",
+   "src": {
+    "price": "https://koganeyu.com/tokyo",
+    "hours": "https://koganeyu.com/tokyo",
+    "sauna": "https://koganeyu.com/tokyo/facility",
+    "water": "https://koganeyu.com/tokyo/facility",
+    "outdoor": "https://koganeyu.com/tokyo/facility",
+    "loyly": "https://koganeyu.com/tokyo/facility"
+   },
+   "checked": "2026-12-06",
+   "photo": "img/kogane.jpg",
+   "photo_credit": "写真: 黄金湯 公式サイト（館内フロント。サウナ室の写真は公式に無し）",
+   "photo_src": "https://storage.googleapis.com/studio-design-asset-files/projects/YPqrxXwkW5/s-1654x1127_v-fms_webp_90ec2178-059c-4c95-ad7f-8f86387e2933.jpg",
+   "news": [
+    {
+     "date": "2026-11-30",
+     "title": "【東京店12月薬湯予定表】定休日14日",
+     "url": "https://koganeyu.com/posts/20261130_01"
+    },
+    {
+     "date": "2026-11-28",
+     "title": "J-WAVE『JUST A LITTLE LOVIN'』にて黄金湯 東京店が紹介されました",
+     "url": "https://koganeyu.com/news"
+    }
+   ],
+   "near": [],
+   "region": "東"
+  },
+  {
+   "id": "edoyu",
+   "name": "両国湯屋 江戸遊",
+   "short": "江戸遊",
+   "area": "両国",
+   "addr": "東京都墨田区亀沢1-5-8",
+   "lat": 35.696877,
+   "lng": 139.798538,
+   "url": "https://www.edoyu.com/ryougoku/",
+   "price": "一般 2,970円（会員 2,570円）／3時間 2,400円／60分 1,500円。休日+330円・深夜1〜6時は1時間360円加算（タオル・館内着・岩盤浴着込み）",
+   "hours": "10:00〜翌8:30",
+   "closed": "年中無休（年1〜2回メンテナンス休館）",
+   "sauna": "フィンランドサウナ 約90℃（男女）/ 中温サウナ 約75℃（男湯）/ アロマスチーム 約45℃（女湯）",
+   "sauna_max": 90,
+   "water": "18℃",
+   "water_min": 18,
+   "outdoor": "露天エリアあり（漢方薬湯・寝湯）。外気浴用の椅子は公式に記載なし",
+   "loyly": "オートロウリュ（毎時2回）",
+   "gender": "男女",
+   "src": {
+    "price": "https://www.edoyu.com/ryougoku/guide/",
+    "hours": "https://www.edoyu.com/ryougoku/guide/",
+    "sauna": "https://www.edoyu.com/ryougoku/sauna/",
+    "water": "https://www.edoyu.com/ryougoku/bath/",
+    "outdoor": "https://www.edoyu.com/ryougoku/bath/",
+    "loyly": "https://www.edoyu.com/ryougoku/sauna/"
+   },
+   "checked": "2026-12-06",
+   "photo": "img/edoyu.jpg",
+   "photo_credit": "写真: 両国湯屋 江戸遊 公式サイト",
+   "photo_src": "https://www.edoyu.com/ryougoku/wp-content/themes/edoyu/ryougoku/assets/images/facility/sauna_image_01_01.jpg",
+   "news": [
+    {
+     "date": "2026-10-23",
+     "title": "お食事処営業休止のお知らせ（10/23〜11/3）",
+     "url": "https://www.edoyu.com/ryougoku/news/"
+    },
+    {
+     "date": "2026-10-03",
+     "title": "休館日のご案内（10/20〜10/22）",
+     "url": "https://www.edoyu.com/ryougoku/news/"
+    }
+   ],
+   "near": [
+    {
+     "name": "江戸蕎麦 ほそ川",
+     "genre": "蕎麦",
+     "walk": "徒歩約1分",
+     "url": "https://tabelog.com/tokyo/A1312/A131201/13002967/",
+     "note": "蕎麦店。定休日は月・火曜（食べログ）"
+    },
+    {
+     "name": "文殊 両国本店",
+     "genre": "蕎麦",
+     "walk": "徒歩約4分",
+     "url": "https://tabelog.com/tokyo/A1312/A131201/13047508/",
+     "note": "蕎麦店。定休日は土・日曜（食べログ）"
+    },
+    {
+     "name": "江戸そば 炭火焼 元",
+     "genre": "蕎麦・炭火焼",
+     "walk": "徒歩約7分",
+     "url": "https://tabelog.com/tokyo/A1312/A131201/13030597/",
+     "note": "蕎麦と炭火焼。定休日は日曜・祝日（食べログ）"
+    }
+   ],
+   "region": "東"
+  },
+  {
+   "id": "hokuo",
+   "name": "サウナ&カプセルホテル北欧",
+   "short": "北欧",
+   "area": "上野",
+   "addr": "東京都台東区上野7-2-16",
+   "lat": 35.713093,
+   "lng": 139.777985,
+   "url": "https://www.saunahokuou.com/",
+   "price": "3時間コース 平日¥2,000／休前日・土日祝¥2,200（12:00〜21:50入館）・早朝3時間 平日¥1,600／休前日・土日祝¥1,800（5:00〜10:00入館）・ナイト 平日¥3,600／休前日・土日祝¥3,900（22:00〜翌5:00入館）",
+   "hours": "24時間（10:00〜12:00と4:00〜5:00は清掃で浴室・サウナ利用不可）／12:00〜21:59は完全予約制、22:00〜翌10:00は予約なし",
+   "closed": null,
+   "sauna": "100℃越えの高温サウナ（第1・第2サウナ室）",
+   "sauna_max": null,
+   "water": null,
+   "water_min": null,
+   "outdoor": "7階に露天風呂（上野初のトゴールの湯）・外気浴用のチェアあり",
+   "loyly": "プレミアムアウフグース（18:00〜21:00の毎時・1日4回・1回¥500・要予約）",
+   "gender": null,
+   "src": {
+    "price": "https://www.saunahokuou.com/plan",
+    "hours": "https://www.saunahokuou.com/facility",
+    "sauna": "https://www.saunahokuou.com/hot_spring",
+    "water": null,
+    "outdoor": "https://www.saunahokuou.com/hot_spring",
+    "loyly": "https://www.saunahokuou.com/"
+   },
+   "checked": "2026-12-06",
+   "photo": "img/hokuo.jpg",
+   "photo_credit": "写真: サウナ&カプセルホテル北欧 公式サイト",
+   "photo_src": "https://cdn.r-corona.jp/prd.jln.r-corona.jp/assets/site_files/je4nhdf4/246264/z248.jpg",
+   "news": [
+    {
+     "date": "2026-01-03",
+     "title": "レストラン営業時間変更",
+     "url": "https://www.saunahokuou.com/news/215846"
+    },
+    {
+     "date": "2025-05-29",
+     "title": "北欧特製レトルトカレー新発売！",
+     "url": "https://www.saunahokuou.com/news/208783"
+    }
+   ],
+   "near": [
+    {
+     "name": "一蘭 上野山下口店",
+     "genre": "ラーメン",
+     "walk": "徒歩2分",
+     "url": "https://ichiran.com/shop/tokyo/atre-ueno/",
+     "note": "アトレ上野内（上野7-1-1）。とんこつラーメン専門・カウンター36席"
+    },
+    {
+     "name": "富士そば 上野店",
+     "genre": "そば",
+     "walk": "徒歩1分",
+     "url": "https://www.fujisoba.co.jp/shop/",
+     "note": "上野駅浅草口前（上野7-2-1）。北欧の公式アクセス案内に目印として登場"
+    },
+    {
+     "name": "北欧 5階レストラン",
+     "genre": "館内食堂",
+     "walk": "館内",
+     "url": "https://www.saunahokuou.com/food",
+     "note": "6:30〜翌4:00（L.O.3:00）。北欧特製カレーライスが看板"
+    }
+   ],
+   "region": "東"
+  },
+  {
+   "id": "center",
+   "name": "サウナセンター鶯谷本店",
+   "short": "センター",
+   "area": "鶯谷",
+   "addr": "東京都台東区下谷2-4-7",
+   "lat": 35.720989,
+   "lng": 139.781769,
+   "url": "https://www.sauna-center.jp/sauna-center.html",
+   "price": "3時間入浴 平日1,800円／土日祝2,300円、8時間入浴 平日2,300円／土日祝2,800円（タオル・館内着込み）",
+   "hours": "24時間営業（10:00〜11:00は風呂清掃のため浴室利用不可）",
+   "closed": "年中無休",
+   "sauna": "約96℃（サウナイキタイ掲載。公式に温度記載なし）／ほか6〜7℃のペンギンルーム",
+   "sauna_max": 96,
+   "water": "約13℃（サウナイキタイ掲載。投稿により12〜14℃）",
+   "water_min": 13,
+   "outdoor": "脱衣所横の通路スペースに外気浴席（サウナイキタイ掲載）",
+   "loyly": "アウフグース（平日17・19・21時／土日9・13・15・17・19・21時）",
+   "gender": "男性のみ（レディースデーを不定期開催）",
+   "src": {
+    "price": "https://www.sauna-center.jp/sauna-center.html#fee",
+    "hours": "https://www.sauna-center.jp/sauna-center.html",
+    "sauna": "https://sauna-ikitai.com/saunas/1706",
+    "water": "https://sauna-ikitai.com/saunas/1706",
+    "outdoor": "https://sauna-ikitai.com/saunas/1706",
+    "loyly": "https://www.sauna-center.jp/sauna-center.html#6F"
+   },
+   "checked": "2026-12-06",
+   "photo": "img/center.jpg",
+   "photo_credit": "写真: サウナセンター 公式サイト",
+   "photo_src": "https://www.sauna-center.jp/img/store_sauna-center/floor-guide/floor-guide_6f-04.jpg",
+   "news": [
+    {
+     "date": "2026-05",
+     "title": "6月10日レディースデーの受付開始",
+     "url": "https://www.sauna-center.jp/sauna-center.html"
+    },
+    {
+     "date": "2026-03",
+     "title": "お得な宿泊割引キャンペーン（3/9〜4/9）",
+     "url": "https://www.sauna-center.jp/sauna-center.html"
+    }
+   ],
+   "near": [
+    {
+     "name": "ラーメン長山",
+     "genre": "ラーメン",
+     "walk": "徒歩約3分",
+     "url": "https://tabelog.com/tokyo/A1311/A131104/13045680/",
+     "note": "鶯谷駅南口から徒歩圏のラーメン店。定休日は月曜（食べログ）"
+    },
+    {
+     "name": "関西風手打うどん いらっしゃい",
+     "genre": "うどん",
+     "walk": "徒歩約1分",
+     "url": "https://tabelog.com/tokyo/A1311/A131104/13042758/",
+     "note": "手打ちうどん。定休日は日曜（食べログ）"
+    },
+    {
+     "name": "レストラン香味屋",
+     "genre": "洋食",
+     "walk": "徒歩約5分",
+     "url": "https://tabelog.com/tokyo/A1311/A131104/13003752/",
+     "note": "洋食店。定休日は水・木曜（食べログ）"
+    }
+   ],
+   "region": "東"
+  },
+  {
+   "id": "karumaru",
+   "name": "サウナ&ホテル かるまる池袋",
+   "short": "かるまる",
+   "area": "池袋",
+   "addr": "東京都豊島区池袋2丁目7-7 6階",
+   "lat": 35.732449,
+   "lng": 139.708633,
+   "url": "https://karumaru.jp/ikebukuro/",
+   "price": "一般 3,480円（会員 2,980円）／120分 2,880円／60分 1,980円／早朝(4–10時) 平日1,980円。深夜+1,980円・金曜/休前日+480円・土日祝+980円（男性専用）",
+   "hours": "11:00〜翌10:00（浴場は翌9:00まで）",
+   "closed": "無休（特定日を除く）",
+   "sauna": "ケロサウナ 約90℃ / 岩サウナ 約80℃ / 薪サウナ 約80℃ / 蒸サウナ 約50℃",
+   "sauna_max": 90,
+   "water": "サンダートルネード 約10℃未満 / アクリルアヴァント 約14℃ / やすらぎ 約25℃ / 昇天 約33℃",
+   "water_min": null,
+   "outdoor": null,
+   "loyly": "セルフロウリュ（ケロサウナ）・オートロウリュ／アウフグース（岩サウナ）",
+   "gender": "男性のみ",
+   "src": {
+    "price": "https://karumaru.jp/ikebukuro/spa.html",
+    "hours": "https://karumaru.jp/ikebukuro/spa.html",
+    "sauna": "https://karumaru.jp/ikebukuro/spa.html",
+    "water": "https://karumaru.jp/ikebukuro/spa.html",
+    "outdoor": null,
+    "loyly": "https://karumaru.jp/ikebukuro/spa.html"
+   },
+   "checked": "2026-12-06",
+   "photo": "img/karumaru.jpg",
+   "photo_credit": "写真: かるまる池袋 公式サイト",
+   "photo_src": "https://karumaru.jp/ikebukuro/img/spa/obj-sauna-01.jpg",
+   "news": [
+    {
+     "date": "2026-09-30",
+     "title": "個人情報漏洩に関するお知らせ（予約管理システム提供元の不正アクセス）",
+     "url": "https://karumaru.jp/ikebukuro/media.html"
+    },
+    {
+     "date": "2026-01-08",
+     "title": "youtube「土佐兄弟青春チャンネル」でかるまるをご紹介頂きました",
+     "url": "https://karumaru.jp/ikebukuro/media.html"
+    }
+   ],
+   "near": [
+    {
+     "name": "ラーメン・餃子・定食 小次郎 池袋店",
+     "genre": "ラーメン・定食",
+     "walk": "徒歩約1分",
+     "url": "https://tabelog.com/tokyo/A1305/A130501/13113036/",
+     "note": "24時間営業。ラーメン・餃子・定食が揃う（食べログ掲載）"
+    },
+    {
+     "name": "麺堂にしき 池袋西口",
+     "genre": "ラーメン",
+     "walk": "徒歩約4分",
+     "url": "https://tabelog.com/tokyo/A1305/A130501/13306454/",
+     "note": "池袋西口のラーメン店（食べログ掲載）"
+    },
+    {
+     "name": "環七土佐っ子ラーメン",
+     "genre": "ラーメン",
+     "walk": "徒歩約5分",
+     "url": "https://tabelog.com/tokyo/A1305/A130501/13016969/",
+     "note": "背脂チャッチャ系ラーメン（食べログ掲載）"
+    }
+   ],
+   "region": "北"
+  },
+  {
+   "id": "kairyo",
+   "name": "改良湯",
+   "short": "改良湯",
+   "area": "渋谷",
+   "addr": "東京都渋谷区東2-19-9",
+   "lat": 35.65316,
+   "lng": 139.709366,
+   "url": "https://kairyou-yu.com/",
+   "price": "入浴 大人¥600 + サウナ¥550（入浴料別）",
+   "hours": "12:00–23:30（最終入場は閉店30分前）",
+   "closed": "土曜（営業する場合は公式SNSで告知）",
+   "sauna": "男性 対流式サウナ / 女性 ケロサウナ（温度の公式記載なし）",
+   "sauna_max": null,
+   "water": "水風呂あり（温度の公式記載なし）",
+   "water_min": null,
+   "outdoor": null,
+   "loyly": "アウフグース（毎日実施・時刻はその日のお楽しみ・できない日あり）",
+   "gender": "男女",
+   "src": {
+    "price": "https://kairyou-yu.com/about",
+    "hours": "https://kairyou-yu.com/about",
+    "sauna": "https://kairyou-yu.com/spa",
+    "water": "https://kairyou-yu.com/spa",
+    "outdoor": null,
+    "loyly": "https://kairyou-yu.com/information/%e3%82%a2%e3%82%a6%e3%83%95%e3%82%b0%e3%83%bc%e3%82%b9%e3%80%81%e3%82%b2%e3%83%aa%e3%83%a9%e3%81%a7%e3%81%99%e3%80%82/"
+   },
+   "checked": "2026-12-06",
+   "photo": "img/kairyo.jpg",
+   "photo_credit": "写真: 改良湯 公式サイト",
+   "photo_src": "https://kairyou-yu.com/wp-content/uploads/2019/02/spa1.jpg",
+   "news": [
+    {
+     "date": "2026-11-30",
+     "title": "センテラの湯 12月6日まで！",
+     "url": "https://kairyou-yu.com/blog/%e3%82%bb%e3%83%b3%e3%83%86%e3%83%a9%e3%81%ae%e6%b9%af%e3%80%8012%e6%9c%886%e6%97%a5%e3%81%be%e3%81%a7%ef%bc%81/"
+    },
+    {
+     "date": "2026-08-10",
+     "title": "8月14日(金)入浴剤変更のお知らせ",
+     "url": "https://kairyou-yu.com/information/8%e6%9c%8814%e6%97%a5%e9%87%91%e5%85%a5%e6%b5%b4%e5%89%a4%e5%a4%89%e6%9b%b4%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/"
+    }
+   ],
+   "near": [],
+   "region": "南"
+  },
+  {
+   "id": "saunas",
+   "name": "渋谷SAUNAS",
+   "short": "SAUNAS",
+   "area": "渋谷",
+   "addr": "東京都渋谷区桜丘町18-9",
+   "lat": 35.656086,
+   "lng": 139.700836,
+   "url": "https://saunas-saunas.com/shibuya/",
+   "price": "平日 ¥3,200 / 土日祝 ¥3,900（男性2時間30分・女性3時間30分）朝割 ¥1,900 / 夜割 ¥1,900",
+   "hours": "8:00〜24:00",
+   "closed": "不定休（イベント等で休業あり）",
+   "sauna": null,
+   "sauna_max": null,
+   "water": "公式に温度記載なし（水深は SYVÄ 145〜150cm の深水風呂）",
+   "water_min": null,
+   "outdoor": "あり（植栽の外気浴スペース）",
+   "loyly": "オートロウリュ・セルフロウリュ・アウフグース・ウィスキング",
+   "gender": "男女（奇数日・偶数日でエリア入れ替え）",
+   "src": {
+    "price": "https://saunas-saunas.com/shibuya/guide",
+    "hours": "https://saunas-saunas.com/shibuya/",
+    "sauna": null,
+    "water": "https://saunas-saunas.com/shibuya/floormap",
+    "outdoor": "https://saunas-saunas.com/shibuya/floormap",
+    "loyly": "https://saunas-saunas.com/shibuya/floormap"
+   },
+   "photo": "img/saunas.jpg",
+   "photo_credit": "写真: 渋谷SAUNAS 公式サイト",
+   "photo_src": "https://saunas-saunas.com/shibuya/wp-content/themes/saunas-shibuya/assets/img/home/HomeSlideslide--02.jpg",
+   "news": [
+    {
+     "date": "2026-11-22",
+     "title": "11/24(火)休館日のお知らせ",
+     "url": "https://saunas-saunas.com/shibuya/news/382/"
+    },
+    {
+     "date": "2026-10-23",
+     "title": "10/24(土)『SOUND RETREAT DAY』開催",
+     "url": "https://saunas-saunas.com/shibuya/news/366/"
+    }
+   ],
+   "near": [
+    {
+     "name": "中華ソバ 櫻坂",
+     "genre": "ラーメン",
+     "walk": "徒歩約4分",
+     "url": "https://tabelog.com/tokyo/A1303/A130301/13008320/",
+     "note": "魚介と節の中華ソバ。11:00〜22:00（食べログ）"
+    },
+    {
+     "name": "博多天神 渋谷南口店",
+     "genre": "博多ラーメン",
+     "walk": "徒歩約5分",
+     "url": "https://s.tabelog.com/en/tokyo/A1303/A130301/13004828/",
+     "note": "替え玉と朝まで営業の博多ラーメン（Retty記載）"
+    },
+    {
+     "name": "麺屋 大和田",
+     "genre": "家系ラーメン",
+     "walk": "徒歩約5分",
+     "url": "https://tabelog.com/tokyo/A1303/A130301/13273449/",
+     "note": "醤油豚骨の家系。予算1,000円以下（食べログ記載）"
+    }
+   ],
+   "checked": "2026-12-06",
+   "region": "南"
+  },
+  {
+   "id": "bunka",
+   "name": "文化浴泉",
+   "short": "文化浴泉",
+   "area": "池尻大橋",
+   "addr": "東京都目黒区東山3-6-8",
+   "lat": 35.649715,
+   "lng": 139.68721,
+   "url": "https://bunkayokusen.com/",
+   "price": "入浴料 大人600円＋サウナ500円（貸しタオル付き）／手ぶらセット（入浴込み）750円",
+   "hours": "平日 14:00〜翌1:00（最終受付0:30）／土日 10:00〜24:00（最終受付23:30）",
+   "closed": "水曜日",
+   "sauna": "約90℃（サウナイキタイ掲載。公式に温度記載なし）",
+   "sauna_max": 90,
+   "water": "約15℃（サウナイキタイ掲載。投稿により13〜17℃）",
+   "water_min": 15,
+   "outdoor": null,
+   "loyly": "オートロウリュ",
+   "gender": null,
+   "src": {
+    "price": "https://bunkayokusen.com/",
+    "hours": "https://bunkayokusen.com/",
+    "sauna": "https://sauna-ikitai.com/saunas/4343",
+    "water": "https://sauna-ikitai.com/saunas/4343",
+    "outdoor": null,
+    "loyly": "https://www.city.meguro.tokyo.jp/meguroplus/special_20260315.html"
+   },
+   "checked": "2026-12-06",
+   "photo": "img/bunka.jpg",
+   "photo_credit": "写真: 文化浴泉 公式サイト",
+   "photo_src": "https://bunkayokusen.com/assets/top_4.jpg",
+   "news": [
+    {
+     "date": "2026-09-01",
+     "title": "9月のお知らせ",
+     "url": "https://bunkayokusen.com/#news"
+    },
+    {
+     "date": "2026-08-25",
+     "title": "営業時間変更のお知らせ",
+     "url": "https://bunkayokusen.com/#news"
+    }
+   ],
+   "near": [
+    {
+     "name": "万豚記 池尻大橋店",
+     "genre": "ラーメン",
+     "walk": "徒歩約2分",
+     "url": "https://tabelog.com/tokyo/A1317/A131705/13020589/",
+     "note": "ラーメン店（食べログ掲載）"
+    },
+    {
+     "name": "町田商店 池尻大橋店",
+     "genre": "家系ラーメン",
+     "walk": "徒歩約3分",
+     "url": "https://tabelog.com/tokyo/A1317/A131705/13315838/",
+     "note": "家系ラーメン（食べログ掲載）"
+    },
+    {
+     "name": "酒と麺 タイノタイ 池尻本店",
+     "genre": "麺・居酒屋",
+     "walk": "徒歩約3分",
+     "url": "https://tabelog.com/tokyo/A1317/A131705/13284171/",
+     "note": "定休日は月曜（食べログ）"
+    }
+   ],
+   "region": "南"
+  },
+  {
+   "id": "matsumoto",
+   "name": "松本湯",
+   "short": "松本湯",
+   "area": "東中野",
+   "addr": "東京都中野区東中野5-29-12",
+   "lat": 35.711044,
+   "lng": 139.689499,
+   "url": "https://matsumoto-yu.com",
+   "price": "入浴¥600＋サウナ¥500＝大人¥1,100（中学生¥300・小学生¥200・未就学¥100）",
+   "hours": "月〜土 14:00–24:00 / 日 8:00–12:00・15:00–24:00",
+   "closed": "木曜（祝日の場合は営業、翌日振替休業）",
+   "sauna": "男性ドライ 96℃前後 / 女性ドライ 94℃前後 / 女性スチーム 45℃前後",
+   "sauna_max": 96,
+   "water": "15〜17℃（深さ 男湯150cm・女湯135cm）",
+   "water_min": 15,
+   "outdoor": null,
+   "loyly": "オートロウリュ（毎時10・30・50分）",
+   "gender": "男女別",
+   "src": {
+    "price": "https://matsumoto-yu.com/guide",
+    "hours": "https://matsumoto-yu.com/guide",
+    "sauna": "https://matsumoto-yu.com/facilities",
+    "water": "https://matsumoto-yu.com/facilities",
+    "outdoor": "https://matsumoto-yu.com/facilities（屋外の外気浴スペースの記載なし。浴室内に外気を送る畳の休憩スペース「風」あり）",
+    "loyly": "https://matsumoto-yu.com/facilities"
+   },
+   "checked": "2026-12-06",
+   "photo": "img/matsumoto.jpg",
+   "photo_credit": "写真: 松本湯 公式サイト",
+   "photo_src": "https://matsumoto-yu.com/assets/sauna-men-455.jpg",
+   "news": [],
+   "near": [],
+   "region": "西"
+  },
+  {
+   "id": "rooftop",
+   "name": "ROOFTOP（西荻窪）",
+   "short": "ROOFTOP",
+   "area": "西荻窪",
+   "addr": "東京都杉並区西荻南3-14-7 4F",
+   "lat": 35.703617,
+   "lng": 139.600555,
+   "url": "https://rooftopsauna.jp/",
+   "price": "平日 午前1h ¥1,180・2h ¥1,680 / 午後1h ¥1,680 / 1day ¥3,980（土日祝は午前1h ¥1,680〜・1day ¥4,480）",
+   "hours": "8:00〜24:00（最終受付23:00）",
+   "closed": "年中無休",
+   "sauna": null,
+   "sauna_max": null,
+   "water": "屋外のパーソナル水風呂（温度の公式記載なし）",
+   "water_min": null,
+   "outdoor": "屋上の外気浴スペース（屋内・屋外2か所）",
+   "loyly": "オートロウリュ",
+   "gender": "男女",
+   "src": {
+    "price": "https://rooftopsauna.jp/",
+    "hours": "https://rooftopsauna.jp/",
+    "sauna": null,
+    "water": "https://rooftopsauna.jp/",
+    "outdoor": "https://rooftopsauna.jp/",
+    "loyly": "https://rooftopsauna.jp/"
+   },
+   "photo": "img/rooftop.jpg",
+   "photo_credit": "写真: ROOFTOP 公式サイト",
+   "photo_src": "https://rooftopsauna.jp/wp-content/uploads/slider_pc-2.jpg",
+   "news": [
+    {
+     "date": "2026-11-30",
+     "title": "12月イベントカレンダー公開！",
+     "url": "https://rooftopsauna.jp/news/4624"
+    },
+    {
+     "date": "2026-11-27",
+     "title": "5周年記念「特別回数券」100セット限定販売のお知らせ",
+     "url": "https://rooftopsauna.jp/news/4619"
+    }
+   ],
+   "near": [
+    {
+     "name": "熊本ラーメン ひごもんず 西荻窪店",
+     "genre": "熊本ラーメン",
+     "walk": "徒歩約2分",
+     "url": "https://tabelog.com/tokyo/A1319/A131907/13000650/",
+     "note": "11:00〜翌2:00（食べログ）。サウナ後の遅い時間にも"
+    },
+    {
+     "name": "丸福中華そば 西荻店",
+     "genre": "中華そば",
+     "walk": "徒歩約2分",
+     "url": "https://tabelog.com/tokyo/A1319/A131907/13011823/",
+     "note": "11:30〜22:00（食べログ）"
+    },
+    {
+     "name": "コタン",
+     "genre": "ラーメン",
+     "walk": "徒歩約3分",
+     "url": "https://tabelog.com/tokyo/A1319/A131907/13065850/",
+     "note": "昼夜営業（11:45〜14:00 / 18:00〜翌1:00、食べログ）"
+    }
+   ],
+   "checked": "2026-12-06",
+   "region": "西"
+  },
+  {
+   "id": "marushin",
+   "name": "天空のアジト マルシンスパ",
+   "short": "マルシン",
+   "area": "笹塚",
+   "addr": "東京都渋谷区笹塚1-58-6 マルシンビル10F（受付）",
+   "lat": 35.673801,
+   "lng": 139.665848,
+   "url": "https://marushinspa.jp/",
+   "price": "2時間 ¥2,600 / 4時間 ¥3,000（0:00〜4:59入館は ¥3,800 / ¥4,200）",
+   "hours": "9:00〜翌8:00",
+   "closed": null,
+   "sauna": "約90〜100℃（上段ほど高温）",
+   "sauna_max": 100,
+   "water": "約15℃（地下水）",
+   "water_min": 15,
+   "outdoor": null,
+   "loyly": "セルフロウリュ・アウフグース（時間限定）",
+   "gender": "男性のみ（女性は不定期のレディースデー）",
+   "src": {
+    "price": "https://marushinspa.jp/price.html",
+    "hours": "https://marushinspa.jp/news.html",
+    "sauna": "https://marushinspa.jp/about_saunaroom.html",
+    "water": "https://marushinspa.jp/about_saunaroom.html",
+    "outdoor": null,
+    "loyly": "https://marushinspa.jp/about_saunaroom.html"
+   },
+   "photo": "img/marushin.jpg",
+   "photo_credit": "写真: マルシンスパ 公式サイト",
+   "photo_src": "https://marushinspa.jp/images/site/bg_hero_2.jpg",
+   "news": [
+    {
+     "date": "2026-10-17",
+     "title": "10月20日（火）より料金を改定します",
+     "url": "https://marushinspa.jp/news.html"
+    }
+   ],
+   "near": [
+    {
+     "name": "長浜や 笹塚店",
+     "genre": "博多ラーメン",
+     "walk": "徒歩約1分",
+     "url": "https://tabelog.com/tokyo/A1318/A131808/13019974/",
+     "note": "隣接ビル。11:00〜翌4:00（食べログ）"
+    },
+    {
+     "name": "とんくる",
+     "genre": "豚骨ラーメン",
+     "walk": "徒歩約5分",
+     "url": "https://tabelog.com/tokyo/A1318/A131808/13151488/",
+     "note": "11:00〜15:30 / 17:30〜20:00（月曜、食べログ）"
+    },
+    {
+     "name": "麺屋福丸",
+     "genre": "ラーメン",
+     "walk": "徒歩約10分",
+     "url": "https://tabelog.com/tokyo/A1318/A131808/13208773/",
+     "note": "火曜は7:30〜21:30（食べログ）。月曜定休"
+    }
+   ],
+   "checked": "2026-12-06",
+   "region": "西"
+  },
+  {
+   "id": "spajapo",
+   "name": "スパジアムジャポン",
+   "short": "スパジャポ",
+   "area": "東久留米",
+   "addr": "東京都東久留米市上の原2-7-7",
+   "lat": 35.772564,
+   "lng": 139.54422,
+   "url": "https://spajapo.com/",
+   "price": "平日 ¥850 / 土日祝 ¥950（タオル別・レンタルセット¥300）",
+   "hours": "8:00–翌1:00（最終受付0:20）※公式トップの本日表示。曜日で変わる場合あり（月〜木は9:00開始とする掲載あり）",
+   "closed": "無休（メンテナンス休館は告知）",
+   "sauna": "ドライ（高温スチーム＆灼熱旋風・熱熱ロウリュウサウナ）約80℃ / ミネラル塩サウナ約70℃",
+   "sauna_max": 80,
+   "water": "名水の水風呂16〜17℃ / 炭酸水風呂12〜13℃",
+   "water_min": 12,
+   "outdoor": null,
+   "loyly": "オートロウリュ（男性10分・女性15分ごと）",
+   "gender": "男女",
+   "src": {
+    "price": "https://onsen.nifty.com/suginami-onsen/onsen016397/ ・ https://sauna-ikitai.com/saunas/5483（公式サイトに料金のテキスト記載なし。第三者掲載）",
+    "hours": "https://spajapo.com/info/",
+    "sauna": "https://sauna-ikitai.com/saunas/5483（温度は公式に記載なし。サウナイキタイ掲載値）／ロウリュ仕様は https://spajapo.com/spa/",
+    "water": "https://sauna-ikitai.com/saunas/5483（温度は公式に記載なし。サウナイキタイ掲載値）／水風呂・炭酸水風呂の存在は https://spajapo.com/spa/",
+    "outdoor": null,
+    "loyly": "https://spajapo.com/spa/"
+   },
+   "checked": "2026-12-06",
+   "photo": "img/spajapo.jpg",
+   "photo_credit": "写真: スパジアムジャポン 公式サイト",
+   "photo_src": "https://spajapo.com/fcms_image/5_3/2254a0cb35e7f4afeb26a829760361de.jpg",
+   "news": [
+    {
+     "date": "2026-11-30",
+     "title": "12月新メニューのご案内",
+     "url": "https://spajapo.com/news/"
+    },
+    {
+     "date": "2026-11-29",
+     "title": "12月イベントのご案内",
+     "url": "https://spajapo.com/news/"
+    }
+   ],
+   "near": [
+    {
+     "name": "らーめん 虎たん",
+     "genre": "ラーメン・つけ麺",
+     "walk": "館内3階",
+     "url": "https://tabelog.com/en/tokyo/A1328/A132802/13236102/",
+     "note": "スパジャポ館内。食べログ掲載住所は施設と同じ上の原2-7-7"
+    },
+    {
+     "name": "味の民芸 アクロスプラザ東久留米店",
+     "genre": "和食",
+     "walk": null,
+     "url": "https://gurunavi.com/en/gczk149/rst",
+     "note": "上の原1-4-32。営業11:00-21:30（L.O.21:00）。徒歩分数は未確認"
+    }
+   ],
+   "region": "西"
+  },
+  {
+   "id": "skyspa",
+   "name": "スカイスパYOKOHAMA",
+   "short": "スカイスパ",
+   "area": "横浜",
+   "addr": "神奈川県横浜市西区高島2-19-12 スカイビル14F",
+   "lat": 35.4646,
+   "lng": 139.625,
+   "url": "https://www.skyspa.co.jp/",
+   "price": "一般入浴 平日 ¥2,700 / 土日祝 ¥3,500（5時間・館内着タオル込み）",
+   "hours": "24時間（浴室は8:30〜10:30清掃）",
+   "closed": "無休",
+   "sauna": "男性メイン 約90℃ / 女性 80〜85℃",
+   "sauna_max": 90,
+   "water": "男性 約15℃ / 女性 約17℃",
+   "water_min": 15,
+   "outdoor": "なし（通気システム付きの整い椅子のみ）",
+   "loyly": "オートロウリュ（男性メイン・約20分毎）・セルフロウリュ・アウフグース",
+   "gender": "男女",
+   "src": {
+    "price": "https://www.skyspa.co.jp/",
+    "hours": "https://www.skyspa.co.jp/charge/",
+    "sauna": "https://www.skyspa.co.jp/spa_infomens/",
+    "water": "https://www.skyspa.co.jp/spa_infomens/",
+    "outdoor": "https://www.skyspa.co.jp/spa_infomens/",
+    "loyly": "https://www.skyspa.co.jp/spa_infomens/"
+   },
+   "photo": "img/skyspa.jpg",
+   "photo_credit": "写真: スカイスパYOKOHAMA 公式サイト",
+   "photo_src": "https://www.skyspa.co.jp/wp-content/uploads/2021/11/fbdb8691fea38fc6003359a35d7aef00.jpg",
+   "news": [
+    {
+     "date": "2026-12-02",
+     "title": "12/03＿男性メインサウナメンテナンスのご案内",
+     "url": "https://www.skyspa.co.jp/skyspa-news/44830/"
+    },
+    {
+     "date": "2026-11-02",
+     "title": "12/01＿料金改定のおしらせ",
+     "url": "https://www.skyspa.co.jp/skyspa-news/44473/"
+    }
+   ],
+   "near": [
+    {
+     "name": "玉泉亭 横浜ポルタ店",
+     "genre": "町中華・ラーメン",
+     "walk": "徒歩約5分（ポルタB1F）",
+     "url": "https://ssl.tabelog.com/en/kanagawa/A1401/A140101/14001089/",
+     "note": "看板はサンマーメン。横浜駅から徒歩3分と食べログに記載"
+    },
+    {
+     "name": "浪花ろばた 八角 横浜ポルタ店",
+     "genre": "定食・居酒屋",
+     "walk": "徒歩約5分（ポルタB1F）",
+     "url": "https://gurunavi.com/en/g053009/rst",
+     "note": "アジフライ・チキンカツ定食。朝7時から営業（ぐるなび記載）"
+    },
+    {
+     "name": "吾照里 横浜東口ポルタ店",
+     "genre": "韓国料理",
+     "walk": "徒歩約5分（ポルタB1F）",
+     "url": "https://tabelog.com/kanagawa/A1401/A140101/14035240/",
+     "note": "自家製カンジャンケジャンが看板。家庭料理中心"
+    }
+   ],
+   "checked": "2026-12-06",
+   "region": "浜"
+  }
+ ],
+ "seedLog": [
+  {
+   "id": "kogane",
+   "date": "2026-09-10"
+  },
+  {
+   "id": "spajapo",
+   "date": "2026-10-12"
+  },
+  {
+   "id": "matsumoto",
+   "date": "2026-11-09"
+  }
+ ]
+}

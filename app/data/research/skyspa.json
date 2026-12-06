@@ -1,0 +1,67 @@
+{
+ "id": "skyspa",
+ "name": "スカイスパYOKOHAMA",
+ "short": "スカイスパ",
+ "area": "横浜",
+ "addr": "神奈川県横浜市西区高島2-19-12 スカイビル14F",
+ "lat": 35.4646,
+ "lng": 139.625,
+ "url": "https://www.skyspa.co.jp/",
+ "price": "一般入浴 平日 ¥2,700 / 土日祝 ¥3,500（5時間・館内着タオル込み）",
+ "hours": "24時間（浴室は8:30〜10:30清掃）",
+ "closed": "無休",
+ "sauna": "男性メイン 約90℃ / 女性 80〜85℃",
+ "sauna_max": 90,
+ "water": "男性 約15℃ / 女性 約17℃",
+ "water_min": 15,
+ "outdoor": "なし（通気システム付きの整い椅子のみ）",
+ "loyly": "オートロウリュ（男性メイン・約20分毎）・セルフロウリュ・アウフグース",
+ "gender": "男女",
+ "src": {
+  "price": "https://www.skyspa.co.jp/",
+  "hours": "https://www.skyspa.co.jp/charge/",
+  "sauna": "https://www.skyspa.co.jp/spa_infomens/",
+  "water": "https://www.skyspa.co.jp/spa_infomens/",
+  "outdoor": "https://www.skyspa.co.jp/spa_infomens/",
+  "loyly": "https://www.skyspa.co.jp/spa_infomens/"
+ },
+ "photo": "img/skyspa.jpg",
+ "photo_credit": "写真: スカイスパYOKOHAMA 公式サイト",
+ "photo_src": "https://www.skyspa.co.jp/wp-content/uploads/2021/11/fbdb8691fea38fc6003359a35d7aef00.jpg",
+ "news": [
+  {
+   "date": "2026-12-02",
+   "title": "12/03＿男性メインサウナメンテナンスのご案内",
+   "url": "https://www.skyspa.co.jp/skyspa-news/44830/"
+  },
+  {
+   "date": "2026-11-02",
+   "title": "12/01＿料金改定のおしらせ",
+   "url": "https://www.skyspa.co.jp/skyspa-news/44473/"
+  }
+ ],
+ "near": [
+  {
+   "name": "玉泉亭 横浜ポルタ店",
+   "genre": "町中華・ラーメン",
+   "walk": "徒歩約5分（ポルタB1F）",
+   "url": "https://ssl.tabelog.com/en/kanagawa/A1401/A140101/14001089/",
+   "note": "看板はサンマーメン。横浜駅から徒歩3分と食べログに記載"
+  },
+  {
+   "name": "浪花ろばた 八角 横浜ポルタ店",
+   "genre": "定食・居酒屋",
+   "walk": "徒歩約5分（ポルタB1F）",
+   "url": "https://gurunavi.com/en/g053009/rst",
+   "note": "アジフライ・チキンカツ定食。朝7時から営業（ぐるなび記載）"
+  },
+  {
+   "name": "吾照里 横浜東口ポルタ店",
+   "genre": "韓国料理",
+   "walk": "徒歩約5分（ポルタB1F）",
+   "url": "https://tabelog.com/kanagawa/A1401/A140101/14035240/",
+   "note": "自家製カンジャンケジャンが看板。家庭料理中心"
+  }
+ ],
+ "checked": "2026-12-06"
+}

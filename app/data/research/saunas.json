@@ -1,0 +1,67 @@
+{
+ "id": "saunas",
+ "name": "渋谷SAUNAS",
+ "short": "SAUNAS",
+ "area": "渋谷（桜丘）",
+ "addr": "東京都渋谷区桜丘町18-9",
+ "lat": 35.656086,
+ "lng": 139.700836,
+ "url": "https://saunas-saunas.com/shibuya/",
+ "price": "平日 ¥3,200 / 土日祝 ¥3,900（男性2時間30分・女性3時間30分）朝割 ¥1,900 / 夜割 ¥1,900",
+ "hours": "8:00〜24:00",
+ "closed": "不定休（イベント等で休業あり）",
+ "sauna": null,
+ "sauna_max": null,
+ "water": "公式に温度記載なし（水深は SYVÄ 145〜150cm の深水風呂）",
+ "water_min": null,
+ "outdoor": "あり（植栽の外気浴スペース）",
+ "loyly": "オートロウリュ・セルフロウリュ・アウフグース・ウィスキング",
+ "gender": "男女（奇数日・偶数日でエリア入れ替え）",
+ "src": {
+  "price": "https://saunas-saunas.com/shibuya/guide",
+  "hours": "https://saunas-saunas.com/shibuya/",
+  "sauna": null,
+  "water": "https://saunas-saunas.com/shibuya/floormap",
+  "outdoor": "https://saunas-saunas.com/shibuya/floormap",
+  "loyly": "https://saunas-saunas.com/shibuya/floormap"
+ },
+ "photo": "img/saunas.jpg",
+ "photo_credit": "写真: 渋谷SAUNAS 公式サイト",
+ "photo_src": "https://saunas-saunas.com/shibuya/wp-content/themes/saunas-shibuya/assets/img/home/HomeSlideslide--02.jpg",
+ "news": [
+  {
+   "date": "2026-11-22",
+   "title": "11/24(火)休館日のお知らせ",
+   "url": "https://saunas-saunas.com/shibuya/news/382/"
+  },
+  {
+   "date": "2026-10-23",
+   "title": "10/24(土)『SOUND RETREAT DAY』開催",
+   "url": "https://saunas-saunas.com/shibuya/news/366/"
+  }
+ ],
+ "near": [
+  {
+   "name": "中華ソバ 櫻坂",
+   "genre": "ラーメン",
+   "walk": "徒歩約4分",
+   "url": "https://tabelog.com/tokyo/A1303/A130301/13008320/",
+   "note": "魚介と節の中華ソバ。11:00〜22:00（食べログ）"
+  },
+  {
+   "name": "博多天神 渋谷南口店",
+   "genre": "博多ラーメン",
+   "walk": "徒歩約5分",
+   "url": "https://s.tabelog.com/en/tokyo/A1303/A130301/13004828/",
+   "note": "替え玉と朝まで営業の博多ラーメン（Retty記載）"
+  },
+  {
+   "name": "麺屋 大和田",
+   "genre": "家系ラーメン",
+   "walk": "徒歩約5分",
+   "url": "https://tabelog.com/tokyo/A1303/A130301/13273449/",
+   "note": "醤油豚骨の家系。予算1,000円以下（食べログ記載）"
+  }
+ ],
+ "checked": "2026-12-06"
+}

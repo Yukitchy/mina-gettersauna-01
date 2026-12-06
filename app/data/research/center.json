@@ -1,0 +1,67 @@
+{
+ "id": "center",
+ "name": "サウナセンター鶯谷本店",
+ "short": "センター",
+ "area": "鶯谷",
+ "addr": "東京都台東区下谷2-4-7",
+ "lat": 35.720989,
+ "lng": 139.781769,
+ "url": "https://www.sauna-center.jp/sauna-center.html",
+ "price": "3時間入浴 平日1,800円／土日祝2,300円、8時間入浴 平日2,300円／土日祝2,800円（タオル・館内着込み）",
+ "hours": "24時間営業（10:00〜11:00は風呂清掃のため浴室利用不可）",
+ "closed": "年中無休",
+ "sauna": "約96℃（サウナイキタイ掲載。公式に温度記載なし）／ほか6〜7℃のペンギンルーム",
+ "sauna_max": 96,
+ "water": "約13℃（サウナイキタイ掲載。投稿により12〜14℃）",
+ "water_min": 13,
+ "outdoor": "脱衣所横の通路スペースに外気浴席（サウナイキタイ掲載）",
+ "loyly": "アウフグース（平日17・19・21時／土日9・13・15・17・19・21時）",
+ "gender": "男性のみ（レディースデーを不定期開催）",
+ "src": {
+  "price": "https://www.sauna-center.jp/sauna-center.html#fee",
+  "hours": "https://www.sauna-center.jp/sauna-center.html",
+  "sauna": "https://sauna-ikitai.com/saunas/1706",
+  "water": "https://sauna-ikitai.com/saunas/1706",
+  "outdoor": "https://sauna-ikitai.com/saunas/1706",
+  "loyly": "https://www.sauna-center.jp/sauna-center.html#6F"
+ },
+ "checked": "2026-12-06",
+ "photo": "img/center.jpg",
+ "photo_credit": "写真: サウナセンター 公式サイト",
+ "photo_src": "https://www.sauna-center.jp/img/store_sauna-center/floor-guide/floor-guide_6f-04.jpg",
+ "news": [
+  {
+   "date": "2026-05",
+   "title": "6月10日レディースデーの受付開始",
+   "url": "https://www.sauna-center.jp/sauna-center.html"
+  },
+  {
+   "date": "2026-03",
+   "title": "お得な宿泊割引キャンペーン（3/9〜4/9）",
+   "url": "https://www.sauna-center.jp/sauna-center.html"
+  }
+ ],
+ "near": [
+  {
+   "name": "ラーメン長山",
+   "genre": "ラーメン",
+   "walk": "徒歩約3分",
+   "url": "https://tabelog.com/tokyo/A1311/A131104/13045680/",
+   "note": "鶯谷駅南口から徒歩圏のラーメン店。定休日は月曜（食べログ）"
+  },
+  {
+   "name": "関西風手打うどん いらっしゃい",
+   "genre": "うどん",
+   "walk": "徒歩約1分",
+   "url": "https://tabelog.com/tokyo/A1311/A131104/13042758/",
+   "note": "手打ちうどん。定休日は日曜（食べログ）"
+  },
+  {
+   "name": "レストラン香味屋",
+   "genre": "洋食",
+   "walk": "徒歩約5分",
+   "url": "https://tabelog.com/tokyo/A1311/A131104/13003752/",
+   "note": "洋食店。定休日は水・木曜（食べログ）"
+  }
+ ]
+}

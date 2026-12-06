@@ -1,0 +1,67 @@
+{
+ "id": "bunka",
+ "name": "文化浴泉",
+ "short": "文化浴泉",
+ "area": "池尻大橋",
+ "addr": "東京都目黒区東山3-6-8",
+ "lat": 35.649715,
+ "lng": 139.68721,
+ "url": "https://bunkayokusen.com/",
+ "price": "入浴料 大人600円＋サウナ500円（貸しタオル付き）／手ぶらセット（入浴込み）750円",
+ "hours": "平日 14:00〜翌1:00（最終受付0:30）／土日 10:00〜24:00（最終受付23:30）",
+ "closed": "水曜日",
+ "sauna": "約90℃（サウナイキタイ掲載。公式に温度記載なし）",
+ "sauna_max": 90,
+ "water": "約15℃（サウナイキタイ掲載。投稿により13〜17℃）",
+ "water_min": 15,
+ "outdoor": null,
+ "loyly": "オートロウリュ",
+ "gender": null,
+ "src": {
+  "price": "https://bunkayokusen.com/",
+  "hours": "https://bunkayokusen.com/",
+  "sauna": "https://sauna-ikitai.com/saunas/4343",
+  "water": "https://sauna-ikitai.com/saunas/4343",
+  "outdoor": null,
+  "loyly": "https://www.city.meguro.tokyo.jp/meguroplus/special_20260315.html"
+ },
+ "checked": "2026-12-06",
+ "photo": "img/bunka.jpg",
+ "photo_credit": "写真: 文化浴泉 公式サイト",
+ "photo_src": "https://bunkayokusen.com/assets/top_4.jpg",
+ "news": [
+  {
+   "date": "2026-09-01",
+   "title": "9月のお知らせ",
+   "url": "https://bunkayokusen.com/#news"
+  },
+  {
+   "date": "2026-08-25",
+   "title": "営業時間変更のお知らせ",
+   "url": "https://bunkayokusen.com/#news"
+  }
+ ],
+ "near": [
+  {
+   "name": "万豚記 池尻大橋店",
+   "genre": "ラーメン",
+   "walk": "徒歩約2分",
+   "url": "https://tabelog.com/tokyo/A1317/A131705/13020589/",
+   "note": "ラーメン店（食べログ掲載）"
+  },
+  {
+   "name": "町田商店 池尻大橋店",
+   "genre": "家系ラーメン",
+   "walk": "徒歩約3分",
+   "url": "https://tabelog.com/tokyo/A1317/A131705/13315838/",
+   "note": "家系ラーメン（食べログ掲載）"
+  },
+  {
+   "name": "酒と麺 タイノタイ 池尻本店",
+   "genre": "麺・居酒屋",
+   "walk": "徒歩約3分",
+   "url": "https://tabelog.com/tokyo/A1317/A131705/13284171/",
+   "note": "定休日は月曜（食べログ）"
+  }
+ ]
+}

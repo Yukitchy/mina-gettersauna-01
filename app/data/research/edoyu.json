@@ -1,0 +1,67 @@
+{
+ "id": "edoyu",
+ "name": "両国湯屋 江戸遊",
+ "short": "江戸遊",
+ "area": "両国",
+ "addr": "東京都墨田区亀沢1-5-8",
+ "lat": 35.696877,
+ "lng": 139.798538,
+ "url": "https://www.edoyu.com/ryougoku/",
+ "price": "一般 2,970円（会員 2,570円）／3時間 2,400円／60分 1,500円。休日+330円・深夜1〜6時は1時間360円加算（タオル・館内着・岩盤浴着込み）",
+ "hours": "10:00〜翌8:30",
+ "closed": "年中無休（年1〜2回メンテナンス休館）",
+ "sauna": "フィンランドサウナ 約90℃（男女）/ 中温サウナ 約75℃（男湯）/ アロマスチーム 約45℃（女湯）",
+ "sauna_max": 90,
+ "water": "18℃",
+ "water_min": 18,
+ "outdoor": "露天エリアあり（漢方薬湯・寝湯）。外気浴用の椅子は公式に記載なし",
+ "loyly": "オートロウリュ（毎時2回）",
+ "gender": "男女",
+ "src": {
+  "price": "https://www.edoyu.com/ryougoku/guide/",
+  "hours": "https://www.edoyu.com/ryougoku/guide/",
+  "sauna": "https://www.edoyu.com/ryougoku/sauna/",
+  "water": "https://www.edoyu.com/ryougoku/bath/",
+  "outdoor": "https://www.edoyu.com/ryougoku/bath/",
+  "loyly": "https://www.edoyu.com/ryougoku/sauna/"
+ },
+ "checked": "2026-12-06",
+ "photo": "img/edoyu.jpg",
+ "photo_credit": "写真: 両国湯屋 江戸遊 公式サイト",
+ "photo_src": "https://www.edoyu.com/ryougoku/wp-content/themes/edoyu/ryougoku/assets/images/facility/sauna_image_01_01.jpg",
+ "news": [
+  {
+   "date": "2026-10-23",
+   "title": "お食事処営業休止のお知らせ（10/23〜11/3）",
+   "url": "https://www.edoyu.com/ryougoku/news/"
+  },
+  {
+   "date": "2026-10-03",
+   "title": "休館日のご案内（10/20〜10/22）",
+   "url": "https://www.edoyu.com/ryougoku/news/"
+  }
+ ],
+ "near": [
+  {
+   "name": "江戸蕎麦 ほそ川",
+   "genre": "蕎麦",
+   "walk": "徒歩約1分",
+   "url": "https://tabelog.com/tokyo/A1312/A131201/13002967/",
+   "note": "蕎麦店。定休日は月・火曜（食べログ）"
+  },
+  {
+   "name": "文殊 両国本店",
+   "genre": "蕎麦",
+   "walk": "徒歩約4分",
+   "url": "https://tabelog.com/tokyo/A1312/A131201/13047508/",
+   "note": "蕎麦店。定休日は土・日曜（食べログ）"
+  },
+  {
+   "name": "江戸そば 炭火焼 元",
+   "genre": "蕎麦・炭火焼",
+   "walk": "徒歩約7分",
+   "url": "https://tabelog.com/tokyo/A1312/A131201/13030597/",
+   "note": "蕎麦と炭火焼。定休日は日曜・祝日（食べログ）"
+  }
+ ]
+}
