@@ -1,0 +1,12 @@
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;overflow:hidden;position:relative;font-family:"Zen Kaku Gothic New",sans-serif;color:#000f2e;background:#f6ecc8}
+.L{position:absolute;left:72px;top:0;bottom:0;width:520px;display:flex;flex-direction:column;justify-content:center}
+.en{font:800 80px/1 Outfit;letter-spacing:-.015em}
+.ka{font:700 26px/1 "Zen Kaku Gothic New";letter-spacing:.32em;margin-top:14px}
+.cp{font:900 48px/1.25 "Zen Kaku Gothic New";margin-top:44px;letter-spacing:.02em}
+.ds{font:700 24px/1.5 "Zen Kaku Gothic New";margin-top:16px;opacity:.85}
+.ph{position:absolute;width:330px;height:714px;border-radius:52px;background:#000f2e;padding:11px;box-shadow:0 30px 60px rgba(0,15,46,.35)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:42px;display:block}
+.pc{position:absolute;width:900px;border-radius:16px;background:#fcfaf2;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.pc .bar{height:34px;background:#e9e2c6;display:flex;gap:8px;align-items:center;padding-left:16px}.pc .bar i{width:12px;height:12px;border-radius:50%;background:#c9bf9c}
+.pc img{display:block;width:100%}
