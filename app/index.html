@@ -275,7 +275,7 @@ function news(){
  +`<div class="fi" style="grid-template-columns:1fr"><div><span class="d">${esc(D.checked)}</span><b>全${S.length}施設の料金・温度・営業時間を公式サイトで確認</b><small>確認できなかった項目は「未確認」と表示</small></div></div>`;
 }
 /* ---------- map ---------- */
-// 地図の見た目。5案ボード（/tiles/）は ?tile=N で切り替える。ユウキが番号を選んだら TILE_DEFAULT を変える
+// 地図の見た目。5案ボード（/tiles/）は ?tile=N で切り替える。2026-12-07 ユウキ決定で案1（淡グレー）が本番
 const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/',GSI='https://cyberjapandata.gsi.go.jp/xyz/';
 const TILES={
  1:{l:[ESRI+'Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',ESRI+'Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}'],a:'Tiles &copy; Esri',z:16,bg:'#e8e8e4'},
