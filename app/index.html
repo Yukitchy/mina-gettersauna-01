@@ -137,6 +137,17 @@ dl.sp dd.na{color:var(--vi);font-weight:500}
 .gear svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
 .gear[aria-current=page]{background:#fff;color:var(--bl)}
 .tr{display:flex;align-items:center;gap:8px}
+.hb{position:relative}
+#rld.spin svg{animation:rl .7s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes rl{to{transform:rotate(360deg)}}
+#bgmb i{position:absolute;left:50%;top:2px;font:900 12px/1 sans-serif;color:#fff;opacity:0;pointer-events:none}
+#bgmb[aria-pressed=true]{background:#fff;color:var(--bl)}
+#bgmb[aria-pressed=true] svg{animation:sw 1.6s ease-in-out infinite;transform-origin:50% 80%}
+#bgmb[aria-pressed=true] i{animation:fl 2.4s ease-out infinite}
+#bgmb[aria-pressed=true] i+i{animation-delay:1.2s;left:30%}
+@keyframes sw{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-1px)}}
+@keyframes fl{0%{opacity:0;transform:translate(0,0)}20%{opacity:.9}100%{opacity:0;transform:translate(8px,-22px)}}
+@media(prefers-reduced-motion:reduce){#bgmb svg,#bgmb i,#rld svg{animation:none!important}}
 /* area */
 .reg{margin-top:8px}
 .near{margin-top:12px;border-top:2px dotted rgba(0,15,46,.18);padding-top:10px}
@@ -199,14 +210,14 @@ textarea.inp{width:100%;height:90px;font:500 13px/1.4 ui-monospace,monospace}
  .cards.grid{grid-template-columns:repeat(3,1fr)}.cards.g2{grid-template-columns:repeat(2,1fr)}
  .plan{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
  .feed{grid-template-columns:1fr 1fr}
- .gear{display:none}
+ .gear:not(.hb){display:none}
  .dy{min-height:100px;padding:6px}.ev{font-size:12px;padding:1px 6px;-webkit-line-clamp:1}.dy .n{font-size:14px}
  .cal{padding:18px}
  #cdet{margin-top:0}
 }
 </style></head><body>
 <header class="hero"><div class="in">
- <div class="top"><a class="logo" href="#news"><img class="ic ko" src="img/logo-i1.png" alt=""><img class="wd ko" src="img/logo-t2.png" alt="ゲッターザウナ Göttersauna"></a><nav class="pcnav" id="pcnav"></nav><span class="tr"><button class="gear" id="gear" data-go="set" aria-label="設定"></button></span></div>
+ <div class="top"><a class="logo" href="#news"><img class="ic ko" src="img/logo-i1.png" alt=""><img class="wd ko" src="img/logo-t2.png" alt="ゲッターザウナ Göttersauna"></a><nav class="pcnav" id="pcnav"></nav><span class="tr"><button class="gear hb" id="bgmb" aria-label="BGMを再生" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><i>♪</i><i>♫</i></button><button class="gear hb" id="rld" aria-label="再読み込み"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button><audio id="bgm" src="bgm.mp3" loop preload="none"></audio><button class="gear" id="gear" data-go="set" aria-label="設定"></button></span></div>
  <div class="nx" id="nx"></div>
 </div></header>
 <main>
@@ -443,5 +454,11 @@ function roll(){ // 日付を過ぎた次回サ活は巡礼記録へ移す
 function all(keep){if(!$('#mcr').onscroll)$('#mcr').onscroll=mscroll;roll();hero();news();mf();drawPins();area();plan();cal();setv();if(!keep)nav()}
 function init0(){st={me:'y',want:{y:[],m:[]},votes:{y:{d:{},s:{}},m:{d:{},s:{}}},dates:[],next:null,nextAt:0,log:D.seedLog.map(l=>({...l})),at:0}}
 fetch('data/saunas.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;S=j.saunas;st=load();if(!st)init0();all();show()});
+/* ---------- header: bgm / reload ---------- */
+{const a=$('#bgm'),b=$('#bgmb');a.volume=.5;
+b.onclick=e=>{e.stopPropagation();a.paused?a.play().catch(()=>{}):a.pause()};
+a.onplay=()=>{b.setAttribute('aria-pressed','true');b.setAttribute('aria-label','BGMを止める')};
+a.onpause=()=>{b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','BGMを再生')};
+$('#rld').onclick=e=>{e.stopPropagation();e.currentTarget.classList.add('spin');setTimeout(()=>location.reload(),450)};}
 </script>
 </body></html>
