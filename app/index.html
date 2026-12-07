@@ -246,6 +246,20 @@ textarea.inp{width:100%;height:90px;font:500 13px/1.4 ui-monospace,monospace}
 .v4 .hr{background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px}.v4 .hr .m{font:800 22px var(--O);color:var(--nv)}.v4 .hr>p:not(.k):not(.sub):not(.m){font-size:13px;font-weight:700;margin-top:4px}
 .v4 .sr{display:grid;grid-template-columns:3.2em 1fr;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:6px}
 .v4 .sr b{font:800 32px/1 var(--O);color:var(--nv)}.v4 .sr.cw b{color:var(--bl)}.v4 .sr span{font-size:14px;font-weight:900}.v4 .sr em{display:block;font-style:normal;font-size:12px;font-weight:500;color:var(--vi)}
+</style><style>/* 動かす対象: 通常は section、マップだけは画面に貼り付いた .mstage（sectionを動かすと fixed が外れるため） */
+@media(max-width:959px){
+main{position:relative;overflow-x:clip}
+main>section:not([data-tab=map]){margin:0 -16px;padding:0 16px;background:var(--cr)}
+main>section.on,main>section.leave{display:flow-root!important}
+section.leave{position:absolute;top:8px;left:0;right:0;max-height:100vh;overflow:hidden;pointer-events:none;z-index:0}
+section.enter{position:relative;z-index:1;min-height:100vh}
+}
+@media(prefers-reduced-motion:reduce){main>section.leave{display:none!important}*{animation:none!important;transition:none!important}}
+</style><style>/* 下メニュー切替＝slide/ ボード案5「部品が順に流れる＋下線」をそのまま移植 */
+.enter [data-st],.enter .mstage{animation:in .38s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*45ms)}section.leave:not([data-tab=map]),.leave .mstage{animation:out .16s ease-in both}
+@keyframes in{from{opacity:0;transform:translateX(calc(var(--d)*72px))}}@keyframes out{to{opacity:0;transform:translateX(calc(var(--d)*-32px))}}
+#ind{position:fixed;z-index:41;bottom:calc(3px + env(safe-area-inset-bottom));height:3px;width:28px;border-radius:2px;background:var(--ye);transition:left .38s cubic-bezier(.2,.8,.2,1),width .38s;pointer-events:none}
+@media(min-width:960px){#ind{display:none}}
 </style></head><body>
 <header class="hero"><div class="in">
  <div class="top"><a class="logo" href="#news"><img class="ic ko" src="img/logo-i1.png" alt=""><img class="wd ko" src="img/logo-t2w.png" alt="ゲッターザウナ Göttersauna"></a><nav class="pcnav" id="pcnav"></nav><span class="tr"><button class="gear hb" id="bgmb" aria-label="BGMを再生" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><i>♪</i><i>♫</i></button><button class="gear hb" id="rld" aria-label="再読み込み"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button><audio id="bgm" src="bgm.mp3" loop preload="none"></audio><button class="gear" id="gear" data-go="set" aria-label="設定"></button></span></div>
@@ -518,4 +532,15 @@ a.onplay=()=>{b.setAttribute('aria-pressed','true');b.setAttribute('aria-label',
 a.onpause=()=>{b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','BGMを再生')};
 $('#rld').onclick=e=>{e.stopPropagation();e.currentTarget.classList.add('spin');setTimeout(()=>location.reload(),450)};}
 </script>
-</body></html>
+<script>/* 本番index.htmlは無改造。hashchangeで「前の画面(.leave)」と「次の画面(.enter)」に印を付け、向きを body[data-dir]（r=右のタブへ／l=左のタブへ）と --d(1/-1) で渡す */
+(()=>{const T=['news','map','plan','cal','area','set'],b=document.body,sec=k=>document.querySelector(`section[data-tab="${k}"]`);
+let prev=(location.hash||'#news').slice(1),tm;
+const clear=()=>{document.querySelectorAll('section.leave,section.enter').forEach(s=>s.classList.remove('leave','enter'));b.classList.remove('sw')};
+addEventListener('hashchange',()=>{const k=(location.hash||'#news').slice(1);if(k===prev||!T.includes(k)||!T.includes(prev)){prev=k;return}
+ clear();const d=T.indexOf(k)>T.indexOf(prev)?1:-1;b.dataset.dir=d>0?'r':'l';b.style.setProperty('--d',d);
+ sec(prev).classList.add('leave');void b.offsetWidth;sec(k).classList.add('enter');b.classList.add('sw');
+ window.onSlide&&onSlide(sec(k),d);prev=k;clearTimeout(tm);tm=setTimeout(clear,800)});})();
+</script><script>/* 中身の部品に順番(--i)を振る＋下メニューの下線を押したタブへ滑らせる */
+window.onSlide=s=>{[...s.querySelectorAll(':scope>h2,:scope>.lead,:scope>.chipsel,.feed>*,#areas>*,.plan>*>*,.split>div>*,.split>.side,#setv>*')].filter(e=>e.offsetParent).slice(0,9).forEach((e,i)=>{e.dataset.st='';e.style.setProperty('--i',i)});ind()};
+const ind=()=>{const c=document.querySelector('#bn [aria-current]'),x=document.getElementById('ind');if(!x)return;if(!c){x.style.opacity=0;return}const r=c.getBoundingClientRect();x.style.opacity=1;x.style.left=(r.left+r.width/2-14)+'px'};
+document.body.insertAdjacentHTML('beforeend','<i id="ind"></i>');setTimeout(()=>{document.getElementById('ind').style.transition='none';ind();requestAnimationFrame(()=>document.getElementById('ind').style.transition='')},900);addEventListener('resize',ind);</script></body></html>
