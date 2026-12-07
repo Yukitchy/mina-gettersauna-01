@@ -5,10 +5,10 @@
 <meta property="og:type" content="website"><meta property="og:title" content="ゲッターザウナ｜Göttersauna">
 <meta property="og:description" content="巡礼済みと未踏の聖泉マップ、2人の神託、次回サ活の日程調整。">
 <meta property="og:url" content="https://yukitchy.github.io/mina-gettersauna-01/app/">
-<meta property="og:image" content="https://yukitchy.github.io/mina-gettersauna-01/app/og-o5-20261206.png">
+<meta property="og:image" content="https://yukitchy.github.io/mina-gettersauna-01/app/og-o5-logo4-20261207.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex">
 <meta name="theme-color" content="#0067e5">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%230067e5'/%3E%3Cpath d='M0 10q4-3 8 0t8 0v6H0z' fill='%23f6ecc8'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-i4-32.png"><link rel="apple-touch-icon" href="img/apple-touch-icon-i4.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -23,7 +23,7 @@ a{color:var(--bl)}
 .hero{background:var(--bl);color:#fff;position:relative;padding:16px 18px 64px}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 48' preserveAspectRatio='none'%3E%3Cpath d='M0 24C50 4 100 4 150 24S250 44 300 24 350 4 400 24V48H0Z' fill='%23f6ecc8'/%3E%3C/svg%3E") 0 0/100% 100%}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font:800 22px/1 var(--O);letter-spacing:-.01em;color:#fff;text-decoration:none}.logo small{display:block;font:700 12px/1.6 "Zen Kaku Gothic New";letter-spacing:.2em;opacity:.85}
+.logo{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none}.logo .ic{height:36px;width:36px;object-fit:contain;flex:none}.logo .wd{height:30px;max-width:190px;object-fit:contain;object-position:left}img.ko{filter:brightness(0) invert(1)}
 .pcnav{display:none}
 .nx{margin-top:26px}
 .nx .k{font-size:12px;font-weight:900;letter-spacing:.2em;opacity:.9}.nx h1{font:900 30px/1.25 "Zen Kaku Gothic New";margin:6px 0;word-break:keep-all;overflow-wrap:anywhere}
@@ -206,7 +206,7 @@ textarea.inp{width:100%;height:90px;font:500 13px/1.4 ui-monospace,monospace}
 }
 </style></head><body>
 <header class="hero"><div class="in">
- <div class="top"><a class="logo" href="#news">Göttersauna<small>ゲッターザウナ</small></a><nav class="pcnav" id="pcnav"></nav><span class="tr"><button class="gear" id="gear" data-go="set" aria-label="設定"></button></span></div>
+ <div class="top"><a class="logo" href="#news"><img class="ic ko" src="img/logo-i4.png" alt=""><img class="wd ko" src="img/logo-t2.png" alt="ゲッターザウナ Göttersauna"></a><nav class="pcnav" id="pcnav"></nav><span class="tr"><button class="gear" id="gear" data-go="set" aria-label="設定"></button></span></div>
  <div class="nx" id="nx"></div>
 </div></header>
 <main>
