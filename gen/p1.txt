@@ -1,0 +1,6 @@
+BRIEF: The attached image is the current wordmark of 'Göttersauna' (ゲッターザウナ), a private Tokyo sauna-log web app. It sits in a bright blue (#0067e5) header, shown at about 38px tall on phones.
+TASK: Use image generation to redraw it as a two-line stacked lockup, WIDE 1536x1024:
+- Line 1 (top, SMALL): the katakana ゲッターザウナ — exactly 7 characters ゲ ッ タ ー ザ ウ ナ, small ッ, correct standard shapes and dakuten. Bold clean Japanese gothic (sans) style. Cap height about 1/4 of the English line.
+- Line 2 (bottom, LARGE, the main element): 'Göttersauna' in the SAME blackletter lettering as the attached image, including the two water-drop umlauts over the o.
+- Both lines must have EXACTLY the same total width: letter-space the katakana so its left edge and right edge align precisely with the left and right edges of 'Göttersauna'. Tight, even vertical gap between lines.
+- ALL lettering pure solid WHITE #FFFFFF (umlaut drops white too). Background fully TRANSPARENT (real alpha). Nothing else: no icon, no frame, no extra text, no shadow, no gradient, no texture.
