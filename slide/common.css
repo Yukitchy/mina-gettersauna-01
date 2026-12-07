@@ -1,0 +1,9 @@
+/* 動かす対象: 通常は section、マップだけは画面に貼り付いた .mstage（sectionを動かすと fixed が外れるため） */
+@media(max-width:959px){
+main{position:relative;overflow-x:clip}
+main>section:not([data-tab=map]){margin:0 -16px;padding:0 16px;background:var(--cr)}
+main>section.on,main>section.leave{display:flow-root!important}
+section.leave{position:absolute;top:8px;left:0;right:0;max-height:100vh;overflow:hidden;pointer-events:none;z-index:0}
+section.enter{position:relative;z-index:1;min-height:100vh}
+}
+@media(prefers-reduced-motion:reduce){main>section.leave{display:none!important}*{animation:none!important;transition:none!important}}

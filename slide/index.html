@@ -1,0 +1,34 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>ゲッターザウナ 下メニュー切替の動き5案 | 見比べボード</title>
+<meta property="og:title" content="ゲッターザウナ 下メニュー切替の動き5案"><meta property="og:description" content="本番の画面はそのままで、下メニューを押した時に左右どちらへ動いたかが分かるスライドを5通り。各案のスマホ枠はそのまま触れる。"><meta property="og:type" content="website"><meta property="og:url" content="https://yukitchy.github.io/mina-gettersauna-01/slide/"><meta property="og:image" content="https://yukitchy.github.io/mina-gettersauna-01/slide/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../app/img/favicon-i1-32.png"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}body{margin:0;background:#F3F1EC;color:#151413;font:15px/1.7 "Noto Sans JP",sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+header{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:end;padding:30px 0 22px;border-bottom:4px solid #151413}
+header img{width:150px;display:block}.tag{display:inline-block;background:#151413;color:#fff;font:700 12px/1 "Noto Sans JP";padding:6px 9px;letter-spacing:.06em}
+h1{font:900 clamp(26px,4.4vw,40px)/1.2 "Noto Sans JP";margin:10px 0 12px}
+.say{background:#fff;border:2px solid #151413;padding:14px 18px;max-width:860px;position:relative;margin:0}
+.say::before{content:"";position:absolute;left:-12px;bottom:22px;border:10px solid transparent;border-right-color:#151413;border-left:0}
+.brief{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #151413}.brief div{padding:14px 16px 14px 0}.brief b{display:block;font:700 12px "Noto Sans JP";color:#77716A;letter-spacing:.08em}
+article{display:grid;grid-template-columns:1fr 410px;gap:36px;padding:40px 0;border-bottom:1px solid #151413}
+.h{display:flex;gap:14px;align-items:flex-end;margin-bottom:12px}.h b{font:900 72px/.8 Archivo;font-stretch:62%;color:#0067e5}
+h2{font:900 22px/1.3 "Noto Sans JP";margin:0}.tx>p{margin:0 0 14px;font-size:14px}
+dl{display:grid;grid-template-columns:64px 1fr;gap:6px 12px;margin:0 0 14px;font-size:14px;border-top:2px solid #151413;padding-top:12px}dt{font-weight:700;color:#0067e5}dd{margin:0}
+.op{display:block;text-align:center;background:#151413;color:#fff;text-decoration:none;font-weight:700;padding:14px}.op:hover{background:#0067e5}
+.ph{justify-self:center}.ph iframe{width:390px;height:780px;border:10px solid #151413;border-radius:36px;display:block;background:#EDEBE6}.ph p{font-size:13px;text-align:center;margin:8px 0 0;color:#6E695F}
+.notes{padding:24px 0 60px;font-size:14px}.notes h3{font:900 16px "Noto Sans JP";margin:0 0 8px}.notes ul{margin:0;padding-left:1.2em}
+@media(max-width:960px){article{grid-template-columns:1fr}header{display:block}header img{width:84px;float:left;margin:0 14px 6px 0}.say{clear:both;margin-top:14px}.say::before{display:none}.brief{grid-template-columns:1fr}.ph iframe{width:min(390px,calc(100vw - 40px));height:min(780px,80vh)}}</style></head><body><div class="w">
+<header><img src="../mina.webp" alt="赤瀬ミナ"><div><span class="tag">デザインコンサル 赤瀬ミナ</span><h1>ゲッターザウナ 下メニュー切替の動き5案</h1>
+<p class="say">本番の画面と下メニューはそのままで、切り替わる時の動きだけを変えました。全案とも、右のタブへ進むと画面は左へ流れ、左のタブへ戻ると右へ流れます。各案のスマホ枠をそのまま触って、新着・マップ・日程調整・カレンダー・エリアを行き来してください。</p></div></header>
+<div class="brief"><div><b>共通</b>本番のindex.htmlをそのまま使い、動きだけ上から重ねている</div><div><b>動く範囲</b>上の青い帯と下メニューは止めたまま、間の画面だけが横に動く。マップは地図ごと動く</div><div><b>本番</b><a href="../app/">今の本番を開く</a>（動きなしで切り替わる）</div></div>
+<main><article><div class="tx"><div class="h"><b>1</b><h2>画面ごと押し出し</h2></div><p>前の画面を新しい画面がまるごと横へ押し出す。右のタブへ進むと右から入って前の画面は左へ消え、左へ戻ると逆になる。</p>
+<dl><dt>長さ</dt><dd>0.34秒</dd><dt>強さ</dt><dd>いちばん素直。どっちへ動いたかが誰にでも分かる</dd></dl><a class="op" href="1/#news" target="_blank" rel="noopener">案1をスマホで全画面で開く →</a></div>
+<div class="ph"><iframe src="1/#news" title="案1 画面ごと押し出し（スマホ実寸・触れます）" loading="lazy"></iframe><p>↑ 下メニューを押して切り替えを試せます</p></div></article><article><div class="tx"><div class="h"><b>2</b><h2>ずれて重なる</h2></div><p>新しい画面が影を付けて上に重なりながら入り、前の画面は少しだけ遅れて同じ向きへずれて暗くなる。左へ戻る時は上の画面が右へ抜けて、下から前の画面が出てくる。</p>
+<dl><dt>長さ</dt><dd>0.42秒</dd><dt>強さ</dt><dd>iPhoneの「戻る」と同じ文法。奥行きがあって上品</dd></dl><a class="op" href="2/#news" target="_blank" rel="noopener">案2をスマホで全画面で開く →</a></div>
+<div class="ph"><iframe src="2/#news" title="案2 ずれて重なる（スマホ実寸・触れます）" loading="lazy"></iframe><p>↑ 下メニューを押して切り替えを試せます</p></div></article><article><div class="tx"><div class="h"><b>3</b><h2>速く少しだけ</h2></div><p>画面ごと動かさず、56pxだけ横にずらしながら入れ替える。前の画面は反対へ少し逃げて消える。</p>
+<dl><dt>長さ</dt><dd>0.2秒</dd><dt>強さ</dt><dd>いちばん速い。毎日何度も押すなら疲れない</dd></dl><a class="op" href="3/#news" target="_blank" rel="noopener">案3をスマホで全画面で開く →</a></div>
+<div class="ph"><iframe src="3/#news" title="案3 速く少しだけ（スマホ実寸・触れます）" loading="lazy"></iframe><p>↑ 下メニューを押して切り替えを試せます</p></div></article><article><div class="tx"><div class="h"><b>4</b><h2>行き過ぎて戻る</h2></div><p>1番の押し出しに、止まる直前で少し行き過ぎて戻るバネを足した。</p>
+<dl><dt>長さ</dt><dd>0.52秒</dd><dt>強さ</dt><dd>いちばん元気。勢いで向きが体に残る</dd></dl><a class="op" href="4/#news" target="_blank" rel="noopener">案4をスマホで全画面で開く →</a></div>
+<div class="ph"><iframe src="4/#news" title="案4 行き過ぎて戻る（スマホ実寸・触れます）" loading="lazy"></iframe><p>↑ 下メニューを押して切り替えを試せます</p></div></article><article><div class="tx"><div class="h"><b>5</b><h2>部品が順に流れる＋下線</h2></div><p>見出し→説明→カードの順に、0.045秒ずつずれて横から流れ込む。下メニューには黄色い下線が出て、押したタブまで横に滑る。</p>
+<dl><dt>長さ</dt><dd>0.38秒＋ずれ最大0.36秒</dd><dt>強さ</dt><dd>画面と下メニューが同じ向きに動くので、位置関係がいちばん伝わる</dd></dl><a class="op" href="5/#news" target="_blank" rel="noopener">案5をスマホで全画面で開く →</a></div>
+<div class="ph"><iframe src="5/#news" title="案5 部品が順に流れる＋下線（スマホ実寸・触れます）" loading="lazy"></iframe><p>↑ 下メニューを押して切り替えを試せます</p></div></article></main>
+<div class="notes"><h3>決まっていないこと</h3><ul><li>ここで付けた○△×や記録は本番には入らない（別の保存先に逃がしている）</li><li>端末の「視差効果を減らす」がオンの時は、どの案も動かさずに切り替える</li><li>右上の歯車（設定）はいちばん右のタブとして扱った</li><li>選んだ番号を本番に入れる時に、長さを0.05秒単位で詰める</li></ul></div></div></body></html>

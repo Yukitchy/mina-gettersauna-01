@@ -1,0 +1,467 @@
+<!doctype html><html lang="ja"><head><base href="../../app/"><script src="../slide/store.js"></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>案3 速く少しだけ｜ゲッターザウナ 下メニュー切替</title><meta name="robots" content="noindex">
+<meta name="description" content="ユウキとめしあぴのサ活の聖典。巡礼済みと未踏の聖泉マップ、2人の神託、次回サ活の日程調整。">
+
+
+
+
+<meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex">
+<meta name="theme-color" content="#0067e5">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-i1-32.png"><link rel="apple-touch-icon" href="img/apple-touch-icon-i1.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--cr:#f6ecc8;--ow:#fcfaf2;--bl:#0067e5;--nv:#000f2e;--ye:#fed200;--vi:#515a8a;--O:"Outfit","Zen Kaku Gothic New",sans-serif;--nav:72px}
+*{box-sizing:border-box;margin:0;padding:0}p,h1,h2,h3,dd{text-wrap:pretty}
+body{background:var(--cr);color:var(--nv);font:500 15px/1.65 "Zen Kaku Gothic New",sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+a{color:var(--bl)}
+.in{max-width:1180px;margin:0 auto}
+/* hero */
+.hero{background:var(--bl);color:#fff;position:relative;padding:16px 18px 64px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 48' preserveAspectRatio='none'%3E%3Cpath d='M0 24C50 4 100 4 150 24S250 44 300 24 350 4 400 24V48H0Z' fill='%23f6ecc8'/%3E%3C/svg%3E") 0 0/100% 100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none}.logo .ic{height:36px;width:36px;object-fit:contain;flex:none}.logo .wd{height:30px;max-width:190px;object-fit:contain;object-position:left}img.ko{filter:brightness(0) invert(1)}
+.pcnav{display:none}
+.nx{margin-top:26px}
+.nx .k{font-size:12px;font-weight:900;letter-spacing:.2em;opacity:.9}.nx h1{font:900 30px/1.25 "Zen Kaku Gothic New";margin:6px 0;word-break:keep-all;overflow-wrap:anywhere}
+.nx p{font-size:14px;opacity:.92}.nx .dt{font:800 20px/1.3 var(--O);opacity:1}
+.nx .go{display:inline-block;margin-top:12px;background:#fff;color:var(--bl);border-radius:999px;padding:8px 16px;font-weight:900;font-size:14px}
+/* layout */
+main{padding:8px 16px calc(var(--nav) + 40px + env(safe-area-inset-bottom))}
+section[data-tab]{display:none}section[data-tab].on{display:block}
+h2{font:900 24px/1.25 "Zen Kaku Gothic New";margin:26px 0 4px}h2+p.lead{font-size:13px;color:var(--vi);margin-bottom:14px}
+h3.sub{font:900 17px/1.3 "Zen Kaku Gothic New";margin:22px 0 10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.box{background:var(--ow);border-radius:22px;padding:16px 18px}
+.chipsel{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chipsel button{background:var(--ow);border-radius:999px;padding:8px 14px;font-weight:900;font-size:14px}
+.chipsel button[aria-pressed=true]{background:var(--nv);color:#fff}
+/* map（SGJ式の全画面） */
+body.mapmode{overflow:hidden}
+body.mapmode .nx,body.mapmode .hero::after{display:none}
+body.mapmode .hero{padding-bottom:14px}
+body.mapmode main{padding:0}
+.mstage{position:fixed;left:0;right:0;top:var(--hh,64px);bottom:var(--bh,72px);z-index:1;background:#e8e8e4}
+#map{position:absolute;inset:0;z-index:0;background:inherit}
+.leaflet-container{font-family:"Zen Kaku Gothic New",sans-serif}
+.leaflet-control-attribution{font-size:12px!important}
+.mstage .chipsel{position:absolute;z-index:500;left:0;right:0;top:10px;margin:0;padding:0 12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.mstage .chipsel::-webkit-scrollbar{display:none}
+.mstage .chipsel button{flex:none;background:#fff;box-shadow:0 2px 8px rgba(0,15,46,.2)}
+.mstage .chipsel button[aria-pressed=true]{background:var(--nv)}
+#map.far .pin:not(.sel) span{display:none}
+.pin{display:grid;place-items:center}
+.pin i{display:block;width:16px;height:16px;border-radius:50%;background:var(--ow);border:3px solid var(--nv);transition:transform .2s}
+#map.dk .pin:not(.d) i{box-shadow:0 0 0 2px #fff}#map.dk .pin.sel i{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ye)}
+.pin.d i{background:var(--bl);border-color:#fff;box-shadow:0 0 0 2px var(--bl)}
+.pin.o i{width:18px;height:18px;border-radius:3px;transform:rotate(45deg);background:var(--ye);border:3px solid var(--nv)}
+.pin.sel i{transform:scale(1.45);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--nv)}.pin.o.sel i{transform:rotate(45deg) scale(1.45)}
+.pin span{position:absolute;left:24px;top:0;white-space:nowrap;font-size:12px;font-weight:900;color:var(--nv);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.pin.sel span{left:28px;font-size:14px}
+.mcr{position:absolute;z-index:600;left:0;right:0;bottom:12px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 7%;scrollbar-width:none}
+.mcr::-webkit-scrollbar{display:none}
+.mc{flex:none;width:86%;scroll-snap-align:center;display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:10px 14px 10px 10px;text-align:left;box-shadow:0 4px 18px rgba(0,15,46,.22);transition:box-shadow .2s}
+.mc>span{min-width:0}
+.mc.on{box-shadow:0 0 0 3px var(--nv),0 4px 18px rgba(0,15,46,.22)}
+.mc img,.mc .ni{width:84px;height:84px;border-radius:12px;object-fit:cover;background:#dfe6f2;display:block}
+.mc .ar{font-size:12px;font-weight:700;color:var(--vi);display:flex;gap:6px;align-items:center}
+.mc .tg{font-size:12px;font-weight:900;border-radius:999px;padding:0 8px;background:var(--cr);color:var(--nv)}
+.mc .tg.d{background:var(--bl);color:#fff}.mc .tg.o{background:var(--ye)}.mc .tg.n{background:var(--nv);color:#fff}
+.mc b{display:block;font-size:17px;font-weight:900;line-height:1.3;margin:2px 0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc .tp{display:flex;gap:14px;font-size:12px;font-weight:700;color:var(--vi);align-items:baseline}
+.mc .tp em{font:800 20px/1 var(--O);font-style:normal;color:var(--nv);margin-left:3px}.mc .tp .w em{color:var(--bl)}
+.msh{position:absolute;inset:0;z-index:900;background:rgba(0,15,46,.35);display:none}
+.msh.on{display:block}
+.msh .in{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow:auto;background:var(--cr);border-radius:22px 22px 0 0;padding:12px 12px 16px;animation:up .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(30%)}}
+@media(prefers-reduced-motion:reduce){.msh .in{animation:none}}
+.msx{display:block;margin:0 0 10px auto;width:40px;height:40px;border-radius:50%;background:var(--ow);font:800 20px/1 var(--O)}
+/* card */
+.cards{display:grid;gap:14px}
+.c{position:relative;background:var(--ow);border-radius:22px;overflow:hidden}
+.c.o{background:var(--ye)}.c.d{background:#fff}
+.ph{position:relative;aspect-ratio:16/9;background:#dfe6f2;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .cr{position:absolute;right:8px;bottom:6px;font-size:12px;font-weight:700;color:#fff;background:rgba(0,15,46,.6);border-radius:6px;padding:0 6px;max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .cr a{color:#fff}
+.ph .st{position:absolute;left:10px;top:10px;font-size:12px;font-weight:900;background:var(--nv);color:#fff;border-radius:999px;padding:3px 10px}
+.c.d .ph .st{background:var(--bl)}.c.o .ph .st{background:var(--ye);color:var(--nv)}
+.cb{padding:14px 16px 16px}
+.c .h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.c h3{font-size:19px;font-weight:900;line-height:1.35}.c .ar{font-size:12px;font-weight:700;color:var(--vi)}
+.c .wt{font:800 40px/.9 var(--O);color:var(--bl);text-align:right;white-space:nowrap}.c.o .wt{color:var(--nv)}.c .wt small{display:block;font:700 12px "Zen Kaku Gothic New";color:var(--vi);margin-top:6px}
+dl.sp{display:grid;grid-template-columns:5.2em 1fr;gap:4px 10px;margin-top:12px;font-size:14px}
+dl.sp dt{font-size:12px;font-weight:900;color:var(--vi);padding-top:2px}dl.sp dd{font-weight:700}
+dl.sp dd.na{color:var(--vi);font-weight:500}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.want{border-radius:999px;padding:7px 12px;font-size:13px;font-weight:900;background:var(--cr)}
+.c.o .want{background:rgba(255,255,255,.6)}
+.want[aria-pressed=true]{background:var(--nv);color:#fff}
+.offi{margin-left:auto;font-size:13px;font-weight:900;text-decoration:none;border-bottom:2px solid currentColor}
+.c.o .offi{color:var(--nv)}
+.ck{font-size:12px;color:var(--vi);margin-top:10px}
+/* news */
+.feed{display:grid;gap:10px}
+.fi{display:grid;grid-template-columns:64px 1fr;gap:12px;background:var(--ow);border-radius:18px;padding:10px;text-decoration:none;color:inherit;align-items:center}
+.fi img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:#dfe6f2}
+.fi .d{font:800 13px var(--O);color:var(--bl)}.fi b{display:block;font-size:14px;line-height:1.45}.fi small{font-size:12px;color:var(--vi);font-weight:700}
+/* news kind */
+.fi .kd{display:inline-block;font-size:12px;font-weight:900;border-radius:999px;padding:0 8px;margin-left:6px;background:var(--nv);color:#fff;vertical-align:1px}
+.fi .kd.閉店,.fi .kd.移転{background:var(--vi)}.fi .kd.新規開店{background:var(--ye);color:var(--nv)}
+/* calendar */
+.cal{background:var(--ow);border-radius:22px;padding:12px}
+.calh{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 10px}
+.calh b{font:800 22px/1 var(--O)}.calh b small{font:900 13px "Zen Kaku Gothic New";margin-left:6px}
+.calh button{width:40px;height:40px;border-radius:50%;background:var(--cr);font:800 18px/1 var(--O)}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cg .w{font-size:12px;font-weight:900;color:var(--vi);text-align:center;padding:2px 0}
+.dy{min-height:62px;border-radius:12px;background:#fff;padding:4px;display:flex;flex-direction:column;align-items:stretch;gap:2px;text-align:left;overflow:hidden}
+.dy.x{background:transparent;pointer-events:none}
+.dy .n{font:700 13px/1.2 var(--O);padding:1px 2px}
+.dy.t .n{color:var(--bl);font-weight:800}.dy.t{box-shadow:inset 0 0 0 2px var(--bl)}
+.dy.on{outline:3px solid var(--nv);outline-offset:1px}
+.ev{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:12px;font-weight:900;line-height:1.35;border-radius:6px;padding:1px 2px;word-break:break-all;overflow:hidden}
+.ev.e-log{background:var(--bl);color:#fff}.ev.e-next{background:var(--ye);color:var(--nv)}.ev.e-cand{box-shadow:inset 0 0 0 1.5px var(--vi);color:var(--vi)}
+.cleg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:700;padding:10px 4px 0}.cleg .ev{display:inline-block;padding:1px 8px}
+.cdet{display:grid;gap:14px}
+#cdet{margin-top:24px}
+.ck2{font-size:12px;font-weight:900;letter-spacing:.2em;color:var(--vi)}
+.dh{font:900 20px/1.3 "Zen Kaku Gothic New";margin:2px 0 8px}
+.dl{display:grid;gap:8px}
+.dl button{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:var(--ow);border-radius:16px;padding:10px 14px;text-align:left}
+.dl .d{font:800 15px var(--O);color:var(--bl)}.dl b{font-weight:900}
+.gear{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;flex:none}
+.gear svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.gear[aria-current=page]{background:#fff;color:var(--bl)}
+.tr{display:flex;align-items:center;gap:8px}
+.hb{position:relative}
+#rld.spin svg{animation:rl .7s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes rl{to{transform:rotate(360deg)}}
+#bgmb i{position:absolute;left:50%;top:2px;font:900 12px/1 sans-serif;color:#fff;opacity:0;pointer-events:none}
+#bgmb[aria-pressed=true]{background:#fff;color:var(--bl)}
+#bgmb[aria-pressed=true] svg{animation:sw 1.6s ease-in-out infinite;transform-origin:50% 80%}
+#bgmb[aria-pressed=true] i{animation:fl 2.4s ease-out infinite}
+#bgmb[aria-pressed=true] i+i{animation-delay:1.2s;left:30%}
+@keyframes sw{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-1px)}}
+@keyframes fl{0%{opacity:0;transform:translate(0,0)}20%{opacity:.9}100%{opacity:0;transform:translate(8px,-22px)}}
+@media(prefers-reduced-motion:reduce){#bgmb svg,#bgmb i,#rld svg{animation:none!important}}
+/* area */
+.reg{margin-top:8px}
+.near{margin-top:12px;border-top:2px dotted rgba(0,15,46,.18);padding-top:10px}
+.near p.k{font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--vi);margin-bottom:4px}
+.near li{list-style:none;font-size:14px;padding:3px 0;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.near li a{font-weight:900}.near li span{font-size:12px;color:var(--vi);font-weight:700}
+/* plan */
+.next{background:var(--nv);color:#fff;border-radius:22px;padding:18px}
+.next .k{font-size:12px;font-weight:900;letter-spacing:.2em;color:var(--ye)}
+.next h3{font-size:22px;font-weight:900;margin:4px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.inp{background:#fff;border:2px solid transparent;border-radius:12px;padding:9px 12px;font-size:16px;min-width:0}
+.inp:focus{outline:none;border-color:var(--bl)}
+.btn{background:var(--bl);color:#fff;border-radius:999px;padding:10px 18px;font-weight:900;font-size:14px}
+.btn.y{background:var(--ye);color:var(--nv)}.btn.g{background:var(--cr);color:var(--nv)}
+table.vt{width:100%;border-collapse:collapse;font-size:14px}
+table.vt th,table.vt td{padding:8px 4px;border-bottom:1px solid rgba(0,15,46,.1);text-align:center}
+table.vt th:first-child,table.vt td:first-child{text-align:left;font-weight:900}
+table.vt th{font-size:12px;color:var(--vi)}
+.vb{width:40px;height:34px;border-radius:10px;background:var(--cr);font:800 17px var(--O)}
+.vb[data-v="2"]{background:var(--bl);color:#fff}.vb[data-v="1"]{background:var(--ye)}.vb[data-v="0"]{background:var(--nv);color:#fff}
+tr.best td{background:rgba(254,210,0,.25)}
+.del{color:var(--vi);font-size:13px;font-weight:700;text-decoration:underline}
+.lg{background:var(--nv);color:#fff;border-radius:22px;padding:6px 18px}
+.lg .e{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14)}.lg .e:last-child{border:0}
+.lg .d{font:800 18px/1.2 var(--O);color:var(--ye)}.lg b{font-weight:900}.lg .s{font-size:13px;font-weight:700;margin:2px 0}.lg .s span{color:var(--ye)}.lg p{font-size:13px;opacity:.85}
+.lg .del{color:#cfd6ee}
+.star button{font-size:20px;color:var(--ye);padding:0 1px}
+.empty{color:var(--vi);font-size:14px;padding:6px 0}
+/* settings */
+.set .box+ .box{margin-top:12px}
+textarea.inp{width:100%;height:90px;font:500 13px/1.4 ui-monospace,monospace}
+.note{font-size:12px;color:var(--vi);margin-top:8px}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav) + 24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--nv);color:#fff;padding:10px 18px;border-radius:999px;font-weight:900;font-size:14px;opacity:0;transition:.2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+/* bottom nav (SP) */
+.bn{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--nv);padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);align-items:end}
+.bn button{display:grid;justify-items:center;gap:2px;color:#aab3d6;font-size:12px;font-weight:700;padding:4px 0}
+.bn svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bn button[aria-current=page]{color:#fff}
+.bn .mid{color:var(--nv)}.bn .mid .r{width:60px;height:60px;border-radius:50%;background:var(--ye);display:grid;place-items:center;margin-top:-26px;box-shadow:0 0 0 5px var(--nv)}
+.bn .mid>span:last-child{color:var(--ye)}.bn .mid .r{color:var(--nv)}.bn .mid[aria-current=page] .r{background:#fff}
+@media(min-width:960px){
+ :root{--nav:0px}
+ .bn{display:none}
+ .hero{padding:22px 40px 92px}.hero::after{height:66px}
+ .pcnav{display:flex;gap:4px;margin-left:auto;margin-right:12px}
+ .pcnav button{color:#fff;font-weight:900;font-size:14px;padding:8px 14px;border-radius:999px;opacity:.85}
+ .pcnav button[aria-current=page]{background:#fff;color:var(--bl);opacity:1}
+ .pcnav button.mid{background:var(--ye);color:var(--nv);opacity:1}
+ .pcnav button.mid[aria-current=page]{box-shadow:0 0 0 3px #fff}
+ .nx{max-width:760px}.nx h1{font-size:48px}
+ main{max-width:1180px;margin:0 auto;padding:0 40px 80px}
+ body.mapmode .hero{padding-bottom:18px}
+ .mc{width:340px}.mcr{padding:0 24px;scroll-snap-type:none}
+ .msh{background:none;pointer-events:none}
+ .msh .in{pointer-events:auto;left:auto;right:24px;top:70px;bottom:auto;width:420px;max-height:calc(100% - 200px);border-radius:22px;box-shadow:0 12px 40px rgba(0,15,46,.3);animation:none}
+ .split{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:start}
+ .split .side{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding-bottom:8px}
+ .cards.grid{grid-template-columns:repeat(3,1fr)}.cards.g2{grid-template-columns:repeat(2,1fr)}
+ .plan{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+ .feed{grid-template-columns:1fr 1fr}
+ .gear:not(.hb){display:none}
+ .dy{min-height:100px;padding:6px}.ev{font-size:12px;padding:1px 6px;-webkit-line-clamp:1}.dy .n{font-size:14px}
+ .cal{padding:18px}
+ #cdet{margin-top:0}
+}
+</style><link rel="stylesheet" href="../slide/common.css"><style>/* 案3 速く少しだけ */
+section.enter:not([data-tab=map]),.enter .mstage{animation:in .2s cubic-bezier(0,0,.2,1) .06s both}section.leave:not([data-tab=map]),.leave .mstage{animation:out .12s cubic-bezier(.4,0,1,1) both}
+@keyframes in{from{opacity:0;transform:translateX(calc(var(--d)*56px))}}@keyframes out{to{opacity:0;transform:translateX(calc(var(--d)*-56px))}}
+</style></head><body>
+<header class="hero"><div class="in">
+ <div class="top"><a class="logo" href="#news"><img class="ic ko" src="img/logo-i1.png" alt=""><img class="wd ko" src="img/logo-t2.png" alt="ゲッターザウナ Göttersauna"></a><nav class="pcnav" id="pcnav"></nav><span class="tr"><button class="gear hb" id="bgmb" aria-label="BGMを再生" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><i>♪</i><i>♫</i></button><button class="gear hb" id="rld" aria-label="再読み込み"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button><audio id="bgm" src="bgm.mp3" loop preload="none"></audio><button class="gear" id="gear" data-go="set" aria-label="設定"></button></span></div>
+ <div class="nx" id="nx"></div>
+</div></header>
+<main>
+ <section data-tab="news"><h2>神殿の新着</h2><p class="lead">リニューアル・新規開店・閉店・移転・大規模改装だけを載せる。細かいお知らせは各施設の公式で。</p><div class="feed" id="feed"></div></section>
+ <section data-tab="map"><h2 class="vh">聖泉マップ</h2><div class="mstage" id="mstage"><div id="map"></div><div class="chipsel" id="mf"></div><div class="mcr" id="mcr"></div><div class="msh" id="msh"><div class="in" id="mshi"></div></div></div></section>
+ <section data-tab="plan"><h2>日程調整</h2><p class="lead">候補日とサウナに2人で○△×を付けて、次回サ活を決める。</p><div class="plan"><div id="plan1"></div><div id="plan2"></div></div></section>
+ <section data-tab="cal"><div class="split"><div><h2>サ活カレンダー</h2><p class="lead">行ったサ活と、これからの予定。日にちを押すと詳細。</p><div class="cal" id="calv"></div>
+  <div class="cleg"><span class="ev e-log">巡礼済</span><span class="ev e-next">次回サ活</span><span class="ev e-cand">候補日</span></div></div>
+  <div class="side" id="cdet"></div></div></section>
+ <section data-tab="area"><h2>エリアの聖域</h2><p class="lead">エリアごとのサウナと、徒歩圏のサ飯。</p><div class="chipsel" id="af"></div><div id="areas"></div></section>
+ <section data-tab="set" class="set"><h2>設定</h2><p class="lead">この端末の持ち主と、2人の間のデータ共有。</p><div id="setv"></div></section>
+</main>
+<nav class="bn" id="bn" aria-label="メニュー"></nav>
+<div class="toast" id="toast"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const WHO={y:'ユウキ',m:'めしあぴ'},OTHER={y:'m',m:'y'};
+const IC={news:'<path d="M4 5h12v14H6a2 2 0 0 1-2-2zM16 9h4v8a2 2 0 0 1-2 2h-2M7 9h6M7 13h6"/>',
+ map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',
+ plan:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 14l2 2 4-4"/>',
+ area:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>'};
+IC.cal='<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h2M14 14h2M8 17h2"/>';
+const TABS=[['news','新着'],['map','マップ'],['plan','日程調整'],['cal','カレンダー'],['area','エリア'],['set','設定']];
+const BN=['news','map','plan','cal','area']; // 設定はスマホでは右上の歯車
+let calM=null,calSel=null;
+let D,S,st,map,markers={},mfilter='all',afilter='all',sel=null;
+const KEY='gottersauna.v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){st.at=Date.now();localStorage.setItem(KEY,JSON.stringify(st))}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+const by=id=>S.find(s=>s.id===id);
+const done=id=>st.log.some(l=>l.id===id);
+const oracle=s=>st.want.y.includes(s.id)&&st.want.m.includes(s.id);
+const stars=n=>'★'.repeat(n||0)+'☆'.repeat(5-(n||0));
+const fmtD=d=>{if(!d)return'';const t=new Date(d+'T00:00:00');return`${t.getMonth()+1}月${t.getDate()}日（${'日月火水木金土'[t.getDay()]}）`};
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+
+/* ---------- hero ---------- */
+function hero(){
+ const N=st.next;
+ if(N&&N.date&&new Date(N.date+'T23:59')>=today()){
+  const s=by(N.id);
+  $('#nx').innerHTML=`<div><p class="k">次の神託</p><h1>${esc(s?s.name:'サウナ未定')}</h1><p class="dt">${fmtD(N.date)}${N.time?' '+esc(N.time):''}</p><p>${N.with?esc(N.with)+'と・':''}${s?esc(s.area):''}${N.meet?'・集合 '+esc(N.meet):''}</p></div>`;
+ }else{
+  $('#nx').innerHTML=`<div><p class="k">次の神託</p><h1>まだ降りていない</h1><p>次回サ活は未定。2人で候補を出し合う。</p><button class="go" data-go="plan">日程調整を開く</button></div>`;
+ }
+}
+/* ---------- card ---------- */
+function v(x){return x==null||x===''?'<dd class="na">未確認</dd>':`<dd>${esc(x)}</dd>`}
+function card(s){
+ const d=done(s.id),o=oracle(s),last=st.log.filter(l=>l.id===s.id).map(l=>l.date).sort().pop();
+ return`<article class="c ${d?'d':o?'o':''}" id="c-${s.id}">
+ <div class="ph">${s.photo?`<img src="${esc(s.photo)}" alt="${esc(s.name)}" loading="lazy">`:''}<span class="st">${d?'巡礼済 '+esc(last.slice(5).replace('-','/')):esc(stat(s)[1])}</span>${s.photo?`<span class="cr">${s.photo_src?`<a href="${esc(s.photo_src)}" target="_blank" rel="noopener">${esc(s.photo_credit||'写真: 公式サイト')}</a>`:esc(s.photo_credit||'')}</span>`:''}</div>
+ <div class="cb"><div class="h"><div><p class="ar">${esc(s.area)}</p><h3>${esc(s.name)}</h3></div>${s.water_min!=null?`<p class="wt">${s.water_min}°<small>水風呂</small></p>`:''}</div>
+ <dl class="sp"><dt>料金</dt>${v(s.price)}<dt>営業時間</dt>${v(s.hours+(s.closed?'（'+s.closed+'）':''))}<dt>サウナ</dt>${v(s.sauna)}<dt>水風呂</dt>${v(s.water)}<dt>外気浴</dt>${v(s.outdoor)}<dt>ロウリュ</dt>${v(s.loyly)}</dl>
+ <div class="act">${['y','m'].map(p=>`<button class="want" data-want="${p}:${s.id}" aria-pressed="${st.want[p].includes(s.id)}">${WHO[p]} 行きたい</button>`).join('')}${s.url?`<a class="offi" href="${esc(s.url)}" target="_blank" rel="noopener">公式サイト</a>`:''}</div>
+ <p class="ck">${/ikitai|nifty/.test(JSON.stringify(s.src||{}))?'一部の項目は公式に記載がなく、サウナイキタイ等の掲載値。':''}公式情報の確認日 ${esc(s.checked||D.checked)}。料金や時間は変わるので、行く前に公式で再確認。</p></div></article>`;
+}
+/* ---------- news ---------- */
+function news(){
+ const it=(D.news||[]).map(n=>({...n,s:by(n.id)||{name:n.name}}));
+ it.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ $('#feed').innerHTML=(it.length?it.map(n=>`<a class="fi" href="${esc(n.url)}" target="_blank" rel="noopener"${n.s.photo?'':' style="grid-template-columns:1fr"'}>${n.s.photo?`<img src="${esc(n.s.photo)}" alt="" loading="lazy">`:''}<div><span class="d">${esc(n.date)}</span>${n.kind?`<span class="kd ${esc(n.kind)}">${esc(n.kind)}</span>`:''}<b>${esc(n.title)}</b><small>${esc(n.s.name)}</small></div></a>`).join(''):'<p class="empty">いま大きな動きはない。</p>')
+ +`<div class="fi" style="grid-template-columns:1fr"><div><span class="d">${esc(D.checked)}</span><b>全${S.length}施設の料金・温度・営業時間を公式サイトで確認</b><small>確認できなかった項目は「未確認」と表示</small></div></div>`;
+}
+/* ---------- map ---------- */
+// 地図の見た目。5案ボード（/tiles/）は ?tile=N で切り替える。2026-12-07 ユウキ決定で案1（淡グレー）が本番
+const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/',GSI='https://cyberjapandata.gsi.go.jp/xyz/';
+const TILES={
+ 1:{l:[ESRI+'Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',ESRI+'Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}'],a:'Tiles &copy; Esri',z:16,bg:'#e8e8e4'},
+ 2:{l:[ESRI+'Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',ESRI+'Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}'],a:'Tiles &copy; Esri',z:16,bg:'#262626',dk:1},
+ 3:{l:[GSI+'pale/{z}/{x}/{y}.png'],a:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">地理院タイル</a>',z:18,bg:'#efe4cc',f:'grayscale(1) sepia(.6) contrast(.88) brightness(1.04)'},
+ 4:{l:[GSI+'pale/{z}/{x}/{y}.png'],a:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">地理院タイル</a>',z:18,bg:'#dde9f7',f:'grayscale(1) sepia(1) hue-rotate(178deg) saturate(1.6) brightness(1.04) contrast(.92)'},
+ 5:{l:[ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}',ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],a:'Tiles &copy; Esri',z:18,bg:'#3a4a3a',dk:1}};
+const TILE_DEFAULT=1,TILE=TILES[new URLSearchParams(location.search).get('tile')]||TILES[TILE_DEFAULT];
+function stat(s){return done(s.id)?['d','巡礼済']:st.next?.id===s.id&&st.next.date?['n','次回 '+st.next.date.slice(5).replace('-','/')]:oracle(s)?['o','神託']:['','未踏']}
+const zbase=s=>done(s.id)?0:oracle(s)?200:100;
+function pinIcon(s){const c=done(s.id)?'d':oracle(s)?'o':'';return L.divIcon({className:'',html:`<div class="pin ${c} ${sel===s.id?'sel':''}"><i></i><span>${esc(s.short||s.name)}</span></div>`,iconSize:[22,22],iconAnchor:[11,11]})}
+function mapInit(){
+ if(map||typeof L==='undefined')return;
+ map=L.map('map',{zoomControl:false,attributionControl:true}).setView([35.69,139.72],11);
+ $('#mstage').style.background=TILE.bg;
+ TILE.l.forEach(u=>L.tileLayer(u,{maxZoom:18,maxNativeZoom:TILE.z,attribution:TILE.a}).addTo(map));
+ $('#map').classList.toggle('dk',!!TILE.dk);
+ if(TILE.f)map.getPane('tilePane').style.filter=TILE.f;
+ const zl=()=>$('#map').classList.toggle('far',map.getZoom()<13);map.on('zoomend',zl);zl();
+ drawPins(true);
+}
+function vis(s){return mfilter==='all'||(mfilter==='todo'&&!done(s.id))||(mfilter==='oracle'&&oracle(s)&&!done(s.id))||(mfilter==='done'&&done(s.id))}
+const mlist=()=>S.filter(s=>s.lat&&vis(s)).sort((a,b)=>a.lng-b.lng); // 西→東に並べて、スワイプで地図を横に旅する
+function drawPins(fit){
+ if(!map)return;Object.values(markers).forEach(m=>m.remove());markers={};
+ const V=mlist();if(!V.some(s=>s.id===sel))sel=V[0]?.id||null;
+ V.forEach(s=>{markers[s.id]=L.marker([s.lat,s.lng],{icon:pinIcon(s),zIndexOffset:sel===s.id?1000:zbase(s)}).addTo(map).on('click',()=>pick(s.id))});
+ if(fit&&V.length)map.fitBounds(L.latLngBounds(V.map(s=>[s.lat,s.lng])),{paddingTopLeft:[30,60],paddingBottomRight:[30,130],maxZoom:13});
+ $('#mcr').innerHTML=V.map(mini).join('');mark(sel);
+}
+function mini(s){const[c,t]=stat(s);
+ return`<button class="mc" data-mc="${s.id}">${s.photo?`<img src="${esc(s.photo)}" alt="" loading="lazy">`:'<span class="ni"></span>'}<span><span class="ar"><span class="tg ${c}">${esc(t)}</span>${esc(s.area)}</span><b>${esc(s.name)}</b><span class="tp"><span>サウナ<em>${s.sauna_max!=null?s.sauna_max+'°':'–'}</em></span><span class="w">水風呂<em>${s.water_min!=null?s.water_min+'°':'–'}</em></span></span></span></button>`}
+function mark(id){sel=id;Object.entries(markers).forEach(([k,m])=>{const s=by(k);m.setIcon(pinIcon(s));m.setZIndexOffset(k===id?1000:zbase(s))});
+ document.querySelectorAll('.mc').forEach(c=>c.classList.toggle('on',c.dataset.mc===id))}
+let mlock=false,mt;
+function pick(id){mark(id);const cr=$('#mcr'),el=cr.querySelector(`[data-mc="${id}"]`);if(!el)return;
+ mlock=true;cr.scrollTo({left:el.offsetLeft-(cr.clientWidth-el.offsetWidth)/2,behavior:'smooth'});clearTimeout(mt);mt=setTimeout(()=>mlock=false,700)}
+function mscroll(){if(mlock)return;clearTimeout(mt);mt=setTimeout(()=>{const cr=$('#mcr'),mid=cr.scrollLeft+cr.clientWidth/2;
+ const c=[...cr.children].reduce((a,b)=>Math.abs(b.offsetLeft+b.offsetWidth/2-mid)<Math.abs(a.offsetLeft+a.offsetWidth/2-mid)?b:a,cr.children[0]);
+ if(c&&c.dataset.mc!==sel){mark(c.dataset.mc);const s=by(sel);map.panTo([s.lat,s.lng],{animate:true})}},120)}
+function sheet(id){const e=$('#msh');if(!id){e.classList.remove('on');e.dataset.id='';return}
+ e.dataset.id=id;$('#mshi').innerHTML=`<button class="msx" data-msx aria-label="閉じる">×</button>${card(by(id)).replace(/ id="c-[^"]+"/,'')}`;e.classList.add('on');$('#mshi').scrollTop=0}
+function mlayout(){const h=$('.hero').getBoundingClientRect().bottom,bn=$('#bn');
+ document.documentElement.style.setProperty('--hh',h+'px');
+ document.documentElement.style.setProperty('--bh',(getComputedStyle(bn).display==='none'?0:innerHeight-bn.getBoundingClientRect().top)+'px');map&&map.invalidateSize()}
+addEventListener('resize',()=>document.body.classList.contains('mapmode')&&mlayout());
+/* ---------- area ---------- */
+function area(){
+ $('#af').innerHTML=[['all','すべて'],...D.regions.map(r=>[r.k,r.name])].map(([k,n])=>`<button data-af="${k}" aria-pressed="${afilter===k}">${n}</button>`).join('');
+ $('#areas').innerHTML=D.regions.filter(r=>afilter==='all'||afilter===r.k).map(r=>{const L2=S.filter(s=>s.region===r.k);if(!L2.length)return'';
+  return`<div class="reg"><h3 class="sub">${r.name}<span style="font-size:13px;color:var(--vi);margin-left:8px">${[...new Set(L2.map(s=>s.area))].join('・')}</span></h3><div class="cards g2">${L2.map(s=>card(s).replace('</div></article>',`${nearHtml(s)}</div></article>`)).join('')}</div></div>`}).join('');
+}
+function nearHtml(s){const n=s.near||[];if(!n.length)return'';
+ return`<div class="near"><p class="k">徒歩圏のサ飯</p><ul>${n.map(x=>`<li>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:`<b>${esc(x.name)}</b>`}<span>${esc([x.genre,x.walk].filter(Boolean).join('・'))}</span>${x.note?`<span>${esc(x.note)}</span>`:''}</li>`).join('')}</ul></div>`}
+/* ---------- plan ---------- */
+const VS=['×','△','○'];
+function vbtn(kind,key,p){const val=st.votes[p][kind][key];return`<button class="vb" data-vote="${kind}|${key}|${p}" data-v="${val??''}" aria-label="${WHO[p]}">${val==null?'–':VS[val]}</button>`}
+function score(kind,key){return['y','m'].reduce((a,p)=>a+(st.votes[p][kind][key]??-9),0)}
+function plan(){
+ const N=st.next,s=N&&by(N.id);
+ const dates=st.dates.filter(d=>new Date(d+'T23:59')>=today()).sort();
+ const bestD=dates.length?dates.reduce((a,b)=>score('d',b)>score('d',a)?b:a):null;
+ const cands=S.filter(x=>!done(x.id)).sort((a,b)=>score('s',b.id)-score('s',a.id)||oracle(b)-oracle(a));
+ const bestS=cands.find(x=>score('s',x.id)>=0)||null;
+ $('#plan1').innerHTML=`<div class="next"><p class="k">次回サ活</p>${N&&N.date?`<h3>${esc(s?s.name:'サウナ未定')}</h3><p>${fmtD(N.date)} ${esc(N.time||'')}${N.with?'　'+esc(N.with)+'と':''}${N.meet?'　集合 '+esc(N.meet):''}</p><p style="margin-top:10px"><button class="del" data-act="clearnext">取り消す</button></p>`:`<h3>未定</h3><p>下の候補で2人とも○の組み合わせが出たら「これで決定」。</p>`}</div>
+ <h3 class="sub">候補日</h3><div class="box"><div class="row"><input class="inp" type="date" id="nd" min="${new Date().toISOString().slice(0,10)}"><button class="btn" data-act="adddate">候補日を足す</button></div>
+ ${dates.length?`<table class="vt" style="margin-top:12px"><tr><th>日付</th><th>ユウキ</th><th>めしあぴ</th><th></th></tr>${dates.map(d=>`<tr class="${d===bestD&&score('d',d)>=2?'best':''}"><td>${fmtD(d)}</td><td>${vbtn('d',d,'y')}</td><td>${vbtn('d',d,'m')}</td><td><button class="del" data-deldate="${d}">消す</button></td></tr>`).join('')}</table>`:'<p class="empty" style="margin-top:10px">候補日はまだない。</p>'}
+ <p class="note">○を押すたびに ○→△→×→未回答 と変わる。2人とも○の日に色が付く。</p></div>
+ <h3 class="sub">決める</h3><div class="box"><div class="row"><select class="inp" id="pd">${dates.map(d=>`<option value="${d}" ${d===bestD?'selected':''}>${fmtD(d)}</option>`).join('')||'<option value="">候補日なし</option>'}</select>
+ <select class="inp" id="ps">${cands.map(x=>`<option value="${x.id}" ${bestS&&x.id===bestS.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
+ <div class="row" style="margin-top:8px"><input class="inp" id="pt" placeholder="時刻 例 13:00" style="width:9em"><input class="inp" id="pm" placeholder="集合場所" style="flex:1"></div>
+ <p style="margin-top:12px"><button class="btn y" data-act="decide">これで決定</button></p></div>`;
+ $('#plan2').innerHTML=`<h3 class="sub">候補サウナ</h3><div class="box"><table class="vt"><tr><th>未踏の聖泉</th><th>ユウキ</th><th>めしあぴ</th></tr>${cands.map(x=>`<tr class="${oracle(x)?'best':''}"><td>${oracle(x)?'◆ ':''}${esc(x.name)}<br><span style="font-size:12px;color:var(--vi);font-weight:700">${esc(x.area)}${x.water_min!=null?'・水風呂 '+x.water_min+'°':''}</span></td><td>${vbtn('s',x.id,'y')}</td><td>${vbtn('s',x.id,'m')}</td></tr>`).join('')}</table><p class="note">◆は2人とも「行きたい」を付けた神託。</p></div>
+ <h3 class="sub">巡礼記録</h3><div class="box" style="margin-bottom:12px"><div class="row"><input class="inp" type="date" id="ld" max="${new Date().toISOString().slice(0,10)}"><select class="inp" id="ls" style="flex:1">${S.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></div><p style="margin-top:8px"><button class="btn" data-act="addlog">記録を足す</button></p></div>
+ <div class="lg">${[...st.log].sort((a,b)=>b.date.localeCompare(a.date)).map(l=>{const i=st.log.indexOf(l);return`<div class="e"><span class="d">${esc(l.date.replace(/-/g,'/'))}</span><div><b>${esc(by(l.id)?.name||l.id)}</b>
+ ${['y','m'].map(p=>`<p class="s">${WHO[p]} <span class="star">${[1,2,3,4,5].map(k=>`<button data-star="${i}|${p}|${k}" aria-label="${k}">${k<=(l[p]||0)?'★':'☆'}</button>`).join('')}</span></p>`).join('')}
+ <p>${l.memo?esc(l.memo):'<span style="opacity:.7">一言はまだない</span>'}　<button class="del" data-memo="${i}">一言を書く</button>　<button class="del" data-dellog="${i}">消す</button></p></div></div>`}).join('')||'<p class="empty" style="color:#cfd6ee;padding:14px 0">まだない。</p>'}</div>`;
+}
+/* ---------- calendar ---------- */
+const pad=n=>String(n).padStart(2,'0'),ds=t=>`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;
+function evs(){
+ const E=st.log.map((l,i)=>({date:l.date,id:l.id,k:'log',l}));
+ const N=st.next;if(N&&N.date)E.push({date:N.date,id:N.id,k:'next',N});
+ st.dates.filter(d=>!(N&&N.date===d)&&new Date(d+'T23:59')>=today()).forEach(d=>E.push({date:d,k:'cand'}));
+ return E.sort((a,b)=>a.date.localeCompare(b.date));
+}
+const evName=e=>e.k==='cand'?'候補':(by(e.id)?.short||by(e.id)?.name||'未定');
+function cal(){
+ if(!calM){const b=st.next?.date?new Date(st.next.date+'T00:00'):today();calM=new Date(b.getFullYear(),b.getMonth(),1)}
+ const E=evs(),y=calM.getFullYear(),m=calM.getMonth(),first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),td=ds(today());
+ const cnt=E.filter(e=>e.k==='log'&&e.date.startsWith(`${y}-${pad(m+1)}`)).length;
+ let g='日月火水木金土'.split('').map(w=>`<span class="w">${w}</span>`).join('')+'<span class="dy x"></span>'.repeat(first);
+ for(let d=1;d<=n;d++){const k=`${y}-${pad(m+1)}-${pad(d)}`,es=E.filter(e=>e.date===k);
+  g+=`<button class="dy ${k===td?'t':''} ${k===calSel?'on':''}" data-day="${k}" aria-label="${fmtD(k)}${es.length?' '+es.map(evName).join('・'):''}"><span class="n">${d}</span>${es.map(e=>`<span class="ev e-${e.k}">${esc(evName(e))}</span>`).join('')}</button>`}
+ $('#calv').innerHTML=`<div class="calh"><button data-cm="-1" aria-label="前の月">‹</button><b>${y}.${pad(m+1)}<small>${cnt?'巡礼 '+cnt+'回':''}</small></b><button data-cm="1" aria-label="次の月">›</button></div><div class="cg">${g}</div>`;
+ const sel=calSel&&E.filter(e=>e.date===calSel);
+ if(sel&&sel.length){$('#cdet').innerHTML=`<div class="cdet">${sel.map(e=>{const s=by(e.id);
+  if(e.k==='cand')return`<div><p class="ck2">候補日</p><p class="dh">${fmtD(e.date)}</p><div class="box"><p>${['y','m'].map(p=>WHO[p]+' '+(st.votes[p].d[e.date]==null?'未回答':VS[st.votes[p].d[e.date]])).join('　')}</p><p style="margin-top:10px"><button class="btn" data-go="plan">日程調整で決める</button></p></div></div>`;
+  const head=e.k==='next'?`<p class="ck2">次回サ活</p><p class="dh">${fmtD(e.date)}${e.N.time?' '+esc(e.N.time):''}${e.N.with?'　'+esc(e.N.with)+'と':''}</p>`
+   :`<p class="ck2">巡礼記録</p><p class="dh">${fmtD(e.date)}</p><p style="font-size:14px;font-weight:700;margin-bottom:10px">${['y','m'].map(p=>WHO[p]+' '+stars(e.l[p])).join('　')}${e.l.memo?'<br>'+esc(e.l.memo):''}</p>`;
+  return`<div>${head}${s?card(s).replace(/ id="c-[^"]+"/,''):'<p class="empty">サウナ未定</p>'}</div>`}).join('')}</div>`}
+ else{const ms=E.filter(e=>e.date.startsWith(`${y}-${pad(m+1)}`));
+  $('#cdet').innerHTML=`<h3 class="sub">${m+1}月のサ活</h3>${ms.length?`<div class="dl">${ms.map(e=>`<button data-day="${e.date}"><span class="d">${e.date.slice(5).replace('-','/')}</span><span><b>${esc(e.k==='cand'?'候補日':by(e.id)?.name||'未定')}</b> <span style="font-size:12px;color:var(--vi);font-weight:700">${e.k==='log'?'巡礼済':e.k==='next'?'次回サ活':'未決定'}</span></span></button>`).join('')}</div>`:'<p class="empty">この月の記録・予定はない。</p>'}`}
+}
+/* ---------- settings ---------- */
+function code(){return btoa(unescape(encodeURIComponent(JSON.stringify(st))))}
+function setv(){
+ $('#setv').innerHTML=`<div class="box"><h3 class="sub" style="margin-top:0">この端末は誰のもの？</h3><div class="chipsel">${['y','m'].map(p=>`<button data-me="${p}" aria-pressed="${st.me===p}">${WHO[p]}</button>`).join('')}</div><p class="note">共有コードを取り込む時、相手の「行きたい」と○△×だけ受け取り、自分の分はこの端末の内容を残す。</p></div>
+ <div class="box"><h3 class="sub" style="margin-top:0">コピーで共有</h3><p style="font-size:14px">相手にLINEなどで送り、相手は下の欄に貼って取り込む。</p><p style="margin-top:10px"><button class="btn" data-act="copy">共有コードをコピー</button></p>
+ <textarea class="inp" id="imp" placeholder="相手から届いたコードを貼る" style="margin-top:14px"></textarea><p style="margin-top:8px"><button class="btn y" data-act="import">取り込む</button></p></div>
+ <div class="box"><h3 class="sub" style="margin-top:0">データ</h3><p style="font-size:14px">施設データ ${S.length}件・公式確認日 ${esc(D.checked)}。保存はこの端末のブラウザだけ（サーバーには送らない）。</p><p style="margin-top:10px"><button class="btn g" data-act="reset">この端末の記録を初期状態に戻す</button></p></div>`;
+}
+function importCode(t){
+ let x;try{x=JSON.parse(decodeURIComponent(escape(atob(t.trim()))))}catch(e){return toast('コードが読めない')}
+ const o=OTHER[st.me];
+ st.want[o]=x.want?.[o]||[];st.votes[o]=x.votes?.[o]||{d:{},s:{}};
+ st.dates=[...new Set([...st.dates,...(x.dates||[])])];
+ const k=l=>l.id+l.date;const m=new Map(st.log.map(l=>[k(l),l]));
+ (x.log||[]).forEach(l=>{const a=m.get(k(l));if(!a)m.set(k(l),l);else{a[o]=l[o]??a[o];if(!a.memo&&l.memo)a.memo=l.memo}});
+ st.log=[...m.values()];
+ if((x.at||0)>(st.nextAt||0)&&x.next!==undefined){st.next=x.next;st.nextAt=x.nextAt||x.at}
+ save();all();toast(`${WHO[o]}の分を取り込んだ`);
+}
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,[data-go]');if(!t)return;const d=t.dataset;
+ if(d.go)return go(d.go);
+ if(d.want){const[p,id]=d.want.split(':'),a=st.want[p];a.includes(id)?a.splice(a.indexOf(id),1):a.push(id);save();const y=scrollY;all(true);scrollTo(0,y);if($('#msh').dataset.id)sheet($('#msh').dataset.id);if(oracle(by(id)))toast('2人がそろった。神託が降りた');return}
+ if(d.mf){mfilter=d.mf;sheet();mf();drawPins(true);return}
+ if(d.mc){if(d.mc===sel)sheet(sel);else{pick(d.mc);map.panTo([by(d.mc).lat,by(d.mc).lng],{animate:true})}return}
+ if('msx' in d)return sheet();
+ if(d.af){afilter=d.af;area();return}
+ if(d.vote){const[k,key,p]=d.vote.split('|'),cur=st.votes[p][k][key],nx=cur==null?2:cur===0?null:cur-1;if(nx==null)delete st.votes[p][k][key];else st.votes[p][k][key]=nx;save();plan();return}
+ if(d.deldate){st.dates=st.dates.filter(x=>x!==d.deldate);save();plan();return}
+ if(d.star){const[i,p,k]=d.star.split('|');st.log[i][p]=+k;save();plan();return}
+ if(d.memo){const l=st.log[d.memo],m=prompt('一言',l.memo||'');if(m!==null){l.memo=m.trim();save();plan()}return}
+ if(d.dellog){if(confirm('この記録を消す？')){st.log.splice(d.dellog,1);save();all()}return}
+ if(d.me){st.me=d.me;save();setv();return}
+ if(d.cm){calM=new Date(calM.getFullYear(),calM.getMonth()+ +d.cm,1);calSel=null;cal();return}
+ if(d.day){calSel=calSel===d.day?null:d.day;cal();if(calSel&&innerWidth<960)$('#cdet').scrollIntoView({behavior:'smooth',block:'start'});return}
+ const a=d.act;
+ if(a==='adddate'){const v2=$('#nd').value;if(!v2)return toast('日付を選んで');if(!st.dates.includes(v2))st.dates.push(v2);save();plan()}
+ if(a==='decide'){const dd=$('#pd').value,ss=$('#ps').value;if(!dd)return toast('先に候補日を足して');st.next={date:dd,id:ss,time:$('#pt').value.trim(),meet:$('#pm').value.trim()};st.nextAt=Date.now();save();all();toast('次回サ活が決まった')}
+ if(a==='clearnext'){st.next=null;st.nextAt=Date.now();save();all()}
+ if(a==='addlog'){const dd=$('#ld').value;if(!dd)return toast('日付を選んで');st.log.push({id:$('#ls').value,date:dd});save();all();toast('巡礼を記録した')}
+ if(a==='copy'){navigator.clipboard.writeText(code()).then(()=>toast('コピーした'),()=>{$('#imp').value=code();toast('欄に出したので手でコピー')})}
+ if(a==='import')importCode($('#imp').value);
+ if(a==='reset'&&confirm('この端末の記録・行きたい・候補日を消して初期状態に戻す？')){localStorage.removeItem(KEY);init0();all();toast('戻した')}
+});
+function mf(){const t=S.filter(s=>!done(s.id)),n={all:S.length,todo:t.length,oracle:t.filter(oracle).length,done:S.length-t.length};
+ $('#mf').innerHTML=[['all','すべて'],['done','● 巡礼済'],['oracle','◆ 神託'],['todo','○ 未踏']].map(([k,l])=>`<button data-mf="${k}" aria-pressed="${mfilter===k}">${l} ${n[k]}</button>`).join('')}
+function nav(){const cur=(location.hash||'#news').slice(1);
+ $('#gear').innerHTML=`<svg viewBox="0 0 24 24">${IC.set}</svg>`;cur==='set'?$('#gear').setAttribute('aria-current','page'):$('#gear').removeAttribute('aria-current');
+ $('#bn').innerHTML=TABS.filter(t=>BN.includes(t[0])).map(([k,n])=>k==='plan'?`<button class="mid" data-go="${k}" ${cur===k?'aria-current="page"':''}><span class="r"><svg viewBox="0 0 24 24">${IC[k]}</svg></span><span>${n}</span></button>`:`<button data-go="${k}" ${cur===k?'aria-current="page"':''}><svg viewBox="0 0 24 24">${IC[k]}</svg>${n}</button>`).join('');
+ $('#pcnav').innerHTML=TABS.map(([k,n])=>`<button class="${k==='plan'?'mid':''}" data-go="${k}" ${cur===k?'aria-current="page"':''}>${n}</button>`).join('')}
+function go(k){if(location.hash!=='#'+k)location.hash=k;else show()}
+function show(){let k=(location.hash||'#news').slice(1);if(!TABS.some(t=>t[0]===k))k='news';
+ document.querySelectorAll('section[data-tab]').forEach(s=>s.classList.toggle('on',s.dataset.tab===k));nav();
+ document.body.classList.toggle('mapmode',k==='map');scrollTo(0,0);
+ if(k==='map'){mlayout();mapInit();mlayout()}else sheet()}
+addEventListener('hashchange',show);
+function roll(){ // 日付を過ぎた次回サ活は巡礼記録へ移す
+ if(D.seedNext&&st.seedNext!==D.seedNext.id+D.seedNext.date){st.next={...D.seedNext};st.nextAt=Date.now();st.seedNext=D.seedNext.id+D.seedNext.date;save()}
+ const N=st.next;if(N&&N.date&&N.id&&new Date(N.date+'T23:59')<today()){if(!st.log.some(l=>l.id===N.id&&l.date===N.date))st.log.push({id:N.id,date:N.date});st.next=null;st.nextAt=Date.now();save()}}
+function all(keep){if(!$('#mcr').onscroll)$('#mcr').onscroll=mscroll;roll();hero();news();mf();drawPins();area();plan();cal();setv();if(!keep)nav()}
+function init0(){st={me:'y',want:{y:[],m:[]},votes:{y:{d:{},s:{}},m:{d:{},s:{}}},dates:[],next:null,nextAt:0,log:D.seedLog.map(l=>({...l})),at:0}}
+fetch('data/saunas.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;S=j.saunas;st=load();if(!st)init0();all();show()});
+/* ---------- header: bgm / reload ---------- */
+{const a=$('#bgm'),b=$('#bgmb');a.volume=.5;
+b.onclick=e=>{e.stopPropagation();a.paused?a.play().catch(()=>{}):a.pause()};
+a.onplay=()=>{b.setAttribute('aria-pressed','true');b.setAttribute('aria-label','BGMを止める')};
+a.onpause=()=>{b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','BGMを再生')};
+$('#rld').onclick=e=>{e.stopPropagation();e.currentTarget.classList.add('spin');setTimeout(()=>location.reload(),450)};}
+</script>
+<script src="../slide/anim.js"></script></body></html>
