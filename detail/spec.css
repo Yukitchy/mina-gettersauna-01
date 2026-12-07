@@ -1,0 +1,80 @@
+/* 共通 */
+.c .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[class^=v] .k{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:900;color:var(--vi);letter-spacing:.04em}
+[class^=v] .sub{font-size:12px;line-height:1.6;color:var(--vi);font-weight:500;margin-top:4px}
+[class^=v] .na{color:var(--vi);font-weight:500}
+[class^=v] small{font-size:.5em}
+.hb{position:relative;height:10px;border-radius:5px;background:rgba(0,15,46,.08);margin-top:8px;overflow:hidden}.hb i{position:absolute;top:0;bottom:0;background:var(--bl);border-radius:5px}
+.ht{display:flex;justify-content:space-between;font:700 12px var(--O);color:var(--vi);margin-top:3px}
+[class^=v]{margin-top:14px}
+/* 1 温度が主役 */
+.c:has(.v1) .h .wt,.c:has(.v2) .h .wt,.c:has(.v5) .h .wt{display:none}
+.v1 .tw{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:auto 1fr;gap:8px}
+.v1 .hot,.v1 .cold{border-radius:16px;padding:12px 14px 14px;color:#fff}.v1 .hot{background:var(--nv);grid-row:span 2}.v1 .cold{background:var(--bl)}
+.v1 .hot .k,.v1 .cold .k,.v1 .cold .sub{color:rgba(255,255,255,.82)}
+.v1 .big{font:800 64px/.95 var(--O);letter-spacing:-.02em;margin:4px 0 8px}.v1 .big small{font-size:.45em;vertical-align:top;margin-left:2px}
+.v1 ul{list-style:none;padding:0;margin:0;border-top:1px solid rgba(255,255,255,.25)}
+.v1 li{display:flex;justify-content:space-between;gap:6px;font-size:12px;font-weight:700;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.v1 li em{display:block;font-style:normal;font-weight:500;opacity:.75}.v1 li b{font:700 15px var(--O)}
+.v1 .wb{background:#fff;border-radius:16px;padding:12px 14px}.c.d .v1 .wb{background:var(--cr)}
+.v1 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.v1 .m{font:800 24px/1.15 var(--O);color:var(--nv);margin-top:4px}.v1 .m small{font:700 12px "Zen Kaku Gothic New";color:var(--vi);margin-left:4px}
+.v1 .pr{margin-top:8px}.v1 table{width:100%;border-collapse:collapse;margin-top:4px}.v1 th,.v1 td{padding:6px 0;border-bottom:1px solid rgba(0,15,46,.1);vertical-align:baseline}
+.v1 th{text-align:left;font-size:13px;font-weight:700}.v1 th small{font-size:12px;color:var(--vi);font-weight:500;margin-left:6px}.v1 td{text-align:right;font:800 20px var(--O);color:var(--nv);white-space:nowrap}
+.v1 tr:first-child td{font-size:28px;color:var(--bl)}
+/* 2 アイコン＋数値タイル */
+.v2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v2 .tl{background:#fff;border-radius:16px;padding:12px 13px 13px;min-height:118px;display:flex;flex-direction:column}
+.c.d .v2 .tl{background:var(--cr)}
+.v2 .tl .k{color:var(--bl)}.v2 .tl:nth-child(4) .big{color:var(--bl)}
+.v2 .big{font:800 34px/1 var(--O);color:var(--nv);margin:10px 0 6px;letter-spacing:-.01em}.v2 .big small{font-size:.5em;margin-left:1px}
+.v2 .tl:nth-child(2) .big{font-size:28px}.v2 .tl:nth-child(2) .big small{display:block;font-size:15px;margin-top:2px}
+.v2 .sub{margin-top:auto;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.v2 .more{grid-column:1/-1;font-size:13px}.v2 .more summary{font-weight:900;color:var(--bl);cursor:pointer;padding:4px 0}.v2 .more p{font-size:12px;color:var(--vi);margin-top:6px}
+/* 3 表＋帯＋物差し */
+.v3 h4{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:900;color:var(--nv);margin:18px 0 6px;padding-bottom:5px;border-bottom:2px solid var(--nv)}.v3 h4:first-child{margin-top:0}
+.v3 h4 span{margin-left:auto;font:700 13px var(--O);color:var(--bl)}
+.v3 table{width:100%;border-collapse:collapse}.v3 th,.v3 td{padding:7px 0;border-bottom:1px solid rgba(0,15,46,.12);vertical-align:baseline}
+.v3 th{text-align:left;font-size:13px;font-weight:700}.v3 th small{display:block;font-size:12px;color:var(--vi);font-weight:500}
+.v3 td{text-align:right;font:800 20px var(--O);color:var(--nv);white-space:nowrap;font-variant-numeric:tabular-nums}
+.v3 .th{list-style:none;margin:0;padding:0}
+.v3 .th li{display:grid;grid-template-columns:9.6em 1fr 2.6em;align-items:center;gap:8px;padding:5px 0;font-size:12px;font-weight:700}
+.v3 .th li em{display:block;font-style:normal;font-weight:500;color:var(--vi)}
+.v3 .th i{height:12px;border-radius:6px;background:rgba(0,15,46,.08);position:relative;overflow:hidden}
+.v3 .th i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:6px;background:var(--nv)}.v3 .th i.cw::after{background:var(--bl)}
+.v3 .th b{font:800 18px var(--O);text-align:right;color:var(--nv)}.v3 .th .w b{color:var(--bl)}
+.v3 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.v3 .two p{font-size:13px;font-weight:700}
+/* 4 タブ */
+.v4{display:flex;flex-wrap:wrap;background:rgba(0,15,46,.06);border-radius:14px;padding:4px}
+.v4 input{position:absolute;opacity:0;pointer-events:none}
+.v4 label{flex:1;text-align:center;font-size:13px;font-weight:900;padding:9px 2px;border-radius:10px;color:var(--vi);cursor:pointer;order:0}
+.v4 input:checked+label{background:var(--nv);color:#fff}
+.v4 input:focus-visible+label{outline:2px solid var(--bl)}
+.v4 .pn{display:none;order:1;width:100%;padding:12px 8px 6px}
+.v4 input:nth-of-type(1):checked~.pn:nth-of-type(1),.v4 input:nth-of-type(2):checked~.pn:nth-of-type(2),.v4 input:nth-of-type(3):checked~.pn:nth-of-type(3){display:block}
+.v4 .row{display:flex;flex-wrap:wrap;gap:6px}.v4 .pc{flex:1 1 90px}
+.v4 .pc{background:#fff;border-radius:12px;padding:10px}.v4 .pc .big{font:800 19px/1.1 var(--O);color:var(--nv);margin-top:4px;white-space:nowrap}
+.v4 .pc:first-child{flex-basis:100%;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.v4 .pc:first-child .big{font-size:30px;color:var(--bl)}
+.v4 .nt{padding:0 2px}
+.v4 .hr{background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px}.v4 .hr .m{font:800 22px var(--O);color:var(--nv)}.v4 .hr>p:not(.k):not(.sub):not(.m){font-size:13px;font-weight:700;margin-top:4px}
+.v4 .sr{display:grid;grid-template-columns:3.2em 1fr;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:6px}
+.v4 .sr b{font:800 32px/1 var(--O);color:var(--nv)}.v4 .sr.cw b{color:var(--bl)}.v4 .sr span{font-size:14px;font-weight:900}.v4 .sr em{display:block;font-style:normal;font-size:12px;font-weight:500;color:var(--vi)}
+/* 5 物差し＋たたみ */
+.v5 .sc{background:#fff;border-radius:16px;padding:40px 16px 12px;margin-bottom:6px}
+.c.d .v5 .sc{background:var(--cr)}
+.v5 .ax{position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--bl),#c9d6ea 45%,#f0c9a8 70%,var(--nv))}
+.v5 .gap{position:absolute;top:-4px;height:16px;border:2px solid var(--nv);border-top:0;border-radius:0 0 6px 6px;opacity:.0}
+.v5 .pin{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--nv)}
+.v5 .pin.hs{background:var(--nv)}.v5 .pin.cw{background:var(--bl);box-shadow:0 0 0 1.5px var(--bl)}
+.v5 .pin b{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font:800 18px var(--O);color:var(--nv);white-space:nowrap}.v5 .pin.cw b{color:var(--bl);font-size:24px}
+.v5 .lgd{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--vi);margin-top:10px}.v5 .lgd b{font:800 15px var(--O);color:var(--nv)}
+.v5 .lgd i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}.v5 .lgd i.cw{background:var(--bl)}.v5 .lgd i.hs{background:var(--nv)}
+.v5 details{border-bottom:1px solid rgba(0,15,46,.12)}
+.v5 summary{display:flex;align-items:center;gap:8px;padding:12px 2px;cursor:pointer;list-style:none;color:var(--bl)}.v5 summary::-webkit-details-marker{display:none}
+.v5 summary>*{line-height:1}.v5 summary .l{font-size:14px;font-weight:900;color:var(--nv)}
+.v5 summary .val{margin-left:auto;font:800 20px var(--O);color:var(--nv)}
+.v5 summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--vi);border-bottom:2px solid var(--vi);transform:rotate(45deg);margin:-4px 4px 0 6px;transition:transform .2s}
+.v5 details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.v5 .bd{padding:0 2px 12px 26px;font-size:13px;font-weight:700}
+.v5 table{width:100%;border-collapse:collapse}.v5 th{text-align:left;font-weight:700;padding:3px 0}.v5 td{text-align:right;font:800 16px var(--O);color:var(--nv)}.v5 td small{font:500 12px "Zen Kaku Gothic New";color:var(--vi)}
+.v5 ul{list-style:none;margin:0;padding:0}.v5 li{padding:3px 0}.v5 li b{display:inline-block;width:3em;font:800 16px var(--O);color:var(--nv)}.v5 li small{font-size:12px;color:var(--vi);margin-left:6px;font-weight:500}
