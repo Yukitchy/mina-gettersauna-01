@@ -223,6 +223,29 @@ textarea.inp{width:100%;height:90px;font:500 13px/1.4 ui-monospace,monospace}
  .cal{padding:18px}
  #cdet{margin-top:0}
 }
+/* 施設詳細 案4タブ */
+.v4 .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.v4 .k{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:900;color:var(--vi);letter-spacing:.04em}
+.v4 .sub{font-size:12px;line-height:1.6;color:var(--vi);font-weight:500;margin-top:4px}
+.v4 .na{color:var(--vi);font-weight:500}
+.v4 small{font-size:.5em}
+.v4 .hb{position:relative;height:10px;border-radius:5px;background:rgba(0,15,46,.08);margin-top:8px;overflow:hidden}.v4 .hb i{position:absolute;top:0;bottom:0;background:var(--bl);border-radius:5px}
+.v4 .ht{display:flex;justify-content:space-between;font:700 12px var(--O);color:var(--vi);margin-top:3px}
+.v4{margin-top:14px}
+.v4{display:flex;flex-wrap:wrap;background:rgba(0,15,46,.06);border-radius:14px;padding:4px}
+.v4 input{position:absolute;opacity:0;pointer-events:none}
+.v4 label{flex:1;text-align:center;font-size:13px;font-weight:900;padding:9px 2px;border-radius:10px;color:var(--vi);cursor:pointer;order:0}
+.v4 input:checked+label{background:var(--nv);color:#fff}
+.v4 input:focus-visible+label{outline:2px solid var(--bl)}
+.v4 .pn{display:none;order:1;width:100%;padding:12px 8px 6px}
+.v4 input:nth-of-type(1):checked~.pn:nth-of-type(1),.v4 input:nth-of-type(2):checked~.pn:nth-of-type(2),.v4 input:nth-of-type(3):checked~.pn:nth-of-type(3){display:block}
+.v4 .row{display:flex;flex-wrap:wrap;gap:6px}.v4 .pc{flex:1 1 90px}
+.v4 .pc{background:#fff;border-radius:12px;padding:10px}.v4 .pc .big{font:800 19px/1.1 var(--O);color:var(--nv);margin-top:4px;white-space:nowrap}
+.v4 .pc:first-child{flex-basis:100%;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.v4 .pc:first-child .big{font-size:30px;color:var(--bl)}
+.v4 .nt{padding:0 2px}
+.v4 .hr{background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px}.v4 .hr .m{font:800 22px var(--O);color:var(--nv)}.v4 .hr>p:not(.k):not(.sub):not(.m){font-size:13px;font-weight:700;margin-top:4px}
+.v4 .sr{display:grid;grid-template-columns:3.2em 1fr;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:6px}
+.v4 .sr b{font:800 32px/1 var(--O);color:var(--nv)}.v4 .sr.cw b{color:var(--bl)}.v4 .sr span{font-size:14px;font-weight:900}.v4 .sr em{display:block;font-style:normal;font-size:12px;font-weight:500;color:var(--vi)}
 </style></head><body>
 <header class="hero"><div class="in">
  <div class="top"><a class="logo" href="#news"><img class="ic ko" src="img/logo-i1.png" alt=""><img class="wd ko" src="img/logo-t2w.png" alt="ゲッターザウナ Göttersauna"></a><nav class="pcnav" id="pcnav"></nav><span class="tr"><button class="gear hb" id="bgmb" aria-label="BGMを再生" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><i>♪</i><i>♫</i></button><button class="gear hb" id="rld" aria-label="再読み込み"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button><audio id="bgm" src="bgm.mp3" loop preload="none"></audio><button class="gear" id="gear" data-go="set" aria-label="設定"></button></span></div>
@@ -242,6 +265,32 @@ textarea.inp{width:100%;height:90px;font:500 13px/1.4 ui-monospace,monospace}
 <div class="toast" id="toast"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
+/* 施設詳細の情報エリア＝detail/ ボード案4「タブで3つに分ける」 */
+const SP={
+ cut:x=>(x||'').replace(/^[\s（(、・]+|[）)\s、・]+$/g,''),
+ temps(s){return(s||'').split(/\s*[\/／]\s*/).map(x=>{const m=x.match(/^(.*?)\s*約?\s*(\d+)\s*[℃°]/);return m?{n:SP.cut(m[1])||'サウナ',t:+m[2],r:SP.cut(x.slice(m.index+m[0].length))}:{n:SP.cut(x),t:null,r:''}}).filter(x=>x.n||x.t!=null)},
+ price(s){const[a,...b]=(s||'').split('。'),rows=a.split(/\s*[／\/、]\s*/).filter(Boolean).map(x=>{const m=x.match(/^(.*?)\s*(¥[\d,]+|[\d,]+円)(.*)$/);return m?{k:SP.cut(m[1])||'料金',y:m[2].replace(/^¥(.*)$/,'$1円'),r:SP.cut(m[3])}:{k:'',y:'',r:x}});return{rows,note:b.join('。').trim()}},
+ hours(s){if(/24時間/.test(s||''))return{o:0,c:1440,all:1};const m=(s||'').match(/(\d{1,2}):(\d\d)\s*[〜~–-]\s*(翌)?(\d{1,2}):(\d\d)/);if(!m)return null;const o=m[1]*60+ +m[2];let c=m[4]*60+ +m[5];if(m[3]||c<=o)c+=1440;return{o,c,a:`${m[1]}:${m[2]}`,b:`${m[3]?'翌':''}${m[4]}:${m[5]}`}},
+ loyly(s){const m=(s||'').match(/毎時\d+回|1日\d+回|\d+分おき/);return m?m[0]:/なし/.test(s||'')?'なし':s?'あり':'–'},
+ out(s){const f=(s||'').split(/[（(。]/)[0];return /なし/.test(f)?'なし':/あり|露天|外気|ととのい/.test(f)?'あり':s?'あり':'–'},
+ v:x=>x==null||x===''?'<span class="na">未確認</span>':esc(x),
+ ic:{price:'<path d="M6 4l6 7 6-7M12 11v9M7.5 12.5h9M7.5 16.5h9"/>',hours:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  sauna:'<path d="M8 19c-1.6-2 1.6-3.6 0-5.6S9.6 9.8 8 7.8M12 19c-1.6-2 1.6-3.6 0-5.6s1.6-3.6 0-5.6M16 19c-1.6-2 1.6-3.6 0-5.6s1.6-3.6 0-5.6"/>',
+  water:'<path d="M12 3.5c3 4.3 6 7.4 6 10.8a6 6 0 0 1-12 0c0-3.4 3-6.5 6-10.8z"/>',
+  out:'<path d="M3 8.5h10.5a2.8 2.8 0 1 0-2.8-2.8M3 12.5h15a2.8 2.8 0 1 1-2.8 2.8M3 16.5h7"/>',
+  loyly:'<path d="M4 19.5h16M6.5 19.5c0-3 2.5-4.5 5.5-4.5s5.5 1.5 5.5 4.5M9.5 11.5c-1-1.3 1-2.3 0-3.6M14.5 11.5c-1-1.3 1-2.3 0-3.6"/>'},
+ i:k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${SP.ic[k]}</svg>`,
+ hrs(s){return s.hours+(s.closed?'（'+s.closed+'）':'')},
+ bar(h){if(!h)return'';const L=x=>((x-360+1440)%1440)/14.4; /* 朝6時始まりの24時間 */const a=h.all?0:Math.max(0,(h.o-360)/14.4),w=h.all?100:Math.min(100-a,(h.c-h.o)/14.4);
+  const x=!h.all&&h.c>1800?`<i style="left:0;width:${(h.c-1800)/14.4}%"></i>`:'';return`<div class="hb"><i style="left:${a}%;width:${w}%"></i>${x}</div><div class="ht"><span>6</span><span>12</span><span>18</span><span>24</span><span>翌6</span></div>`}
+};
+const SPEC=s=>{const P=SP.price(s.price),h=SP.hours(s.hours),T=SP.temps(s.sauna),n='t'+s.id+Math.random().toString(36).slice(2,6);
+ const tab=(i,l)=>`<input type="radio" name="${n}" id="${n}${i}" ${i===0?'checked':''}><label for="${n}${i}">${l}</label>`;
+ return`<div class="v4">${tab(0,'料金・時間')}${tab(1,'サウナ')}${tab(2,'水と外気')}
+ <div class="pn"><div class="row">${P.rows.map(r=>`<div class="pc"><p class="k">${esc(r.k)}</p><p class="big">${esc(r.y)}</p>${r.r?`<p class="sub">${esc(r.r)}</p>`:''}</div>`).join('')}</div>${P.note?`<p class="sub nt">${esc(P.note)}</p>`:''}
+  <div class="hr"><p class="k">${SP.i('hours')}営業時間</p><p class="m">${esc(h&&!h.all?h.a+' 〜 '+h.b:s.hours)}</p>${SP.bar(h)}<p class="sub">${esc(s.closed||'')}</p></div></div>
+ <div class="pn">${T.map(t=>`<div class="sr"><b>${t.t!=null?t.t+'°':'–'}</b><span>${esc(t.n)}${t.r?`<em>${esc(t.r)}</em>`:''}</span></div>`).join('')}<div class="hr"><p class="k">${SP.i('loyly')}ロウリュ</p><p>${SP.v(s.loyly)}</p></div></div>
+ <div class="pn"><div class="sr cw"><b>${s.water_min!=null?s.water_min+'°':'–'}</b><span>水風呂<em>${SP.v(s.water)}</em></span></div><div class="hr"><p class="k">${SP.i('out')}外気浴</p><p>${SP.v(s.outdoor)}</p></div></div></div>`};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const WHO={y:'ユウキ',m:'めしあぴ'},OTHER={y:'m',m:'y'};
 const IC={news:'<path d="M4 5h12v14H6a2 2 0 0 1-2-2zM16 9h4v8a2 2 0 0 1-2 2h-2M7 9h6M7 13h6"/>',
@@ -282,7 +331,7 @@ function card(s){
  return`<article class="c ${d?'d':o?'o':''}" id="c-${s.id}">
  <div class="ph">${s.photo?`<img src="${esc(s.photo)}" alt="${esc(s.name)}" loading="lazy">`:''}<span class="st">${d?'巡礼済 '+esc(last.slice(5).replace('-','/')):esc(stat(s)[1])}</span>${s.photo?`<span class="cr">${s.photo_src?`<a href="${esc(s.photo_src)}" target="_blank" rel="noopener">${esc(s.photo_credit||'写真: 公式サイト')}</a>`:esc(s.photo_credit||'')}</span>`:''}</div>
  <div class="cb"><div class="h"><div><p class="ar">${esc(s.area)}</p><h3>${esc(s.name)}</h3></div>${s.water_min!=null?`<p class="wt">${s.water_min}°<small>水風呂</small></p>`:''}</div>
- <dl class="sp"><dt>料金</dt>${v(s.price)}<dt>営業時間</dt>${v(s.hours+(s.closed?'（'+s.closed+'）':''))}<dt>サウナ</dt>${v(s.sauna)}<dt>水風呂</dt>${v(s.water)}<dt>外気浴</dt>${v(s.outdoor)}<dt>ロウリュ</dt>${v(s.loyly)}</dl>
+ ${SPEC(s)}
  <div class="act">${['y','m'].map(p=>`<button class="want" data-want="${p}:${s.id}" aria-pressed="${st.want[p].includes(s.id)}">${WHO[p]} 行きたい</button>`).join('')}${s.url?`<a class="offi" href="${esc(s.url)}" target="_blank" rel="noopener">公式サイト</a>`:''}</div>
  <p class="ck">${/ikitai|nifty/.test(JSON.stringify(s.src||{}))?'一部の項目は公式に記載がなく、サウナイキタイ等の掲載値。':''}公式情報の確認日 ${esc(s.checked||D.checked)}。料金や時間は変わるので、行く前に公式で再確認。</p></div></article>`;
 }
