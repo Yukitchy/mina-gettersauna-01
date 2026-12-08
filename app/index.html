@@ -319,7 +319,33 @@ let calM=null,calSel=null;
 let D,S,st,map,markers={},mfilter='all',afilter='all',sel=null;
 const KEY='gottersauna.v1';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
-function save(){st.at=Date.now();localStorage.setItem(KEY,JSON.stringify(st))}
+function save(){st.at=Date.now();localStorage.setItem(KEY,JSON.stringify(st));scheduleSync()}
+const SYNC_URL='https://script.google.com/macros/s/AKfycbxuSKImFSzEj0Xjm8a9a0_al9YapMZccs64cypW9Nj1xlSYLcCgrO9QTx2DZPob5x7z/exec';
+const SYNC_KEY='gs-2026-kuuya-4815';
+let syncBusy=false,syncQueued=false,syncTimer=null;
+function scheduleSync(){clearTimeout(syncTimer);syncTimer=setTimeout(syncNow,1200)}
+function mergeRemote(x){
+ const o=OTHER[st.me];
+ if(x.want&&x.want[o])st.want[o]=x.want[o];
+ if(x.votes&&x.votes[o])st.votes[o]=x.votes[o];
+ st.dates=[...new Set([...st.dates,...(x.dates||[])])];
+ const k=l=>l.id+l.date;const m=new Map(st.log.map(l=>[k(l),l]));
+ (x.log||[]).forEach(l=>{const a=m.get(k(l));if(!a)m.set(k(l),l);else{a[o]=l[o]??a[o];if(!a.memo&&l.memo)a.memo=l.memo}});
+ st.log=[...m.values()];
+ if((x.nextAt||0)>(st.nextAt||0)&&x.next!==undefined){st.next=x.next;st.nextAt=x.nextAt||0}
+}
+async function syncNow(){
+ if(syncBusy){syncQueued=true;return}
+ syncBusy=true;
+ try{
+  const r=await fetch(SYNC_URL+'?k='+SYNC_KEY);const j=await r.json();
+  if(j&&j.state){try{mergeRemote(JSON.parse(j.state))}catch(e){}}
+  localStorage.setItem(KEY,JSON.stringify(st));
+  await fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({k:SYNC_KEY,state:JSON.stringify(st)})});
+ }catch(e){}
+ syncBusy=false;
+ if(syncQueued){syncQueued=false;syncNow()}
+}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
 const by=id=>S.find(s=>s.id===id);
 const done=id=>st.log.some(l=>l.id===id);
@@ -468,7 +494,7 @@ function setv(){
  $('#setv').innerHTML=`<div class="box"><h3 class="sub" style="margin-top:0">この端末は誰のもの？</h3><div class="chipsel">${['y','m'].map(p=>`<button data-me="${p}" aria-pressed="${st.me===p}">${WHO[p]}</button>`).join('')}</div><p class="note">共有コードを取り込む時、相手の「行きたい」と○△×だけ受け取り、自分の分はこの端末の内容を残す。</p></div>
  <div class="box"><h3 class="sub" style="margin-top:0">コピーで共有</h3><p style="font-size:14px">相手にLINEなどで送り、相手は下の欄に貼って取り込む。</p><p style="margin-top:10px"><button class="btn" data-act="copy">共有コードをコピー</button></p>
  <textarea class="inp" id="imp" placeholder="相手から届いたコードを貼る" style="margin-top:14px"></textarea><p style="margin-top:8px"><button class="btn y" data-act="import">取り込む</button></p></div>
- <div class="box"><h3 class="sub" style="margin-top:0">データ</h3><p style="font-size:14px">施設データ ${S.length}件・公式確認日 ${esc(D.checked)}。保存はこの端末のブラウザだけ（サーバーには送らない）。</p><p style="margin-top:10px"><button class="btn g" data-act="reset">この端末の記録を初期状態に戻す</button></p></div>`;
+ <div class="box"><h3 class="sub" style="margin-top:0">データ</h3><p style="font-size:14px">施設データ ${S.length}件・公式確認日 ${esc(D.checked)}。記録は自動で2人の端末に同期される。</p><p style="margin-top:10px"><button class="btn g" data-act="reset">この端末の記録を初期状態に戻す</button></p></div>`;
 }
 function importCode(t){
  let x;try{x=JSON.parse(decodeURIComponent(escape(atob(t.trim()))))}catch(e){return toast('コードが読めない')}
@@ -524,7 +550,7 @@ function roll(){ // 日付を過ぎた次回サ活は巡礼記録へ移す
  const N=st.next;if(N&&N.date&&N.id&&new Date(N.date+'T23:59')<today()){if(!st.log.some(l=>l.id===N.id&&l.date===N.date))st.log.push({id:N.id,date:N.date});st.next=null;st.nextAt=Date.now();save()}}
 function all(keep){if(!$('#mcr').onscroll)$('#mcr').onscroll=mscroll;roll();hero();news();mf();drawPins();area();plan();cal();setv();if(!keep)nav()}
 function init0(){st={me:'y',want:{y:[],m:[]},votes:{y:{d:{},s:{}},m:{d:{},s:{}}},dates:[],next:null,nextAt:0,log:D.seedLog.map(l=>({...l})),at:0}}
-fetch('data/saunas.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;S=j.saunas;st=load();if(!st)init0();all();show()});
+fetch('data/saunas.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;S=j.saunas;st=load();if(!st)init0();all();show();syncNow().then(()=>all(true));});
 /* ---------- header: bgm / reload ---------- */
 {const a=$('#bgm'),b=$('#bgmb');a.volume=.5;
 b.onclick=e=>{e.stopPropagation();a.paused?a.play().catch(()=>{}):a.pause()};
