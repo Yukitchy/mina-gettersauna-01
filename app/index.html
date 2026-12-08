@@ -335,7 +335,7 @@ function hero(){
   const s=by(N.id);
   $('#nx').innerHTML=`<div><p class="k">次の予定</p><h1>${esc(s?s.name:'サウナ未定')}</h1><p class="dt">${fmtD(N.date)}${N.time?' '+esc(N.time):''}</p><p>${N.with?esc(N.with)+'と・':''}${s?esc(s.area):''}${N.meet?'・集合 '+esc(N.meet):''}</p></div>`;
  }else{
-  $('#nx').innerHTML=`<div><p class="k">次の予定</p><h1>まだ降りていない</h1><p>次回サ活は未定。2人で候補を出し合う。</p><button class="go" data-go="plan">日程調整を開く</button></div>`;
+  $('#nx').innerHTML=`<div><p class="k">次の予定</p><h1>未定</h1><p>次回サ活は未定。2人で候補を出し合う。</p><button class="go" data-go="plan">日程調整を開く</button></div>`;
  }
 }
 /* ---------- card ---------- */
