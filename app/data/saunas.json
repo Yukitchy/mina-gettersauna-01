@@ -733,6 +733,40 @@
    ],
    "checked": "2026-12-06",
    "region": "浜"
+  },
+  {
+   "id": "ofuronokuni",
+   "name": "ファンタジーサウナ＆スパ おふろの国",
+   "short": "おふろの国",
+   "area": "鶴見",
+   "addr": "神奈川県横浜市鶴見区下末吉2-25-23",
+   "lat": 35.523113,
+   "lng": 139.675724,
+   "url": "https://ofuronokuni.co.jp/",
+   "price": "大人 平日 ¥950／土日祝・特別日 ¥1,100（タオルは有料レンタル）",
+   "hours": "平日 11:00〜24:00／土日祝 8:00〜24:00（最終受付23:00・浴室は23:40まで）",
+   "closed": "毎月第3月曜日（祝日の場合は営業）",
+   "sauna": "高温サウナ（遠赤外線）87〜95℃前後／METOSイズネスロウリュサウナ／アロマテラピーサウナ 65〜70℃前後・塩サウナ（女湯）",
+   "sauna_max": 95,
+   "water": "深さ90cmの水風呂 17〜20℃前後（打たせ水もあり）",
+   "water_min": 17,
+   "outdoor": "露天風呂あり。鶴見川の川風で外気浴",
+   "loyly": "ハマ熱波（熱波師のアウフグース。男湯は有料予約制・通常200円、女湯は無料）",
+   "gender": "男女",
+   "src": {
+    "price": "https://ofuronokuni.co.jp/price/",
+    "hours": "https://ofuronokuni.co.jp/info/",
+    "sauna": "https://ofuronokuni.co.jp/service/13ofuro/",
+    "water": "https://ofuronokuni.co.jp/service/13ofuro/",
+    "outdoor": "https://ofuronokuni.co.jp/service/13ofuro/",
+    "loyly": "https://ofuronokuni.co.jp/service/neppa/"
+   },
+   "photo": "img/ofuronokuni.jpg",
+   "photo_credit": "写真: おふろの国 公式サイト（露天風呂）",
+   "photo_src": "https://ofuronokuni.co.jp/wp/wp-content/themes/ofuronokuni/assets/images/pic_top02.jpg",
+   "near": [],
+   "checked": "2026-12-10",
+   "region": "浜"
   }
  ],
  "seedNext": {
