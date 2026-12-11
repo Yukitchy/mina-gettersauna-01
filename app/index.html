@@ -140,8 +140,10 @@ dl.sp dd.na{color:var(--vi);font-weight:500}
 .dy .n{font:700 13px/1.2 var(--O);padding:1px 2px}
 .dy.t .n{color:var(--bl);font-weight:800}.dy.t{box-shadow:inset 0 0 0 2px var(--bl)}
 .dy.on{outline:3px solid var(--nv);outline-offset:1px}
+.dy.f{background:var(--bl);color:#fff}.dy.f .n{color:#fff}.dy.t.f{box-shadow:inset 0 0 0 2px #fff}
 .ev{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:12px;font-weight:900;line-height:1.35;border-radius:6px;padding:1px 2px;word-break:break-all;overflow:hidden}
 .ev.e-log{background:var(--bl);color:#fff}.ev.e-next{background:var(--ye);color:var(--nv)}.ev.e-cand{box-shadow:inset 0 0 0 1.5px var(--vi);color:var(--vi)}
+.dy.f .ev.e-log{background:rgba(255,255,255,.2)}.dy.f .ev.e-cand{box-shadow:inset 0 0 0 1.5px #fff;color:#fff}
 .cleg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:700;padding:10px 4px 0}.cleg .ev{display:inline-block;padding:1px 8px}
 .cdet{display:grid;gap:14px}
 #cdet{margin-top:24px}
@@ -568,7 +570,7 @@ function cal(){
  const cnt=E.filter(e=>e.k==='log'&&e.date.startsWith(`${y}-${pad(m+1)}`)).length;
  let g='日月火水木金土'.split('').map(w=>`<span class="w">${w}</span>`).join('')+'<span class="dy x"></span>'.repeat(first);
  for(let d=1;d<=n;d++){const k=`${y}-${pad(m+1)}-${pad(d)}`,es=E.filter(e=>e.date===k);
-  g+=`<button class="dy ${k===td?'t':''} ${k===calSel?'on':''}" data-day="${k}" aria-label="${fmtD(k)}${es.length?' '+es.map(evName).join('・'):''}"><span class="n">${d}</span>${es.map(e=>`<span class="ev e-${e.k}">${esc(evName(e))}</span>`).join('')}</button>`}
+  g+=`<button class="dy ${k===td?'t':''} ${k===calSel?'on':''} ${es.some(e=>e.k!=='cand')?'f':''}" data-day="${k}" aria-label="${fmtD(k)}${es.length?' '+es.map(evName).join('・'):''}"><span class="n">${d}</span>${es.map(e=>`<span class="ev e-${e.k}">${esc(evName(e))}</span>`).join('')}</button>`}
  $('#calv').innerHTML=`<div class="calh"><button data-cm="-1" aria-label="前の月">‹</button><b>${y}.${pad(m+1)}<small>${cnt?'巡礼 '+cnt+'回':''}</small></b><button data-cm="1" aria-label="次の月">›</button></div><div class="cg">${g}</div>`;
  const sel=calSel&&E.filter(e=>e.date===calSel);
  if(sel&&sel.length){$('#cdet').innerHTML=`<div class="cdet">${sel.map(e=>{const s=by(e.id);
