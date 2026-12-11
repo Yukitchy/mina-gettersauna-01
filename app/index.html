@@ -20,7 +20,8 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;bo
 a{color:var(--bl)}
 .in{max-width:1180px;margin:0 auto}
 /* hero */
-.hero{background:var(--bl);color:#fff;position:relative;padding:12px 18px 30px}
+html{background:var(--bl)}
+.hero{background:var(--bl);color:#fff;position:relative;padding:calc(12px + env(safe-area-inset-top)) 18px 30px}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 48' preserveAspectRatio='none'%3E%3Cpath d='M0 24C50 4 100 4 150 24S250 44 300 24 350 4 400 24V48H0Z' fill='%23f6ecc8'/%3E%3C/svg%3E") 0 0/100% 100%}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .logo{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none}.logo .ic{height:36px;width:36px;object-fit:contain;flex:none}.logo .wd{height:38px;max-width:190px;object-fit:contain;object-position:left}img.ko{filter:brightness(0) invert(1)}
@@ -116,6 +117,9 @@ dl.sp dd.na{color:var(--vi);font-weight:500}
 .feed{display:grid;gap:10px}
 .fi{display:grid;grid-template-columns:64px 1fr;gap:12px;background:var(--ow);border-radius:18px;padding:10px;text-decoration:none;color:inherit;align-items:center}
 .fi img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:#dfe6f2}
+.fi .th{position:relative;width:64px;height:64px;border-radius:12px;overflow:hidden;background:var(--bl)}
+.fi .th::before{content:"";position:absolute;inset:0;background:url(img/logo-i1.png) center/34px no-repeat;filter:brightness(0) invert(1)}
+.fi .th img{position:relative;z-index:1;display:block}
 .fi .d{font:800 13px var(--O);color:var(--bl)}.fi b{display:block;font-size:14px;line-height:1.45}.fi small{font-size:12px;color:var(--vi);font-weight:700}
 /* news kind */
 .fi .kd{display:inline-block;font-size:12px;font-weight:900;border-radius:999px;padding:0 8px;margin-left:6px;background:var(--nv);color:#fff;vertical-align:1px}
@@ -202,7 +206,7 @@ textarea.inp{width:100%;height:90px;font:500 13px/1.4 ui-monospace,monospace}
 @media(min-width:960px){
  :root{--nav:0px}
  .bn{display:none}
- .hero{padding:18px 40px 40px}.hero::after{height:28px}
+ .hero{padding:calc(18px + env(safe-area-inset-top)) 40px 40px}.hero::after{height:28px}
  .pcnav{display:flex;gap:4px;margin-left:auto;margin-right:12px}
  .pcnav button{color:#fff;font-weight:900;font-size:14px;padding:8px 14px;border-radius:999px;opacity:.85}
  .pcnav button[aria-current=page]{background:#fff;color:var(--bl);opacity:1}
@@ -299,12 +303,15 @@ section.enter{position:relative;z-index:1;min-height:100vh}
 .rv .b .st2{color:#f5a623;letter-spacing:1px}
 .rv .b.me .st2{color:var(--ye)}
 .rv .none{font-size:13px;opacity:.7;font-weight:700}
-.rvf{margin-top:10px;background:rgba(255,255,255,.65);border:2px solid rgba(0,15,46,.08);border-radius:16px;padding:10px}
+.rvf{margin-top:10px;background:var(--bl);color:#fff;border:0;border-radius:16px;padding:12px;box-shadow:0 4px 14px rgba(0,103,229,.25)}
+.rvf::before{content:"感想を書く";display:block;font-size:12px;font-weight:900;letter-spacing:.08em;color:#fff;margin:0 0 8px 2px}
+.rvf .inp{background:#fff;color:var(--nv);border-color:#fff}.rvf .inp:focus{border-color:var(--ye)}
+.rvf .inp::placeholder{color:#7a8299}
 .rvf .row{display:flex;gap:8px;flex-wrap:wrap}
 .rvf select,.rvf input[type=text]{font-size:16px}
 .rvf .nm{flex:0 0 auto}.rvf .free{flex:1;min-width:120px;display:none}.rvf .free.on{display:block}
 .rvf .txt{flex:1;min-width:140px}
-.rvf .star button{font-size:26px;line-height:1;padding:2px;color:#f5a623;background:none;border:0;cursor:pointer}
+.rvf .star button{font-size:26px;line-height:1;padding:2px;color:var(--ye);background:none;border:0;cursor:pointer}
 .rvf .send{background:var(--ye);color:var(--nv);border-radius:999px;padding:9px 18px;font-weight:900;font-size:14px}
 </style></head><body>
 <header class="hero"><div class="in">
@@ -429,14 +436,16 @@ function card(s){
  <div class="ph">${s.photo?`<img src="${esc(s.photo)}" alt="${esc(s.name)}" loading="lazy">`:''}<span class="st">${d?'巡礼済 '+esc(last.slice(5).replace('-','/')):esc(stat(s)[1])}</span>${s.photo?`<span class="cr">${s.photo_src?`<a href="${esc(s.photo_src)}" target="_blank" rel="noopener">${esc(s.photo_credit||'写真: 公式サイト')}</a>`:esc(s.photo_credit||'')}</span>`:''}</div>
  <div class="cb"><div class="h"><div><p class="ar">${esc(s.area)}</p><h3>${esc(s.name)}</h3></div>${s.water_min!=null?`<p class="wt">${s.water_min}°<small>水風呂</small></p>`:''}</div>
  ${SPEC(s)}
- <div class="act"><button class="went" data-went="${s.id}">${d?'もう一度行った！':'行った！'}</button>${['y','m'].map(p=>`<button class="want" data-want="${p}:${s.id}" aria-pressed="${st.want[p].includes(s.id)}">${WHO[p]} 行きたい</button>`).join('')}${s.url?`<a class="offi" href="${esc(s.url)}" target="_blank" rel="noopener">公式サイト</a>`:''}</div>
+ ${s.url?`<div class="act"><a class="offi" href="${esc(s.url)}" target="_blank" rel="noopener">公式サイト</a></div>`:''}
  <p class="ck">${/ikitai|nifty/.test(JSON.stringify(s.src||{}))?'一部の項目は公式に記載がなく、サウナイキタイ等の掲載値。':''}公式情報の確認日 ${esc(s.checked||D.checked)}。料金や時間は変わるので、行く前に公式で再確認。</p></div></article>`;
 }
 /* ---------- news ---------- */
 function news(){
  const it=(D.news||[]).map(n=>({...n,s:by(n.id)||{name:n.name}}));
  it.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
- $('#feed').innerHTML=(it.length?it.map(n=>`<a class="fi" href="${esc(n.url)}" target="_blank" rel="noopener"${n.s.photo?'':' style="grid-template-columns:1fr"'}>${n.s.photo?`<img src="${esc(n.s.photo)}" alt="" loading="lazy">`:''}<div><span class="d">${esc(n.date)}</span>${n.kind?`<span class="kd ${esc(n.kind)}">${esc(n.kind)}</span>`:''}<b>${esc(n.title)}</b><small>${esc(n.s.name)}</small></div></a>`).join(''):'<p class="empty">いま大きな動きはない。</p>')
+ // サムネ: ニュース自身の photo → 紐付く施設の photo → 無ければ/読込失敗ならブランドタイル（サムネ無しを出さない）
+ const th=n=>{const p=n.photo||n.s.photo;return p?`<span class="th"><img src="${esc(p)}" alt="" loading="lazy" onerror="this.remove()"></span>`:'<span class="th"></span>'};
+ $('#feed').innerHTML=(it.length?it.map(n=>`<a class="fi" href="${esc(n.url)}" target="_blank" rel="noopener">${th(n)}<div><span class="d">${esc(n.date)}</span>${n.kind?`<span class="kd ${esc(n.kind)}">${esc(n.kind)}</span>`:''}<b>${esc(n.title)}</b><small>${esc(n.s.name)}</small></div></a>`).join(''):'<p class="empty">いま大きな動きはない。</p>')
  +`<div class="fi" style="grid-template-columns:1fr"><div><span class="d">${esc(D.checked)}</span><b>全${S.length}施設の料金・温度・営業時間を公式サイトで確認</b><small>確認できなかった項目は「未確認」と表示</small></div></div>`;
 }
 /* ---------- map ---------- */
