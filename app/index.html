@@ -181,6 +181,7 @@ dl.sp dd.na{color:var(--vi);font-weight:500}
 .near{margin-top:12px;border-top:2px dotted rgba(0,15,46,.18);padding-top:10px}
 .near p.k{font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--vi);margin-bottom:4px}
 .near li{list-style:none;font-size:14px;padding:3px 0;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.v4 .hr+.sr{margin-top:8px}.v4 .near{margin-top:0;border-top:0;padding-top:0}.v4 .near li{background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:6px}
 .near li a{font-weight:900}.near li span{font-size:12px;color:var(--vi);font-weight:700}
 /* plan */
 .next{background:var(--nv);color:#fff;border-radius:22px;padding:18px}
@@ -255,7 +256,7 @@ textarea.inp{width:100%;height:90px;font:500 13px/1.4 ui-monospace,monospace}
 .v4{margin-top:14px}
 .v4{display:flex;flex-wrap:wrap;background:rgba(0,15,46,.06);border-radius:14px;padding:4px}
 .v4 input{position:absolute;opacity:0;pointer-events:none}
-.v4 label{flex:1;text-align:center;font-size:13px;font-weight:900;padding:9px 2px;border-radius:10px;color:var(--vi);cursor:pointer;order:0}
+.v4 label{flex:1 1 auto;text-align:center;font-size:min(13px,3.4vw);font-weight:900;padding:9px 3px;white-space:nowrap;border-radius:10px;color:var(--vi);cursor:pointer;order:0}
 .v4 input:checked+label{background:var(--nv);color:#fff}
 .v4 input:focus-visible+label{outline:2px solid var(--bl)}
 .v4 .pn{display:none;order:1;width:100%;padding:12px 8px 6px}
@@ -381,11 +382,12 @@ const SP={
 };
 const SPEC=s=>{const P=SP.price(s.price),h=SP.hours(s.hours),T=SP.temps(s.sauna),W=SP.temps(s.water).filter(t=>t.t!=null),n='t'+s.id+Math.random().toString(36).slice(2,6);
  const tab=(i,l)=>`<input type="radio" name="${n}" id="${n}${i}" ${i===0?'checked':''}><label for="${n}${i}">${l}</label>`;
- return`<div class="v4">${tab(0,'料金・時間')}${tab(1,'サウナ')}${tab(2,'水と外気')}
+ return`<div class="v4">${tab(0,'料金・時間')}${tab(1,'サウナ・水・外気')}${tab(2,'近くのごはん')}
  <div class="pn"><div class="row">${P.rows.map(r=>`<div class="pc"><p class="k">${esc(r.k)}</p><p class="big">${esc(r.y)}</p>${r.r?`<p class="sub">${esc(r.r)}</p>`:''}</div>`).join('')}</div>${P.note?`<p class="sub nt">${esc(P.note)}</p>`:''}
   <div class="hr"><p class="k">${SP.i('hours')}営業時間</p><p class="m">${esc(h&&!h.all?h.a+' 〜 '+h.b:s.hours)}</p>${SP.bar(h)}<p class="sub">${esc(s.closed||'')}</p></div></div>
- <div class="pn">${T.map(t=>`<div class="sr"><b>${t.t!=null?t.t+'°':'–'}</b><span>${esc(t.n)}${t.r?`<em>${esc(t.r)}</em>`:''}</span></div>`).join('')}<div class="hr"><p class="k">${SP.i('loyly')}ロウリュ</p><p>${SP.v(s.loyly)}</p></div></div>
- <div class="pn">${W.length>1&&s.water_min==null?W.map(t=>`<div class="sr cw"><b>${t.t}°</b><span>${esc(t.n)}${t.r?`<em>約${t.t}℃${esc(t.r)}</em>`:''}</span></div>`).join(''):`<div class="sr cw"><b>${s.water_min!=null?s.water_min+'°':'–'}</b><span>水風呂<em>${SP.v(s.water)}</em></span></div>`}<div class="hr"><p class="k">${SP.i('out')}外気浴</p><p>${SP.v(s.outdoor)}</p></div></div></div>`};
+ <div class="pn">${T.map(t=>`<div class="sr"><b>${t.t!=null?t.t+'°':'–'}</b><span>${esc(t.n)}${t.r?`<em>${esc(t.r)}</em>`:''}</span></div>`).join('')}<div class="hr"><p class="k">${SP.i('loyly')}ロウリュ</p><p>${SP.v(s.loyly)}</p></div>
+ ${W.length>1&&s.water_min==null?W.map(t=>`<div class="sr cw"><b>${t.t}°</b><span>${esc(t.n)}${t.r?`<em>約${t.t}℃${esc(t.r)}</em>`:''}</span></div>`).join(''):`<div class="sr cw"><b>${s.water_min!=null?s.water_min+'°':'–'}</b><span>水風呂<em>${SP.v(s.water)}</em></span></div>`}<div class="hr"><p class="k">${SP.i('out')}外気浴</p><p>${SP.v(s.outdoor)}</p></div></div>
+ <div class="pn">${nearHtml(s)}</div></div>`};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const WHO={y:'ユウキ',m:'めしあぴ'},OTHER={y:'m',m:'y'};
 const IC={news:'<path d="M4 5h12v14H6a2 2 0 0 1-2-2zM16 9h4v8a2 2 0 0 1-2 2h-2M7 9h6M7 13h6"/>',
@@ -472,14 +474,14 @@ function hero(){
 }
 /* ---------- card ---------- */
 function v(x){return x==null||x===''?'<dd class="na">未確認</dd>':`<dd>${esc(x)}</dd>`}
-function card(s,extra=''){
+function card(s){
  const d=done(s.id),o=oracle(s),vs=st.log.filter(l=>l.id===s.id).map(l=>l.date).sort(),last=vs[vs.length-1];
  return`<article class="c ${d?'d':o?'o':''}" id="c-${s.id}">
  <div class="ph">${s.photo?`<img src="${esc(s.photo)}" alt="${esc(s.name)}" loading="lazy">`:''}<span class="st">${d?'行った '+esc(last.slice(5).replace('-','/')):esc(stat(s)[1])}</span>${s.photo?`<span class="cr">${esc(s.photo_credit||(s.photo_src?'写真: 公式サイト':''))}</span>`:''}<span class="pa"><button type="button" class="fav" data-fav="${esc(s.id)}" aria-pressed="${isFav(s.id)}" aria-label="${esc(s.name)}をお気に入り"><svg viewBox="0 0 24 24" aria-hidden="true">${IC.fav}</svg></button><a class="gm" href="${esc(gmapUrl(s))}" target="_blank" rel="noopener" aria-label="${esc(s.name)}をGoogleマップで開く"><svg viewBox="0 0 24 24" aria-hidden="true">${IC.area}</svg></a><button type="button" class="shr" data-share="${esc(s.id)}" aria-label="${esc(s.name)}のリンクを共有"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></span></div>
  <div class="cb"><div class="h"><div><p class="ar">${esc(s.area)}</p><h3>${esc(s.name)}</h3></div>${s.water_min!=null?`<p class="wt">${s.water_min}°<small>水風呂</small></p>`:''}</div>
  <div class="cdt" hidden>${SPEC(s)}
  ${s.url?`<div class="act"><a class="offi" href="${esc(s.url)}" target="_blank" rel="noopener">公式サイト</a></div>`:''}
- <p class="ck">${/ikitai|nifty/.test(JSON.stringify(s.src||{}))?'一部の項目は公式に記載がなく、サウナイキタイ等の掲載値。':''}公式情報の確認日 ${esc(s.checked||D.checked)}。料金や時間は変わるので、行く前に公式で再確認。</p>${extra}</div></div>
+ <p class="ck">${/ikitai|nifty/.test(JSON.stringify(s.src||{}))?'一部の項目は公式に記載がなく、サウナイキタイ等の掲載値。':''}公式情報の確認日 ${esc(s.checked||D.checked)}。料金や時間は変わるので、行く前に公式で再確認。</p></div></div>
  <div class="sbar"><button type="button" class="sdet" data-det aria-expanded="false">詳細を見る</button><button type="button" class="sgo" data-went="${esc(s.id)}" aria-label="${esc(s.name)}に${d?'また':''}行った記録をつける">✓ ${d?'また':''}行った登録</button></div></article>`;
 }
 /* ---------- news ---------- */
@@ -543,13 +545,13 @@ addEventListener('resize',()=>document.body.classList.contains('mapmode')&&mlayo
 function area(){
  $('#af').innerHTML=[['all','すべて'],...D.regions.map(r=>[r.k,r.name])].map(([k,n])=>`<button data-af="${k}" aria-pressed="${afilter===k}">${n}</button>`).join('');
  $('#areas').innerHTML=D.regions.filter(r=>afilter==='all'||afilter===r.k).map(r=>{const L2=S.filter(s=>s.region===r.k);if(!L2.length)return'';
-  return`<div class="reg"><h3 class="sub">${r.name}<span style="font-size:13px;color:var(--vi);margin-left:8px">${[...new Set(L2.map(s=>s.area))].join('・')}</span></h3><div class="cards g2">${L2.map(s=>card(s,nearHtml(s))).join('')}</div></div>`}).join('');
+  return`<div class="reg"><h3 class="sub">${r.name}<span style="font-size:13px;color:var(--vi);margin-left:8px">${[...new Set(L2.map(s=>s.area))].join('・')}</span></h3><div class="cards g2">${L2.map(s=>card(s)).join('')}</div></div>`}).join('');
 }
 /* ---------- お気に入り（端末の持ち主ごとに保存・同期） ---------- */
 function favv(){const L2=S.filter(s=>isFav(s.id));
- $('#favv').innerHTML=L2.length?`<div class="cards g2">${L2.map(s=>card(s,nearHtml(s)).replace(/ id="c-[^"]+"/,'')).join('')}</div>`:'<p class="empty">まだお気に入りはない。施設カードの写真右上のハートを押すと、ここに並ぶ。</p>'}
-function nearHtml(s){const n=s.near||[];if(!n.length)return'';
- return`<div class="near"><p class="k">近くのごはん</p><ul>${n.map(x=>`<li>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:`<b>${esc(x.name)}</b>`}<span>${esc([x.genre,x.walk].filter(Boolean).join('・'))}</span>${x.note?`<span>${esc(x.note)}</span>`:''}</li>`).join('')}</ul></div>`}
+ $('#favv').innerHTML=L2.length?`<div class="cards g2">${L2.map(s=>card(s).replace(/ id="c-[^"]+"/,'')).join('')}</div>`:'<p class="empty">まだお気に入りはない。施設カードの写真右上のハートを押すと、ここに並ぶ。</p>'}
+function nearHtml(s){const n=s.near||[];if(!n.length)return'<p class="sub nt">近くのごはんは未登録。</p>';
+ return`<div class="near"><ul>${n.map(x=>`<li>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:`<b>${esc(x.name)}</b>`}<span>${esc([x.genre,x.walk].filter(Boolean).join('・'))}</span>${x.note?`<span>${esc(x.note)}</span>`:''}</li>`).join('')}</ul></div>`}
 /* ---------- plan ---------- */
 const VS=['×','△','○'];
 function vbtn(kind,key,p){const val=st.votes[p][kind][key];return`<button class="vb" data-vote="${kind}|${key}|${p}" data-v="${val??''}" aria-label="${WHO[p]}">${val==null?'–':VS[val]}</button>`}
