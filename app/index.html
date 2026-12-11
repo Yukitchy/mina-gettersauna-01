@@ -101,8 +101,9 @@ body.mapmode main{padding:0}
 .ph .cr a{color:#fff}
 .ph .st{position:absolute;left:10px;top:10px;font-size:12px;font-weight:900;background:var(--nv);color:#fff;border-radius:999px;padding:3px 10px}
 .c.d .ph .st{background:var(--bl)}.c.o .ph .st{background:var(--ye);color:var(--nv)}
-.ph .shr{position:absolute;right:8px;top:8px;z-index:4;width:40px;height:40px;border-radius:50%;background:rgba(0,15,46,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,15,46,.25)}
-.ph .shr:active{transform:scale(.92)}.ph .shr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ph .pa{position:absolute;right:8px;top:8px;z-index:4;display:flex;gap:8px}
+.ph .pa>*{width:40px;height:40px;border-radius:50%;background:rgba(0,15,46,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,15,46,.25)}
+.ph .pa>*:active{transform:scale(.92)}.ph .fav[aria-pressed=true] svg{fill:#ff4d5e;stroke:#ff4d5e}.ph .pa svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cb{padding:14px 16px 16px}
 .c .h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .c h3{font-size:19px;font-weight:900;line-height:1.35}.c .ar{font-size:12px;font-weight:700;color:var(--vi)}
@@ -346,6 +347,7 @@ section.enter{position:relative;z-index:1;min-height:100vh}
 </div></header>
 <main>
  <section data-tab="news"><h2>新着サウナ情報</h2><p class="lead">リニューアル・新規開店・閉店・移転・大規模改装情報のみ。</p><div class="feed" id="feed"></div></section>
+ <section data-tab="fav"><h2>お気に入り</h2><p class="lead">ハートを付けた施設。</p><div id="favv"></div></section>
  <section data-tab="map"><h2 class="vh">サウナマップ</h2><div class="mstage" id="mstage"><div id="map"></div><div class="chipsel" id="mf"></div><div class="mcr" id="mcr"></div><div class="msh" id="msh"><div class="in" id="mshi"></div></div></div></section>
  <section data-tab="plan"><h2>日程調整</h2><p class="lead">候補日とサウナに2人で○△×を付けて、次回サ活を決める。</p><div class="plan"><div id="plan1"></div><div id="plan2"></div></div></section>
  <section data-tab="cal"><div class="split"><div><h2>サ活カレンダー</h2><p class="lead">行ったサ活と、これからの予定。日にちを押すと詳細。</p><div class="cal" id="calv"></div>
@@ -391,9 +393,10 @@ const IC={news:'<path d="M4 5h12v14H6a2 2 0 0 1-2-2zM16 9h4v8a2 2 0 0 1-2 2h-2M7
  plan:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 14l2 2 4-4"/>',
  area:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
  set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>'};
+IC.fav='<path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/>';
 IC.cal='<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h2M14 14h2M8 17h2"/>';
-const TABS=[['news','新着'],['map','マップ'],['plan','日程調整'],['cal','カレンダー'],['area','エリア'],['set','設定']];
-const BN=['news','map','plan','cal','area']; // 設定はスマホでは右上の歯車
+const TABS=[['news','新着'],['fav','お気に入り'],['map','マップ'],['plan','日程調整'],['cal','カレンダー'],['area','エリア'],['set','設定']];
+const BN=['fav','map','plan','cal','area']; // 設定はスマホでは右上の歯車。新着は左上ロゴから
 let calM=null,calSel=null;
 let D,S,st,map,markers={},mfilter='all',afilter='all',sel=null;
 const KEY='gottersauna.v1';
@@ -407,6 +410,7 @@ function mergeRemote(x){
  const o=OTHER[st.me];
  if(x.want&&x.want[o])st.want[o]=x.want[o];
  if(x.votes&&x.votes[o])st.votes[o]=x.votes[o];
+ if(x.fav&&x.fav[o])st.fav[o]=x.fav[o];
  st.dates=[...new Set([...st.dates,...(x.dates||[])])];
  const k=l=>l.id+l.date;const m=new Map(st.log.map(l=>[k(l),l]));
  (x.log||[]).forEach(l=>{const a=m.get(k(l));if(!a)m.set(k(l),l);else{a[o]=l[o]??a[o];if(!a.memo&&l.memo)a.memo=l.memo;mergeRev(a,l)}});
@@ -429,6 +433,8 @@ function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clea
 const by=id=>S.find(s=>s.id===id);
 const done=id=>st.log.some(l=>l.id===id);
 const oracle=s=>st.want.y.includes(s.id)&&st.want.m.includes(s.id);
+const isFav=id=>!!st.fav?.[st.me]?.includes(id);
+const gmapUrl=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([s.name,s.addr||s.area].filter(Boolean).join(' '));
 const stars=n=>'★'.repeat(n||0)+'☆'.repeat(5-(n||0));
 const revKey=r=>[r.name,r.star,r.text,r.at,r.date||'',r.band||''].join('|');
 function mergeRev(a,l){const seen=new Set((a.reviews||[]).map(revKey));a.reviews=[...(a.reviews||[]),...(l.reviews||[]).filter(r=>!seen.has(revKey(r)))]}
@@ -469,7 +475,7 @@ function v(x){return x==null||x===''?'<dd class="na">未確認</dd>':`<dd>${esc(
 function card(s,extra=''){
  const d=done(s.id),o=oracle(s),vs=st.log.filter(l=>l.id===s.id).map(l=>l.date).sort(),last=vs[vs.length-1];
  return`<article class="c ${d?'d':o?'o':''}" id="c-${s.id}">
- <div class="ph">${s.photo?`<img src="${esc(s.photo)}" alt="${esc(s.name)}" loading="lazy">`:''}<span class="st">${d?'行った '+esc(last.slice(5).replace('-','/')):esc(stat(s)[1])}</span>${s.photo?`<span class="cr">${esc(s.photo_credit||(s.photo_src?'写真: 公式サイト':''))}</span>`:''}<button type="button" class="shr" data-share="${esc(s.id)}" aria-label="${esc(s.name)}のリンクを共有"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></div>
+ <div class="ph">${s.photo?`<img src="${esc(s.photo)}" alt="${esc(s.name)}" loading="lazy">`:''}<span class="st">${d?'行った '+esc(last.slice(5).replace('-','/')):esc(stat(s)[1])}</span>${s.photo?`<span class="cr">${esc(s.photo_credit||(s.photo_src?'写真: 公式サイト':''))}</span>`:''}<span class="pa"><button type="button" class="fav" data-fav="${esc(s.id)}" aria-pressed="${isFav(s.id)}" aria-label="${esc(s.name)}をお気に入り"><svg viewBox="0 0 24 24" aria-hidden="true">${IC.fav}</svg></button><a class="gm" href="${esc(gmapUrl(s))}" target="_blank" rel="noopener" aria-label="${esc(s.name)}をGoogleマップで開く"><svg viewBox="0 0 24 24" aria-hidden="true">${IC.area}</svg></a><button type="button" class="shr" data-share="${esc(s.id)}" aria-label="${esc(s.name)}のリンクを共有"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></span></div>
  <div class="cb"><div class="h"><div><p class="ar">${esc(s.area)}</p><h3>${esc(s.name)}</h3></div>${s.water_min!=null?`<p class="wt">${s.water_min}°<small>水風呂</small></p>`:''}</div>
  <div class="cdt" hidden>${SPEC(s)}
  ${s.url?`<div class="act"><a class="offi" href="${esc(s.url)}" target="_blank" rel="noopener">公式サイト</a></div>`:''}
@@ -539,6 +545,9 @@ function area(){
  $('#areas').innerHTML=D.regions.filter(r=>afilter==='all'||afilter===r.k).map(r=>{const L2=S.filter(s=>s.region===r.k);if(!L2.length)return'';
   return`<div class="reg"><h3 class="sub">${r.name}<span style="font-size:13px;color:var(--vi);margin-left:8px">${[...new Set(L2.map(s=>s.area))].join('・')}</span></h3><div class="cards g2">${L2.map(s=>card(s,nearHtml(s))).join('')}</div></div>`}).join('');
 }
+/* ---------- お気に入り（端末の持ち主ごとに保存・同期） ---------- */
+function favv(){const L2=S.filter(s=>isFav(s.id));
+ $('#favv').innerHTML=L2.length?`<div class="cards g2">${L2.map(s=>card(s,nearHtml(s)).replace(/ id="c-[^"]+"/,'')).join('')}</div>`:'<p class="empty">まだお気に入りはない。施設カードの写真右上のハートを押すと、ここに並ぶ。</p>'}
 function nearHtml(s){const n=s.near||[];if(!n.length)return'';
  return`<div class="near"><p class="k">近くのごはん</p><ul>${n.map(x=>`<li>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:`<b>${esc(x.name)}</b>`}<span>${esc([x.genre,x.walk].filter(Boolean).join('・'))}</span>${x.note?`<span>${esc(x.note)}</span>`:''}</li>`).join('')}</ul></div>`}
 /* ---------- plan ---------- */
@@ -601,7 +610,7 @@ function setv(){
 function importCode(t){
  let x;try{x=JSON.parse(decodeURIComponent(escape(atob(t.trim()))))}catch(e){return toast('コードが読めない')}
  const o=OTHER[st.me];
- st.want[o]=x.want?.[o]||[];st.votes[o]=x.votes?.[o]||{d:{},s:{}};
+ st.want[o]=x.want?.[o]||[];st.votes[o]=x.votes?.[o]||{d:{},s:{}};if(x.fav?.[o])st.fav[o]=x.fav[o];
  st.dates=[...new Set([...st.dates,...(x.dates||[])])];
  const k=l=>l.id+l.date;const m=new Map(st.log.map(l=>[k(l),l]));
  (x.log||[]).forEach(l=>{const a=m.get(k(l));if(!a)m.set(k(l),l);else{a[o]=l[o]??a[o];if(!a.memo&&l.memo)a.memo=l.memo;mergeRev(a,l)}});
@@ -613,6 +622,8 @@ function importCode(t){
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,[data-go]');if(!t)return;const d=t.dataset;
  if(d.share){e.preventDefault();e.stopPropagation();return shareSauna(d.share)}
+ if(d.fav){e.preventDefault();e.stopPropagation();const a=st.fav[st.me],id=d.fav,on=!a.includes(id);on?a.push(id):a.splice(a.indexOf(id),1);save();
+  document.querySelectorAll('[data-fav]').forEach(b=>{if(b.dataset.fav===id)b.setAttribute('aria-pressed',String(on))});favv();toast(on?'お気に入りに入れた':'お気に入りから外した');return}
  if('det' in d){const c=t.closest('.c'),x=c&&c.querySelector('.cdt');if(!x)return;const on=x.hidden;x.hidden=!on;t.setAttribute('aria-expanded',String(on));t.textContent=on?'詳細を閉じる':'詳細を見る';return}
  if(d.go)return go(d.go);
  if(d.want){const[p,id]=d.want.split(':'),a=st.want[p];a.includes(id)?a.splice(a.indexOf(id),1):a.push(id);save();const y=scrollY;all(true);scrollTo(0,y);if($('#msh').dataset.id)sheet($('#msh').dataset.id);if(oracle(by(id)))toast('2人とも行きたいサウナになった');return}
@@ -663,7 +674,7 @@ function mf(){const t=S.filter(s=>!done(s.id)),n={all:S.length,todo:t.length,ora
 function nav(){const cur=(location.hash||'#news').slice(1);
  $('#gear').innerHTML=`<svg viewBox="0 0 24 24">${IC.set}</svg>`;cur==='set'?$('#gear').setAttribute('aria-current','page'):$('#gear').removeAttribute('aria-current');
  $('#bn').innerHTML=TABS.filter(t=>BN.includes(t[0])).map(([k,n])=>k==='plan'?`<button class="mid" data-go="${k}" ${cur===k?'aria-current="page"':''}><span class="r"><svg viewBox="0 0 24 24">${IC[k]}</svg></span><span>${n}</span></button>`:`<button data-go="${k}" ${cur===k?'aria-current="page"':''}><svg viewBox="0 0 24 24">${IC[k]}</svg>${n}</button>`).join('');
- $('#pcnav').innerHTML=TABS.map(([k,n])=>`<button class="${k==='plan'?'mid':''}" data-go="${k}" ${cur===k?'aria-current="page"':''}>${n}</button>`).join('')}
+ $('#pcnav').innerHTML=TABS.filter(t=>t[0]!=='news').map(([k,n])=>`<button class="${k==='plan'?'mid':''}" data-go="${k}" ${cur===k?'aria-current="page"':''}>${n}</button>`).join('')}
 function go(k){if(location.hash!=='#'+k)location.hash=k;else show()}
 function show(){let k=(location.hash||'#news').slice(1);if(!TABS.some(t=>t[0]===k))k='news';
  document.querySelectorAll('section[data-tab]').forEach(s=>s.classList.toggle('on',s.dataset.tab===k));nav();
@@ -673,8 +684,8 @@ addEventListener('hashchange',show);
 function roll(){ // 日付を過ぎた次回サ活は行った記録へ移す
  if(D.seedNext&&st.seedNext!==D.seedNext.id+D.seedNext.date){st.next={...D.seedNext};st.nextAt=Date.now();st.seedNext=D.seedNext.id+D.seedNext.date;save()}
  const N=st.next;if(N&&N.date&&N.id&&new Date(N.date+'T23:59')<today()){if(!st.log.some(l=>l.id===N.id&&l.date===N.date))st.log.push({id:N.id,date:N.date});st.next=null;st.nextAt=Date.now();save()}}
-function all(keep){if(!$('#mcr').onscroll)$('#mcr').onscroll=mscroll;roll();hero();news();mf();drawPins();area();plan();cal();setv();if(!keep)nav()}
-function init0(){st={me:'y',want:{y:[],m:[]},votes:{y:{d:{},s:{}},m:{d:{},s:{}}},dates:[],next:null,nextAt:0,log:D.seedLog.map(l=>({...l})),at:0}}
+function all(keep){if(!$('#mcr').onscroll)$('#mcr').onscroll=mscroll;roll();hero();news();mf();drawPins();area();favv();plan();cal();setv();if(!keep)nav()}
+function init0(){st={me:'y',want:{y:[],m:[]},votes:{y:{d:{},s:{}},m:{d:{},s:{}}},fav:{y:[],m:[]},dates:[],next:null,nextAt:0,log:D.seedLog.map(l=>({...l})),at:0}}
 /* ---------- 施設リンク共有（?sauna=<id> で直接その施設カードへ） ---------- */
 const SHARE_ID=new URLSearchParams(location.search).get('sauna');
 if(SHARE_ID&&location.hash!=='#area')history.replaceState(null,'',location.pathname+location.search+'#area');
@@ -685,7 +696,7 @@ async function shareSauna(id){const s=by(id);if(!s)return;const url=saunaUrl(id)
  if(navigator.share){try{await navigator.share({title:`${s.name}｜ゲッターザウナ`,url});return}catch(e){if(e&&e.name==='AbortError')return}}
  copyUrl(url)}
 function jumpCard(id,bh){const el=document.getElementById('c-'+id);if(el){el.scrollIntoView({behavior:bh||'smooth',block:'start'});el.style.outline='3px solid var(--ye)';setTimeout(()=>el.style.outline='',1600)}}
-fetch('data/saunas.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;S=j.saunas;st=load();if(!st)init0();all();show();
+fetch('data/saunas.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;S=j.saunas;st=load();if(!st)init0();if(!st.fav)st.fav={y:[],m:[]};all();show();
  const shJump=()=>{if(SHARE_ID&&by(SHARE_ID)&&location.hash==='#area'){afilter='all';area();setTimeout(()=>jumpCard(SHARE_ID,'auto'),60)}};
  shJump();
  syncNow().then(()=>{all(true);shJump()});});
@@ -733,7 +744,7 @@ a.onpause=()=>{b.setAttribute('aria-pressed','false');b.setAttribute('aria-label
 $('#rld').onclick=e=>{e.stopPropagation();e.currentTarget.classList.add('spin');setTimeout(()=>location.reload(),450)};}
 </script>
 <script>/* 本番index.htmlは無改造。hashchangeで「前の画面(.leave)」と「次の画面(.enter)」に印を付け、向きを body[data-dir]（r=右のタブへ／l=左のタブへ）と --d(1/-1) で渡す */
-(()=>{const T=['news','map','plan','cal','area','set'],b=document.body,sec=k=>document.querySelector(`section[data-tab="${k}"]`);
+(()=>{const T=['news','fav','map','plan','cal','area','set'],b=document.body,sec=k=>document.querySelector(`section[data-tab="${k}"]`);
 let prev=(location.hash||'#news').slice(1),tm;
 const clear=()=>{document.querySelectorAll('section.leave,section.enter').forEach(s=>s.classList.remove('leave','enter'));b.classList.remove('sw')};
 addEventListener('hashchange',()=>{const k=(location.hash||'#news').slice(1);if(k===prev||!T.includes(k)||!T.includes(prev)){prev=k;return}
@@ -741,6 +752,6 @@ addEventListener('hashchange',()=>{const k=(location.hash||'#news').slice(1);if(
  sec(prev).classList.add('leave');void b.offsetWidth;sec(k).classList.add('enter');b.classList.add('sw');
  window.onSlide&&onSlide(sec(k),d);prev=k;clearTimeout(tm);tm=setTimeout(clear,800)});})();
 </script><script>/* 中身の部品に順番(--i)を振る＋下メニューの下線を押したタブへ滑らせる */
-window.onSlide=s=>{[...s.querySelectorAll(':scope>h2,:scope>.lead,:scope>.chipsel,.feed>*,#areas>*,.plan>*>*,.split>div>*,.split>.side,#setv>*')].filter(e=>e.offsetParent).slice(0,9).forEach((e,i)=>{e.dataset.st='';e.style.setProperty('--i',i)});ind()};
+window.onSlide=s=>{[...s.querySelectorAll(':scope>h2,:scope>.lead,:scope>.chipsel,.feed>*,#areas>*,#favv>*,.plan>*>*,.split>div>*,.split>.side,#setv>*')].filter(e=>e.offsetParent).slice(0,9).forEach((e,i)=>{e.dataset.st='';e.style.setProperty('--i',i)});ind()};
 const ind=()=>{const c=document.querySelector('#bn [aria-current]'),x=document.getElementById('ind');if(!x)return;if(!c){x.style.opacity=0;return}const r=c.getBoundingClientRect();x.style.opacity=1;x.style.left=(r.left+r.width/2-14)+'px'};
 document.body.insertAdjacentHTML('beforeend','<i id="ind"></i>');setTimeout(()=>{document.getElementById('ind').style.transition='none';ind();requestAnimationFrame(()=>document.getElementById('ind').style.transition='')},900);addEventListener('resize',ind);</script></body></html>
