@@ -461,7 +461,7 @@ function v(x){return x==null||x===''?'<dd class="na">未確認</dd>':`<dd>${esc(
 function card(s){
  const d=done(s.id),o=oracle(s),last=st.log.filter(l=>l.id===s.id).map(l=>l.date).sort().pop();
  return`<article class="c ${d?'d':o?'o':''}" id="c-${s.id}">
- <div class="ph">${s.photo?`<img src="${esc(s.photo)}" alt="${esc(s.name)}" loading="lazy">`:''}<span class="st">${d?'巡礼済 '+esc(last.slice(5).replace('-','/')):esc(stat(s)[1])}</span>${s.photo?`<span class="cr">${s.photo_src?`<a href="${esc(s.photo_src)}" target="_blank" rel="noopener">${esc(s.photo_credit||'写真: 公式サイト')}</a>`:esc(s.photo_credit||'')}</span>`:''}<button type="button" class="shr" data-share="${esc(s.id)}" aria-label="${esc(s.name)}のリンクを共有"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></div>
+ <div class="ph">${s.photo?`<img src="${esc(s.photo)}" alt="${esc(s.name)}" loading="lazy">`:''}<span class="st">${d?'巡礼済 '+esc(last.slice(5).replace('-','/')):esc(stat(s)[1])}</span>${s.photo?`<span class="cr">${esc(s.photo_credit||(s.photo_src?'写真: 公式サイト':''))}</span>`:''}<button type="button" class="shr" data-share="${esc(s.id)}" aria-label="${esc(s.name)}のリンクを共有"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></div>
  <div class="cb"><div class="h"><div><p class="ar">${esc(s.area)}</p><h3>${esc(s.name)}</h3></div>${s.water_min!=null?`<p class="wt">${s.water_min}°<small>水風呂</small></p>`:''}</div>
  ${SPEC(s)}
  ${s.url?`<div class="act"><a class="offi" href="${esc(s.url)}" target="_blank" rel="noopener">公式サイト</a></div>`:''}
@@ -668,16 +668,17 @@ function init0(){st={me:'y',want:{y:[],m:[]},votes:{y:{d:{},s:{}},m:{d:{},s:{}}}
 /* ---------- 施設リンク共有（?sauna=<id> で直接その施設カードへ） ---------- */
 const SHARE_ID=new URLSearchParams(location.search).get('sauna');
 if(SHARE_ID&&location.hash!=='#area')history.replaceState(null,'',location.pathname+location.search+'#area');
-const saunaUrl=id=>location.origin+location.pathname+'?sauna='+encodeURIComponent(id);
+const saunaUrl=id=>'https://yukitchy.github.io/mina-gettersauna-01/app/?sauna='+encodeURIComponent(id)+'#area';
 function copyUrl(u){const ok=()=>toast('リンクをコピーした'),ng=()=>{prompt('このリンクをコピーして共有',u)};
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(u).then(ok,ng);else ng()}
 async function shareSauna(id){const s=by(id);if(!s)return;const url=saunaUrl(id);
- if(navigator.share){try{await navigator.share({title:`${s.name}｜ゲッターザウナ`,text:`${s.name}（${s.area}）`,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+ if(navigator.share){try{await navigator.share({title:`${s.name}｜ゲッターザウナ`,url});return}catch(e){if(e&&e.name==='AbortError')return}}
  copyUrl(url)}
 function jumpCard(id,bh){const el=document.getElementById('c-'+id);if(el){el.scrollIntoView({behavior:bh||'smooth',block:'start'});el.style.outline='3px solid var(--ye)';setTimeout(()=>el.style.outline='',1600)}}
 fetch('data/saunas.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;S=j.saunas;st=load();if(!st)init0();all();show();
- if(SHARE_ID&&by(SHARE_ID)){afilter='all';area();setTimeout(()=>jumpCard(SHARE_ID,'auto'),60)}
- syncNow().then(()=>all(true));});
+ const shJump=()=>{if(SHARE_ID&&by(SHARE_ID)&&location.hash==='#area'){afilter='all';area();setTimeout(()=>jumpCard(SHARE_ID,'auto'),60)}};
+ shJump();
+ syncNow().then(()=>{all(true);shJump()});});
 
 /* ---------- 検索案1＋行った動線案1 ---------- */
 const norm=s=>String(s||'').toLowerCase().replace(/[\s　・＆&]/g,'');
