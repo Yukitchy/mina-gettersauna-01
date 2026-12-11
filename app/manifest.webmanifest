@@ -1,0 +1,14 @@
+{
+  "name": "ゲッターザウナ",
+  "short_name": "ゲッターザウナ",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "theme_color": "#0067e5",
+  "background_color": "#0067e5",
+  "icons": [
+    { "src": "img/icon-i1w-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-i1w-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/apple-touch-icon-i1w-180.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
