@@ -1,9 +1,9 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ゲッターザウナ｜Göttersauna</title>
-<meta name="description" content="ユウキとめしあぴのサ活の聖典。巡礼済みと未踏の聖泉マップ、2人の神託、次回サ活の日程調整。">
+<meta name="description" content="ユウキとめしあぴのサ活記録。行ったサウナとまだ行ってないサウナのマップ、2人とも行きたいサウナ、次回サ活の日程調整。">
 <meta property="og:type" content="website"><meta property="og:title" content="ゲッターザウナ｜Göttersauna">
-<meta property="og:description" content="巡礼済みと未踏の聖泉マップ、2人の神託、次回サ活の日程調整。">
+<meta property="og:description" content="行ったサウナとまだ行ってないサウナのマップ、2人とも行きたいサウナ、次回サ活の日程調整。">
 <meta property="og:url" content="https://yukitchy.github.io/mina-gettersauna-01/app/">
 <meta property="og:image" content="https://yukitchy.github.io/mina-gettersauna-01/app/og-o5w3-20261207.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex">
@@ -351,12 +351,12 @@ section.enter{position:relative;z-index:1;min-height:100vh}
 </div></header>
 <main>
  <section data-tab="news"><h2>新着サウナ情報</h2><p class="lead">リニューアル・新規開店・閉店・移転・大規模改装情報のみ。</p><div class="feed" id="feed"></div></section>
- <section data-tab="map"><h2 class="vh">聖泉マップ</h2><div class="mstage" id="mstage"><div id="map"></div><div class="chipsel" id="mf"></div><div class="mcr" id="mcr"></div><div class="msh" id="msh"><div class="in" id="mshi"></div></div></div></section>
+ <section data-tab="map"><h2 class="vh">サウナマップ</h2><div class="mstage" id="mstage"><div id="map"></div><div class="chipsel" id="mf"></div><div class="mcr" id="mcr"></div><div class="msh" id="msh"><div class="in" id="mshi"></div></div></div></section>
  <section data-tab="plan"><h2>日程調整</h2><p class="lead">候補日とサウナに2人で○△×を付けて、次回サ活を決める。</p><div class="plan"><div id="plan1"></div><div id="plan2"></div></div></section>
  <section data-tab="cal"><div class="split"><div><h2>サ活カレンダー</h2><p class="lead">行ったサ活と、これからの予定。日にちを押すと詳細。</p><div class="cal" id="calv"></div>
-  <div class="cleg"><span class="ev e-log">巡礼済</span><span class="ev e-next">次回サ活</span><span class="ev e-cand">候補日</span></div></div>
+  <div class="cleg"><span class="ev e-log">行った</span><span class="ev e-next">次回サ活</span><span class="ev e-cand">候補日</span></div></div>
   <div class="side" id="cdet"></div></div></section>
- <section data-tab="area"><h2>エリアの聖域</h2><p class="lead">エリアごとのサウナと、徒歩圏のサ飯。</p><div class="chipsel" id="af"></div><div id="areas"></div></section>
+ <section data-tab="area"><h2>エリア別</h2><p class="lead">エリアごとのサウナと、徒歩圏のサウナ飯。</p><div class="chipsel" id="af"></div><div id="areas"></div></section>
  <section data-tab="set" class="set"><h2>設定</h2><p class="lead">この端末の持ち主と、2人の間のデータ共有。</p><div id="setv"></div></section>
 </main>
 <nav class="bn" id="bn" aria-label="メニュー"></nav>
@@ -474,12 +474,12 @@ function v(x){return x==null||x===''?'<dd class="na">未確認</dd>':`<dd>${esc(
 function card(s,extra=''){
  const d=done(s.id),o=oracle(s),vs=st.log.filter(l=>l.id===s.id).map(l=>l.date).sort(),last=vs[vs.length-1];
  return`<article class="c ${d?'d':o?'o':''}" id="c-${s.id}">
- <div class="ph">${s.photo?`<img src="${esc(s.photo)}" alt="${esc(s.name)}" loading="lazy">`:''}<span class="st">${d?'巡礼済 '+esc(last.slice(5).replace('-','/')):esc(stat(s)[1])}</span>${s.photo?`<span class="cr">${esc(s.photo_credit||(s.photo_src?'写真: 公式サイト':''))}</span>`:''}<button type="button" class="shr" data-share="${esc(s.id)}" aria-label="${esc(s.name)}のリンクを共有"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></div>
+ <div class="ph">${s.photo?`<img src="${esc(s.photo)}" alt="${esc(s.name)}" loading="lazy">`:''}<span class="st">${d?'行った '+esc(last.slice(5).replace('-','/')):esc(stat(s)[1])}</span>${s.photo?`<span class="cr">${esc(s.photo_credit||(s.photo_src?'写真: 公式サイト':''))}</span>`:''}<button type="button" class="shr" data-share="${esc(s.id)}" aria-label="${esc(s.name)}のリンクを共有"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></div>
  <div class="cb"><div class="h"><div><p class="ar">${esc(s.area)}</p><h3>${esc(s.name)}</h3></div>${s.water_min!=null?`<p class="wt">${s.water_min}°<small>水風呂</small></p>`:''}</div>
  ${SPEC(s)}
  ${s.url?`<div class="act"><a class="offi" href="${esc(s.url)}" target="_blank" rel="noopener">公式サイト</a></div>`:''}
  <p class="ck">${/ikitai|nifty/.test(JSON.stringify(s.src||{}))?'一部の項目は公式に記載がなく、サウナイキタイ等の掲載値。':''}公式情報の確認日 ${esc(s.checked||D.checked)}。料金や時間は変わるので、行く前に公式で再確認。</p>${extra}</div>
- <div class="abar">${d?`<p class="as"><i aria-hidden="true">✓</i><span><b>巡礼済</b><small>${vs.length}回・最終 ${esc(last.slice(5).replace('-','/'))}</small></span></p>`:`<p class="as"><i aria-hidden="true"></i><span><b>まだ行ってない</b><small>行ったらここから記録</small></span></p>`}<button type="button" class="ago" data-went="${esc(s.id)}" aria-label="${esc(s.name)}に${d?'また':''}行った記録をつける">${d?'また行った':'行った！'}</button></div></article>`;
+ <div class="abar">${d?`<p class="as"><i aria-hidden="true">✓</i><span><b>行った</b><small>${vs.length}回・最終 ${esc(last.slice(5).replace('-','/'))}</small></span></p>`:`<p class="as"><i aria-hidden="true"></i><span><b>まだ行ってない</b><small>行ったらここから記録</small></span></p>`}<button type="button" class="ago" data-went="${esc(s.id)}" aria-label="${esc(s.name)}に${d?'また':''}行った記録をつける">${d?'また行った':'行った！'}</button></div></article>`;
 }
 /* ---------- news ---------- */
 function news(){
@@ -500,7 +500,7 @@ const TILES={
  4:{l:[GSI+'pale/{z}/{x}/{y}.png'],a:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">地理院タイル</a>',z:18,bg:'#dde9f7',f:'grayscale(1) sepia(1) hue-rotate(178deg) saturate(1.6) brightness(1.04) contrast(.92)'},
  5:{l:[ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}',ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],a:'Tiles &copy; Esri',z:18,bg:'#3a4a3a',dk:1}};
 const TILE_DEFAULT=1,TILE=TILES[new URLSearchParams(location.search).get('tile')]||TILES[TILE_DEFAULT];
-function stat(s){return done(s.id)?['d','巡礼済']:st.next?.id===s.id&&st.next.date?['n','次回 '+st.next.date.slice(5).replace('-','/')]:oracle(s)?['o','神託']:['','未踏']}
+function stat(s){return done(s.id)?['d','行った']:st.next?.id===s.id&&st.next.date?['n','次回 '+st.next.date.slice(5).replace('-','/')]:oracle(s)?['o','2人とも']:['','まだ']}
 const zbase=s=>done(s.id)?0:oracle(s)?200:100;
 function pinIcon(s){const c=done(s.id)?'d':oracle(s)?'o':'';return L.divIcon({className:'',html:`<div class="pin ${c} ${sel===s.id?'sel':''}"><i></i><span>${esc(s.short||s.name)}</span></div>`,iconSize:[22,22],iconAnchor:[11,11]})}
 function mapInit(){
@@ -545,7 +545,7 @@ function area(){
   return`<div class="reg"><h3 class="sub">${r.name}<span style="font-size:13px;color:var(--vi);margin-left:8px">${[...new Set(L2.map(s=>s.area))].join('・')}</span></h3><div class="cards g2">${L2.map(s=>card(s,nearHtml(s))).join('')}</div></div>`}).join('');
 }
 function nearHtml(s){const n=s.near||[];if(!n.length)return'';
- return`<div class="near"><p class="k">徒歩圏のサ飯</p><ul>${n.map(x=>`<li>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:`<b>${esc(x.name)}</b>`}<span>${esc([x.genre,x.walk].filter(Boolean).join('・'))}</span>${x.note?`<span>${esc(x.note)}</span>`:''}</li>`).join('')}</ul></div>`}
+ return`<div class="near"><p class="k">徒歩圏のサウナ飯</p><ul>${n.map(x=>`<li>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:`<b>${esc(x.name)}</b>`}<span>${esc([x.genre,x.walk].filter(Boolean).join('・'))}</span>${x.note?`<span>${esc(x.note)}</span>`:''}</li>`).join('')}</ul></div>`}
 /* ---------- plan ---------- */
 const VS=['×','△','○'];
 function vbtn(kind,key,p){const val=st.votes[p][kind][key];return`<button class="vb" data-vote="${kind}|${key}|${p}" data-v="${val??''}" aria-label="${WHO[p]}">${val==null?'–':VS[val]}</button>`}
@@ -564,8 +564,8 @@ function plan(){
  <select class="inp" id="ps">${cands.map(x=>`<option value="${x.id}" ${bestS&&x.id===bestS.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
  <div class="row" style="margin-top:8px"><input class="inp" id="pt" placeholder="時刻 例 13:00" style="width:9em"><input class="inp" id="pm" placeholder="集合場所" style="flex:1"></div>
  <p style="margin-top:12px"><button class="btn y" data-act="decide">これで決定</button></p></div>`;
- $('#plan2').innerHTML=`<h3 class="sub">候補サウナ</h3><div class="box"><table class="vt"><tr><th>未踏の聖泉</th><th>ユウキ</th><th>めしあぴ</th></tr>${cands.map(x=>`<tr class="${oracle(x)?'best':''}"><td>${oracle(x)?'◆ ':''}${esc(x.name)}<br><span style="font-size:12px;color:var(--vi);font-weight:700">${esc(x.area)}${x.water_min!=null?'・水風呂 '+x.water_min+'°':''}</span></td><td>${vbtn('s',x.id,'y')}</td><td>${vbtn('s',x.id,'m')}</td></tr>`).join('')}</table><p class="note">◆は2人とも「行きたい」を付けた神託。</p></div>
- <h3 class="sub">巡礼記録</h3><div class="box" style="margin-bottom:12px"><div class="row"><input class="inp" type="date" id="ld" max="${new Date().toISOString().slice(0,10)}"><select class="inp" id="ls" style="flex:1">${S.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></div><p style="margin-top:8px"><button class="btn" data-act="addlog">記録を足す</button></p></div>
+ $('#plan2').innerHTML=`<h3 class="sub">候補サウナ</h3><div class="box"><table class="vt"><tr><th>まだ行ってないサウナ</th><th>ユウキ</th><th>めしあぴ</th></tr>${cands.map(x=>`<tr class="${oracle(x)?'best':''}"><td>${oracle(x)?'◆ ':''}${esc(x.name)}<br><span style="font-size:12px;color:var(--vi);font-weight:700">${esc(x.area)}${x.water_min!=null?'・水風呂 '+x.water_min+'°':''}</span></td><td>${vbtn('s',x.id,'y')}</td><td>${vbtn('s',x.id,'m')}</td></tr>`).join('')}</table><p class="note">◆は2人とも「行きたい」を付けたサウナ。</p></div>
+ <h3 class="sub">行った記録</h3><div class="box" style="margin-bottom:12px"><div class="row"><input class="inp" type="date" id="ld" max="${new Date().toISOString().slice(0,10)}"><select class="inp" id="ls" style="flex:1">${S.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></div><p style="margin-top:8px"><button class="btn" data-act="addlog">記録を足す</button></p></div>
  <div class="lg">${[...st.log].sort((a,b)=>b.date.localeCompare(a.date)).map(l=>{const i=st.log.indexOf(l);return`<div class="e"><span class="d">${esc(l.date.replace(/-/g,'/'))}</span><div><b>${esc(by(l.id)?.name||l.id)}</b>
  <p class="s">${['y','m'].map(p=>WHO[p]+' '+stars(l[p])).join('　')}${l.memo?'<br>'+esc(l.memo):''}</p>${revHTML(l,i)}<p><button class="del" data-dellog="${i}">記録を消す</button></p></div></div>`}).join('')||'<p class="empty" style="color:#cfd6ee;padding:14px 0">まだない。</p>'}</div>`;
 }
@@ -585,7 +585,7 @@ function cal(){
  let g='日月火水木金土'.split('').map(w=>`<span class="w">${w}</span>`).join('')+'<span class="dy x"></span>'.repeat(first);
  for(let d=1;d<=n;d++){const k=`${y}-${pad(m+1)}-${pad(d)}`,es=E.filter(e=>e.date===k);
   g+=`<button class="dy ${k===td?'t':''} ${k===calSel?'on':''} ${es.some(e=>e.k!=='cand')?'f':''}" data-day="${k}" aria-label="${fmtD(k)}${es.length?' '+es.map(evName).join('・'):''}"><span class="n">${d}</span>${es.map(e=>`<span class="ev e-${e.k}">${esc(evName(e))}</span>`).join('')}</button>`}
- $('#calv').innerHTML=`<div class="calh"><button data-cm="-1" aria-label="前の月">‹</button><b>${y}.${pad(m+1)}<small>${cnt?'巡礼 '+cnt+'回':''}</small></b><button data-cm="1" aria-label="次の月">›</button></div><div class="cg">${g}</div>`;
+ $('#calv').innerHTML=`<div class="calh"><button data-cm="-1" aria-label="前の月">‹</button><b>${y}.${pad(m+1)}<small>${cnt?'行った '+cnt+'回':''}</small></b><button data-cm="1" aria-label="次の月">›</button></div><div class="cg">${g}</div>`;
  const sel=calSel&&E.filter(e=>e.date===calSel);
  if(sel&&sel.length){$('#cdet').innerHTML=`<div class="cdet">${sel.map(e=>{const s=by(e.id);
   if(e.k==='cand')return`<div><p class="ck2">候補日</p><p class="dh">${fmtD(e.date)}</p><div class="box"><p>${['y','m'].map(p=>WHO[p]+' '+(st.votes[p].d[e.date]==null?'未回答':VS[st.votes[p].d[e.date]])).join('　')}</p><p style="margin-top:10px"><button class="btn" data-go="plan">日程調整で決める</button></p></div></div>`;
@@ -593,7 +593,7 @@ function cal(){
    :revHTML(e.l,e.i);
   return`<div>${head}${s?card(s).replace(/ id="c-[^"]+"/,''):'<p class="empty">サウナ未定</p>'}</div>`}).join('')}</div>`}
  else{const ms=E.filter(e=>e.date.startsWith(`${y}-${pad(m+1)}`));
-  $('#cdet').innerHTML=`<h3 class="sub">${m+1}月のサ活</h3>${ms.length?`<div class="dl">${ms.map(e=>`<button data-day="${e.date}"><span class="d">${e.date.slice(5).replace('-','/')}</span><span><b>${esc(e.k==='cand'?'候補日':by(e.id)?.name||'未定')}</b> <span style="font-size:12px;color:var(--vi);font-weight:700">${e.k==='log'?'巡礼済':e.k==='next'?'次回サ活':'未決定'}</span></span></button>`).join('')}</div>`:'<p class="empty">この月の記録・予定はない。</p>'}`}
+  $('#cdet').innerHTML=`<h3 class="sub">${m+1}月のサ活</h3>${ms.length?`<div class="dl">${ms.map(e=>`<button data-day="${e.date}"><span class="d">${e.date.slice(5).replace('-','/')}</span><span><b>${esc(e.k==='cand'?'候補日':by(e.id)?.name||'未定')}</b> <span style="font-size:12px;color:var(--vi);font-weight:700">${e.k==='log'?'行った':e.k==='next'?'次回サ活':'未決定'}</span></span></button>`).join('')}</div>`:'<p class="empty">この月の記録・予定はない。</p>'}`}
 }
 /* ---------- settings ---------- */
 function code(){return btoa(unescape(encodeURIComponent(JSON.stringify(st))))}
@@ -619,7 +619,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('button,[data-go]');if(!t)return;const d=t.dataset;
  if(d.share){e.preventDefault();e.stopPropagation();return shareSauna(d.share)}
  if(d.go)return go(d.go);
- if(d.want){const[p,id]=d.want.split(':'),a=st.want[p];a.includes(id)?a.splice(a.indexOf(id),1):a.push(id);save();const y=scrollY;all(true);scrollTo(0,y);if($('#msh').dataset.id)sheet($('#msh').dataset.id);if(oracle(by(id)))toast('2人がそろった。神託が降りた');return}
+ if(d.want){const[p,id]=d.want.split(':'),a=st.want[p];a.includes(id)?a.splice(a.indexOf(id),1):a.push(id);save();const y=scrollY;all(true);scrollTo(0,y);if($('#msh').dataset.id)sheet($('#msh').dataset.id);if(oracle(by(id)))toast('2人とも行きたいサウナになった');return}
  if(d.mf){mfilter=d.mf;sheet();mf();drawPins(true);return}
  if(d.mc){if(d.mc===sel)sheet(sel);else{pick(d.mc);map.panTo([by(d.mc).lat,by(d.mc).lng],{animate:true})}return}
  if('msx' in d)return sheet();
@@ -656,14 +656,14 @@ document.addEventListener('click',e=>{
  if(a==='adddate'){const v2=$('#nd').value;if(!v2)return toast('日付を選んで');if(!st.dates.includes(v2))st.dates.push(v2);save();plan()}
  if(a==='decide'){const dd=$('#pd').value,ss=$('#ps').value;if(!dd)return toast('先に候補日を足して');st.next={date:dd,id:ss,time:$('#pt').value.trim(),meet:$('#pm').value.trim()};st.nextAt=Date.now();save();all();toast('次回サ活が決まった')}
  if(a==='clearnext'){st.next=null;st.nextAt=Date.now();save();all()}
- if(a==='addlog'){const dd=$('#ld').value;if(!dd)return toast('日付を選んで');st.log.push({id:$('#ls').value,date:dd});save();all();toast('巡礼を記録した')}
+ if(a==='addlog'){const dd=$('#ld').value;if(!dd)return toast('日付を選んで');st.log.push({id:$('#ls').value,date:dd});save();all();toast('行った記録をつけた')}
  if(a==='copy'){navigator.clipboard.writeText(code()).then(()=>toast('コピーした'),()=>{$('#imp').value=code();toast('欄に出したので手でコピー')})}
  if(a==='import')importCode($('#imp').value);
  if(a==='reset'&&confirm('この端末の記録・行きたい・候補日を消して初期状態に戻す？')){localStorage.removeItem(KEY);init0();all();toast('戻した')}
 });
 document.addEventListener('change',e=>{const sel=e.target.closest('[data-rvname]');if(!sel)return;const box=sel.closest('[data-rvf]');const free=box.querySelector('[data-rvfree]');free.classList.toggle('on',sel.value==='__other');if(sel.value==='__other')free.focus()});
 function mf(){const t=S.filter(s=>!done(s.id)),n={all:S.length,todo:t.length,oracle:t.filter(oracle).length,done:S.length-t.length};
- $('#mf').innerHTML=[['all','すべて'],['done','● 巡礼済'],['oracle','◆ 神託'],['todo','○ 未踏']].map(([k,l])=>`<button data-mf="${k}" aria-pressed="${mfilter===k}">${l} ${n[k]}</button>`).join('')}
+ $('#mf').innerHTML=[['all','すべて'],['done','● 行った'],['oracle','◆ 2人とも行きたい'],['todo','○ まだ行ってない']].map(([k,l])=>`<button data-mf="${k}" aria-pressed="${mfilter===k}">${l} ${n[k]}</button>`).join('')}
 function nav(){const cur=(location.hash||'#news').slice(1);
  $('#gear').innerHTML=`<svg viewBox="0 0 24 24">${IC.set}</svg>`;cur==='set'?$('#gear').setAttribute('aria-current','page'):$('#gear').removeAttribute('aria-current');
  $('#bn').innerHTML=TABS.filter(t=>BN.includes(t[0])).map(([k,n])=>k==='plan'?`<button class="mid" data-go="${k}" ${cur===k?'aria-current="page"':''}><span class="r"><svg viewBox="0 0 24 24">${IC[k]}</svg></span><span>${n}</span></button>`:`<button data-go="${k}" ${cur===k?'aria-current="page"':''}><svg viewBox="0 0 24 24">${IC[k]}</svg>${n}</button>`).join('');
@@ -674,7 +674,7 @@ function show(){let k=(location.hash||'#news').slice(1);if(!TABS.some(t=>t[0]===
  document.body.classList.toggle('mapmode',k==='map');scrollTo(0,0);
  if(k==='map'){mlayout();mapInit();mlayout()}else sheet()}
 addEventListener('hashchange',show);
-function roll(){ // 日付を過ぎた次回サ活は巡礼記録へ移す
+function roll(){ // 日付を過ぎた次回サ活は行った記録へ移す
  if(D.seedNext&&st.seedNext!==D.seedNext.id+D.seedNext.date){st.next={...D.seedNext};st.nextAt=Date.now();st.seedNext=D.seedNext.id+D.seedNext.date;save()}
  const N=st.next;if(N&&N.date&&N.id&&new Date(N.date+'T23:59')<today()){if(!st.log.some(l=>l.id===N.id&&l.date===N.date))st.log.push({id:N.id,date:N.date});st.next=null;st.nextAt=Date.now();save()}}
 function all(keep){if(!$('#mcr').onscroll)$('#mcr').onscroll=mscroll;roll();hero();news();mf();drawPins();area();plan();cal();setv();if(!keep)nav()}
@@ -727,7 +727,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(!l){l={id:recId,date};st.log.push(l)}
   if(recStar.y)l.y=recStar.y;if(recStar.m)l.m=recStar.m;if(memo)l.memo=memo;
   ['y','m'].forEach(p=>st.want[p]=st.want[p].filter(x=>x!==recId));
-  save();recClose();all(true);if($('#msh').dataset.id)sheet($('#msh').dataset.id);toast('巡礼を記録した');return}
+  save();recClose();all(true);if($('#msh').dataset.id)sheet($('#msh').dataset.id);toast('行った記録をつけた');return}
 });
 /* ---------- header: bgm / reload ---------- */
 {const a=$('#bgm'),b=$('#bgmb');a.volume=.5;
