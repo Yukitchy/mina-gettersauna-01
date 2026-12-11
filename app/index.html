@@ -309,13 +309,17 @@ section.enter{position:relative;z-index:1;min-height:100vh}
 .c.d .went{background:var(--bl);color:#fff}
 #rec{position:fixed;inset:0;z-index:80;background:rgba(0,15,46,.45);display:none}
 #rec.on{display:block;animation:fi .25s ease}
-#rec .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--ow);border-radius:24px 24px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom));animation:up .34s cubic-bezier(.2,.8,.2,1);max-width:560px;margin:0 auto}
+#rec .sheet{box-sizing:border-box;position:absolute;left:0;right:0;bottom:0;width:100%;max-height:92vh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;background:var(--ow);border-radius:24px 24px 0 0;padding:10px 16px calc(22px + env(safe-area-inset-bottom));animation:up .34s cubic-bezier(.2,.8,.2,1);max-width:560px;margin:0 auto}
+#rec .sheet *{box-sizing:border-box;min-width:0}
 #rec .grab{width:44px;height:5px;border-radius:3px;background:rgba(0,15,46,.25);margin:4px auto 14px}
-#rec h3{font-size:20px;font-weight:900}#rec .sub2{font-size:13px;color:var(--vi);font-weight:700;margin-bottom:14px}
-#rec label{display:block;font-size:12px;font-weight:900;color:var(--vi);margin:12px 0 4px}
-#rec .inp{width:100%;border:2px solid rgba(0,15,46,.12)}
-#rec .stars{display:flex;gap:14px;flex-wrap:wrap}#rec .stars span{font-weight:900;font-size:14px}
-#rec .star button{font-size:24px}
+#rec h3{font-size:20px;font-weight:900;overflow-wrap:anywhere}#rec .sub2{font-size:13px;color:var(--vi);font-weight:700;margin-bottom:4px}
+#rec .rvf .lb:first-child{margin-top:0}
+#rec .rvf .row.who{flex-wrap:nowrap;align-items:center}
+#rec .rvf .nm{flex:1 1 0;min-width:0}
+#rec .rvf .free{flex:1 1 140px;min-width:0}
+#rec .rvf .star{display:inline-flex;flex:0 0 auto;margin-left:auto;gap:0}
+#rec .rvf .star button{width:27px;height:34px;padding:0;font-size:23px;display:inline-flex;align-items:center;justify-content:center}
+#rec .rvf .tx2{display:block;width:100%;max-width:100%}
 #rec .rowb{display:flex;gap:10px;margin-top:20px}#rec .rowb .btn{flex:1;padding:13px}
 @media(min-width:960px){#rec .sheet{bottom:auto;top:12vh;border-radius:24px}}
 
@@ -815,26 +819,40 @@ $('#sin').addEventListener('input',e=>sRun(e.target.value));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#flt').classList.contains('on'))fltClose()});
 $('#sin').addEventListener('keydown',e=>{if(e.key==='Escape')sClose();if(e.key==='Enter'){const f=$('#sres [data-sgo]');if(f)f.click()}});
 document.addEventListener('click',e=>{if(!e.target.closest('#srch,#sres'))$('#sres').classList.remove('on')});
-let recId=null,recStar={y:0,m:0};
-function recOpen(id){recId=id;recStar={y:0,m:0};const s=by(id),t=ds(today());
+let recId=null;
+function recOpen(id){recId=id;revStar.rec=0;const s=by(id),T=today(),t=ds(T),dd=n=>ds(new Date(T.getFullYear(),T.getMonth(),T.getDate()-n));
+ const days=[[t,'今日 '+md(t)],[dd(1),'昨日 '+md(dd(1))],[dd(2),'一昨日 '+md(dd(2))],['other','それ以前…']],me=WHO[st.me]||'ユウキ';
  $('#rec').innerHTML=`<div class="sheet" role="dialog" aria-label="行った記録"><div class="grab"></div>
  <h3>${esc(s.name)}</h3><p class="sub2">行った記録を残す。2人の端末に同期される。</p>
- <label>日付</label><input class="inp" type="date" id="rdate" value="${t}" max="${t}">
- <label>評価</label><div class="stars">${['y','m'].map(p=>`<span>${WHO[p]} <span class="star">${[1,2,3,4,5].map(k=>`<button data-rstar="${p}|${k}" aria-label="${WHO[p]} ${k}">☆</button>`).join('')}</span></span>`).join('')}</div>
- <label>一言メモ</label><input class="inp" id="rmemo" placeholder="例 めしあぴと。熱波がすごかった">
- <div class="rowb"><button class="btn g" data-rclose>やめる</button><button class="btn y" data-rsave>記録する</button></div></div>`;
+ <div class="rvf" data-rvf="rec" data-selday="${t}" data-selband="">
+  <div class="row who"><select class="inp nm" data-rvname="rec" aria-label="名前">${['ユウキ','めしあぴ'].map(n=>`<option value="${n}"${n===me?' selected':''}>${n}</option>`).join('')}<option value="__other">その他（自由入力）</option></select>
+  <input class="inp free" type="text" data-rvfree="rec" placeholder="名前を入力" maxlength="20">
+  <span class="star">${[1,2,3,4,5].map(k=>`<button type="button" data-rvstar="rec|${k}" aria-label="星${k}">☆</button>`).join('')}</span></div>
+  <p class="lb">行った日</p><div class="chips">${days.map(([k,lab])=>`<button type="button" data-rvday="${k}" aria-pressed="${k===t}">${lab}</button>`).join('')}</div>
+  <div class="dtw"><input class="inp dt" type="date" data-rvdate max="${t}" aria-label="行った日"></div>
+  <p class="lb">時間帯</p><div class="chips b5">${BANDS.map(b=>`<button type="button" data-rvband="${b}" aria-pressed="false">${b}</button>`).join('')}</div>
+  <div class="row tx" style="margin-top:12px"><input class="inp txt" type="text" id="rtext" placeholder="感想を書く" maxlength="200"><button class="send" data-rsave>送る</button></div></div>
+ <div class="rowb"><button class="btn g" data-rclose>やめる</button></div></div>`;
  $('#rec').classList.add('on')}
 function recClose(){$('#rec').classList.remove('on');$('#rec').innerHTML=''}
 $('#rec').addEventListener('click',e=>{if(e.target.id==='rec')recClose()});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.sgo){sClose();fReset();go('area');area();setTimeout(()=>jumpCard(d.sgo),60);return}
  if(d.went){recOpen(d.went);return}
- if(d.rstar){const[p,k]=d.rstar.split('|');recStar[p]=+k;t.parentElement.querySelectorAll('button').forEach((b,i)=>b.textContent=i<+k?'★':'☆');return}
  if('rclose' in d){recClose();return}
- if('rsave' in d){const date=$('#rdate').value;if(!date)return toast('日付を選んで');
-  const memo=$('#rmemo').value.trim();let l=st.log.find(x=>x.id===recId&&x.date===date);
+ if('rsave' in d){const box=$('#rec [data-rvf]');if(!box)return;
+  const dk=box.dataset.selday||'other',date=dk==='other'?box.querySelector('[data-rvdate]').value:dk;
+  if(!date)return toast('行った日を選んで');
+  if(date>ds(today()))return toast('未来の日は選べない');
+  const band=box.dataset.selband||'',sel=box.querySelector('[data-rvname]').value;
+  const name=sel==='__other'?box.querySelector('[data-rvfree]').value.trim():sel;
+  const text=$('#rtext').value.trim(),star=revStar.rec||0;
+  if(text&&!name)return toast('名前を入力して');
+  let l=st.log.find(x=>x.id===recId&&x.date===date);
   if(!l){l={id:recId,date};st.log.push(l)}
-  if(recStar.y)l.y=recStar.y;if(recStar.m)l.m=recStar.m;if(memo)l.memo=memo;
+  if(name==='ユウキ'&&star)l.y=star;if(name==='めしあぴ'&&star)l.m=star;
+  if(text)l.reviews=[...(l.reviews||[]),{name,star,text,at:Date.now(),date,band}];
+  revStar.rec=0;
   ['y','m'].forEach(p=>st.want[p]=st.want[p].filter(x=>x!==recId));
   save();recClose();all(true);if($('#msh').dataset.id)sheet($('#msh').dataset.id);toast('行った記録をつけた');return}
 });
