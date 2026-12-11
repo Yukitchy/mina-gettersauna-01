@@ -290,6 +290,22 @@ section.enter{position:relative;z-index:1;min-height:100vh}
 #rec .star button{font-size:24px}
 #rec .rowb{display:flex;gap:10px;margin-top:20px}#rec .rowb .btn{flex:1;padding:13px}
 @media(min-width:960px){#rec .sheet{bottom:auto;top:12vh;border-radius:24px}}
+
+</style><style>/* 感想評価 案5 吹き出しチャット */
+.rv{margin:10px 0 4px;display:flex;flex-direction:column;gap:8px}
+.rv .b{max-width:86%;padding:9px 13px;border-radius:18px;font-size:14px;line-height:1.5;background:#fff;color:var(--nv);border-bottom-left-radius:4px;box-shadow:0 2px 8px rgba(0,15,46,.08);align-self:flex-start;word-break:break-word}
+.rv .b.me{align-self:flex-end;background:var(--bl);color:#fff;border-radius:18px;border-bottom-right-radius:4px}
+.rv .b .who{display:block;font-size:11px;font-weight:900;opacity:.75;margin-bottom:2px}
+.rv .b .st2{color:#f5a623;letter-spacing:1px}
+.rv .b.me .st2{color:var(--ye)}
+.rv .none{font-size:13px;opacity:.7;font-weight:700}
+.rvf{margin-top:10px;background:rgba(255,255,255,.65);border:2px solid rgba(0,15,46,.08);border-radius:16px;padding:10px}
+.rvf .row{display:flex;gap:8px;flex-wrap:wrap}
+.rvf select,.rvf input[type=text]{font-size:16px}
+.rvf .nm{flex:0 0 auto}.rvf .free{flex:1;min-width:120px;display:none}.rvf .free.on{display:block}
+.rvf .txt{flex:1;min-width:140px}
+.rvf .star button{font-size:26px;line-height:1;padding:2px;color:#f5a623;background:none;border:0;cursor:pointer}
+.rvf .send{background:var(--ye);color:var(--nv);border-radius:999px;padding:9px 18px;font-weight:900;font-size:14px}
 </style></head><body>
 <header class="hero"><div class="in">
  <div class="top"><a class="logo" href="#news"><img class="ic ko" src="img/logo-i1.png" alt=""><img class="wd ko" src="img/logo-t2w.png" alt="ゲッターザウナ Göttersauna"></a><nav class="pcnav" id="pcnav"></nav><span class="tr"><span class="srch" id="srch"><input id="sin" type="search" placeholder="施設名・駅名・エリア" aria-label="サウナ検索" autocomplete="off"><button class="gear hb" id="sbtn" aria-label="検索"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></span><button class="gear hb" id="bgmb" aria-label="BGMを再生" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><i>♪</i><i>♫</i></button><button class="gear hb" id="rld" aria-label="再読み込み"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button><audio id="bgm" src="bgm.mp3" loop preload="none"></audio><button class="gear" id="gear" data-go="set" aria-label="設定"></button></span></div>
@@ -360,7 +376,7 @@ function mergeRemote(x){
  if(x.votes&&x.votes[o])st.votes[o]=x.votes[o];
  st.dates=[...new Set([...st.dates,...(x.dates||[])])];
  const k=l=>l.id+l.date;const m=new Map(st.log.map(l=>[k(l),l]));
- (x.log||[]).forEach(l=>{const a=m.get(k(l));if(!a)m.set(k(l),l);else{a[o]=l[o]??a[o];if(!a.memo&&l.memo)a.memo=l.memo}});
+ (x.log||[]).forEach(l=>{const a=m.get(k(l));if(!a)m.set(k(l),l);else{a[o]=l[o]??a[o];if(!a.memo&&l.memo)a.memo=l.memo;mergeRev(a,l)}});
  st.log=[...m.values()];
  if((x.nextAt||0)>(st.nextAt||0)&&x.next!==undefined){st.next=x.next;st.nextAt=x.nextAt||0}
 }
@@ -381,6 +397,17 @@ const by=id=>S.find(s=>s.id===id);
 const done=id=>st.log.some(l=>l.id===id);
 const oracle=s=>st.want.y.includes(s.id)&&st.want.m.includes(s.id);
 const stars=n=>'★'.repeat(n||0)+'☆'.repeat(5-(n||0));
+function mergeRev(a,l){const seen=new Set((a.reviews||[]).map(r=>[r.name,r.star,r.text,r.at].join('|')));a.reviews=[...(a.reviews||[]),...(l.reviews||[]).filter(r=>!seen.has([r.name,r.star,r.text,r.at].join('|')))]}
+let revStar={};
+function revHTML(l,i){
+ const rs=l.reviews||[];
+ const bubbles=rs.length?rs.map(r=>`<div class="b ${r.name==='ユウキ'?'me':''}"><span class="who">${esc(r.name)} <span class="st2">${stars(r.star)}</span></span>${esc(r.text)}</div>`).join(''):'<p class="none">感想はまだない。下から書いてね。</p>';
+ return `<div class="rv">${bubbles}</div><div class="rvf" data-rvf="${i}">
+  <div class="row"><select class="inp nm" data-rvname="${i}" aria-label="名前"><option value="ユウキ">ユウキ</option><option value="めしあぴ">めしあぴ</option><option value="__other">その他（自由入力）</option></select>
+  <input class="inp free" type="text" data-rvfree="${i}" placeholder="名前を入力" maxlength="20">
+  <span class="star">${[1,2,3,4,5].map(k=>`<button type="button" data-rvstar="${i}|${k}" aria-label="星${k}">☆</button>`).join('')}</span></div>
+  <div class="row" style="margin-top:8px"><input class="inp txt" type="text" data-rvtext="${i}" placeholder="感想を書く" maxlength="200"><button class="send" data-rvsend="${i}">送る</button></div></div>`;
+}
 const fmtD=d=>{if(!d)return'';const t=new Date(d+'T00:00:00');return`${t.getMonth()+1}月${t.getDate()}日（${'日月火水木金土'[t.getDay()]}）`};
 const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
 
@@ -489,13 +516,12 @@ function plan(){
  $('#plan2').innerHTML=`<h3 class="sub">候補サウナ</h3><div class="box"><table class="vt"><tr><th>未踏の聖泉</th><th>ユウキ</th><th>めしあぴ</th></tr>${cands.map(x=>`<tr class="${oracle(x)?'best':''}"><td>${oracle(x)?'◆ ':''}${esc(x.name)}<br><span style="font-size:12px;color:var(--vi);font-weight:700">${esc(x.area)}${x.water_min!=null?'・水風呂 '+x.water_min+'°':''}</span></td><td>${vbtn('s',x.id,'y')}</td><td>${vbtn('s',x.id,'m')}</td></tr>`).join('')}</table><p class="note">◆は2人とも「行きたい」を付けた神託。</p></div>
  <h3 class="sub">巡礼記録</h3><div class="box" style="margin-bottom:12px"><div class="row"><input class="inp" type="date" id="ld" max="${new Date().toISOString().slice(0,10)}"><select class="inp" id="ls" style="flex:1">${S.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></div><p style="margin-top:8px"><button class="btn" data-act="addlog">記録を足す</button></p></div>
  <div class="lg">${[...st.log].sort((a,b)=>b.date.localeCompare(a.date)).map(l=>{const i=st.log.indexOf(l);return`<div class="e"><span class="d">${esc(l.date.replace(/-/g,'/'))}</span><div><b>${esc(by(l.id)?.name||l.id)}</b>
- ${['y','m'].map(p=>`<p class="s">${WHO[p]} <span class="star">${[1,2,3,4,5].map(k=>`<button data-star="${i}|${p}|${k}" aria-label="${k}">${k<=(l[p]||0)?'★':'☆'}</button>`).join('')}</span></p>`).join('')}
- <p>${l.memo?esc(l.memo):'<span style="opacity:.7">一言はまだない</span>'}　<button class="del" data-memo="${i}">一言を書く</button>　<button class="del" data-dellog="${i}">消す</button></p></div></div>`}).join('')||'<p class="empty" style="color:#cfd6ee;padding:14px 0">まだない。</p>'}</div>`;
+ <p class="s">${['y','m'].map(p=>WHO[p]+' '+stars(l[p])).join('　')}${l.memo?'<br>'+esc(l.memo):''}</p>${revHTML(l,i)}<p><button class="del" data-dellog="${i}">記録を消す</button></p></div></div>`}).join('')||'<p class="empty" style="color:#cfd6ee;padding:14px 0">まだない。</p>'}</div>`;
 }
 /* ---------- calendar ---------- */
 const pad=n=>String(n).padStart(2,'0'),ds=t=>`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;
 function evs(){
- const E=st.log.map((l,i)=>({date:l.date,id:l.id,k:'log',l}));
+ const E=st.log.map((l,i)=>({date:l.date,id:l.id,k:'log',l,i}));
  const N=st.next;if(N&&N.date)E.push({date:N.date,id:N.id,k:'next',N});
  st.dates.filter(d=>!(N&&N.date===d)&&new Date(d+'T23:59')>=today()).forEach(d=>E.push({date:d,k:'cand'}));
  return E.sort((a,b)=>a.date.localeCompare(b.date));
@@ -513,7 +539,7 @@ function cal(){
  if(sel&&sel.length){$('#cdet').innerHTML=`<div class="cdet">${sel.map(e=>{const s=by(e.id);
   if(e.k==='cand')return`<div><p class="ck2">候補日</p><p class="dh">${fmtD(e.date)}</p><div class="box"><p>${['y','m'].map(p=>WHO[p]+' '+(st.votes[p].d[e.date]==null?'未回答':VS[st.votes[p].d[e.date]])).join('　')}</p><p style="margin-top:10px"><button class="btn" data-go="plan">日程調整で決める</button></p></div></div>`;
   const head=e.k==='next'?`<p class="ck2">次回サ活</p><p class="dh">${fmtD(e.date)}${e.N.time?' '+esc(e.N.time):''}${e.N.with?'　'+esc(e.N.with)+'と':''}</p>`
-   :`<p class="ck2">巡礼記録</p><p class="dh">${fmtD(e.date)}</p><p style="font-size:14px;font-weight:700;margin-bottom:10px">${['y','m'].map(p=>WHO[p]+' '+stars(e.l[p])).join('　')}${e.l.memo?'<br>'+esc(e.l.memo):''}</p>`;
+   :`<p class="ck2">巡礼記録</p><p class="dh">${fmtD(e.date)}</p><p style="font-size:14px;font-weight:700;margin-bottom:4px">${['y','m'].map(p=>WHO[p]+' '+stars(e.l[p])).join('　')}${e.l.memo?'<br>'+esc(e.l.memo):''}</p>${revHTML(e.l,e.i)}`;
   return`<div>${head}${s?card(s).replace(/ id="c-[^"]+"/,''):'<p class="empty">サウナ未定</p>'}</div>`}).join('')}</div>`}
  else{const ms=E.filter(e=>e.date.startsWith(`${y}-${pad(m+1)}`));
   $('#cdet').innerHTML=`<h3 class="sub">${m+1}月のサ活</h3>${ms.length?`<div class="dl">${ms.map(e=>`<button data-day="${e.date}"><span class="d">${e.date.slice(5).replace('-','/')}</span><span><b>${esc(e.k==='cand'?'候補日':by(e.id)?.name||'未定')}</b> <span style="font-size:12px;color:var(--vi);font-weight:700">${e.k==='log'?'巡礼済':e.k==='next'?'次回サ活':'未決定'}</span></span></button>`).join('')}</div>`:'<p class="empty">この月の記録・予定はない。</p>'}`}
@@ -532,7 +558,7 @@ function importCode(t){
  st.want[o]=x.want?.[o]||[];st.votes[o]=x.votes?.[o]||{d:{},s:{}};
  st.dates=[...new Set([...st.dates,...(x.dates||[])])];
  const k=l=>l.id+l.date;const m=new Map(st.log.map(l=>[k(l),l]));
- (x.log||[]).forEach(l=>{const a=m.get(k(l));if(!a)m.set(k(l),l);else{a[o]=l[o]??a[o];if(!a.memo&&l.memo)a.memo=l.memo}});
+ (x.log||[]).forEach(l=>{const a=m.get(k(l));if(!a)m.set(k(l),l);else{a[o]=l[o]??a[o];if(!a.memo&&l.memo)a.memo=l.memo;mergeRev(a,l)}});
  st.log=[...m.values()];
  if((x.at||0)>(st.nextAt||0)&&x.next!==undefined){st.next=x.next;st.nextAt=x.nextAt||x.at}
  save();all();toast(`${WHO[o]}の分を取り込んだ`);
@@ -548,6 +574,18 @@ document.addEventListener('click',e=>{
  if(d.af){afilter=d.af;area();return}
  if(d.vote){const[k,key,p]=d.vote.split('|'),cur=st.votes[p][k][key],nx=cur==null?2:cur===0?null:cur-1;if(nx==null)delete st.votes[p][k][key];else st.votes[p][k][key]=nx;save();plan();return}
  if(d.deldate){st.dates=st.dates.filter(x=>x!==d.deldate);save();plan();return}
+ if(d.rvstar){const[i,k]=d.rvstar.split('|');revStar[i]=+k;t.parentElement.querySelectorAll('button').forEach((b,j)=>b.textContent=j<+k?'★':'☆');return}
+ if(d.rvsend!==undefined){const i=+d.rvsend,l=st.log[i];if(!l)return;const box=t.closest('[data-rvf]');
+  const sel=box.querySelector('[data-rvname]').value;
+  const name=sel==='__other'?box.querySelector('[data-rvfree]').value.trim():sel;
+  const text=box.querySelector('[data-rvtext]').value.trim();
+  if(!name)return toast('名前を入力して');
+  if(!text)return toast('感想を書いて');
+  const star=revStar[i]||0;
+  l.reviews=[...(l.reviews||[]),{name,star,text,at:Date.now()}];
+  if(name==='ユウキ'&&star)l.y=star;
+  if(name==='めしあぴ'&&star)l.m=star;
+  revStar[i]=0;save();const y=scrollY;all(true);scrollTo(0,y);toast('感想を送った');return}
  if(d.star){const[i,p,k]=d.star.split('|');st.log[i][p]=+k;save();plan();return}
  if(d.memo){const l=st.log[d.memo],m=prompt('一言',l.memo||'');if(m!==null){l.memo=m.trim();save();plan()}return}
  if(d.dellog){if(confirm('この記録を消す？')){st.log.splice(d.dellog,1);save();all()}return}
@@ -563,6 +601,7 @@ document.addEventListener('click',e=>{
  if(a==='import')importCode($('#imp').value);
  if(a==='reset'&&confirm('この端末の記録・行きたい・候補日を消して初期状態に戻す？')){localStorage.removeItem(KEY);init0();all();toast('戻した')}
 });
+document.addEventListener('change',e=>{const sel=e.target.closest('[data-rvname]');if(!sel)return;const box=sel.closest('[data-rvf]');const free=box.querySelector('[data-rvfree]');free.classList.toggle('on',sel.value==='__other');if(sel.value==='__other')free.focus()});
 function mf(){const t=S.filter(s=>!done(s.id)),n={all:S.length,todo:t.length,oracle:t.filter(oracle).length,done:S.length-t.length};
  $('#mf').innerHTML=[['all','すべて'],['done','● 巡礼済'],['oracle','◆ 神託'],['todo','○ 未踏']].map(([k,l])=>`<button data-mf="${k}" aria-pressed="${mfilter===k}">${l} ${n[k]}</button>`).join('')}
 function nav(){const cur=(location.hash||'#news').slice(1);
