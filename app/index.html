@@ -467,14 +467,21 @@ function mergeRemote(x){
  st.log=[...m.values()];
  if((x.nextAt||0)>(st.nextAt||0)&&x.next!==undefined){st.next=x.next;st.nextAt=x.nextAt||0}
 }
+/* 招待コード: st には入れない（共有コードのコピーで漏らさないため） */
+const GKEY='gottersauna.group';
+function grp(){try{return(localStorage.getItem(GKEY)||'').trim()}catch(e){return''}}
+function okCode(c){return/^[A-Za-z0-9_-]{24,64}$/.test(c)}
+function newCode(){const b=crypto.getRandomValues(new Uint8Array(24));return btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function setGroup(c,msg){localStorage.setItem(GKEY,c);setv();toast(msg);while(syncBusy)await new Promise(r=>setTimeout(r,200));await syncNow();all(true)}
 async function syncNow(){
+ const g=grp();if(!g)return; // コード未設定ならローカル保存のみ
  if(syncBusy){syncQueued=true;return}
  syncBusy=true;
  try{
-  const r=await fetch(SYNC_URL+'?k='+SYNC_KEY);const j=await r.json();
+  const r=await fetch(SYNC_URL+'?k='+encodeURIComponent(SYNC_KEY)+'&g='+encodeURIComponent(g));const j=await r.json();
   if(j&&j.state){try{mergeRemote(JSON.parse(j.state))}catch(e){}}
   localStorage.setItem(KEY,JSON.stringify(st));
-  await fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({k:SYNC_KEY,state:JSON.stringify(st)})});
+  await fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({k:SYNC_KEY,g,state:JSON.stringify(st)})});
  }catch(e){}
  syncBusy=false;
  if(syncQueued){syncQueued=false;syncNow()}
@@ -705,10 +712,21 @@ function cal(){
 function code(){return btoa(unescape(encodeURIComponent(JSON.stringify(st))))}
 function setv(){
  $('#setv').innerHTML=`<div class="box"><h3 class="sub" style="margin-top:0">この端末は誰のもの？</h3><div class="chipsel">${['y','m'].map(p=>`<button data-me="${p}" aria-pressed="${st.me===p}">${WHO[p]}</button>`).join('')}</div><p class="note">共有コードを取り込む時、相手の「行きたい」と○△×だけ受け取り、自分の分はこの端末の内容を残す。</p></div>
+ ${grpBox()}
  <div class="box"><h3 class="sub" style="margin-top:0">コピーで共有</h3><p style="font-size:14px">相手にLINEなどで送り、相手は下の欄に貼って取り込む。</p><p style="margin-top:10px"><button class="btn" data-act="copy">共有コードをコピー</button></p>
  <textarea class="inp" id="imp" placeholder="相手から届いたコードを貼る" style="margin-top:14px"></textarea><p style="margin-top:8px"><button class="btn y" data-act="import">取り込む</button></p></div>
- <div class="box"><h3 class="sub" style="margin-top:0">データ</h3><p style="font-size:14px">施設データ ${S.length}件・公式確認日 ${esc(D.checked)}。記録は自動で2人の端末に同期される。</p><p style="margin-top:10px"><button class="btn g" data-act="reset">この端末の記録を初期状態に戻す</button></p></div>`;
+ <div class="box"><h3 class="sub" style="margin-top:0">データ</h3><p style="font-size:14px">施設データ ${S.length}件・公式確認日 ${esc(D.checked)}。${grp()?'記録は同じ招待コードの端末と自動で同期される。':'招待コードが未設定なので、記録はこの端末だけに保存されている。'}</p><p style="margin-top:10px"><button class="btn g" data-act="reset">この端末の記録を初期状態に戻す</button></p></div>`;
 }
+function grpBox(){const g=grp(),H='<h3 class="sub" style="margin-top:0">招待コード</h3>',W='style="flex:1 1 180px"';
+ if(!g)return`<div class="box">${H}<p style="font-size:14px">同じ招待コードを入れた端末どうしで、記録が自動で同期される。</p>
+ <p style="margin-top:10px"><button class="btn" data-act="gnew">新しいグループを作る</button></p>
+ <div class="row" style="margin-top:14px"><input class="inp" id="gin" ${W} placeholder="相手から届いた招待コード" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn y" data-act="gjoin">参加する</button></div>
+ <p class="note">コードを設定するまで、記録はこの端末だけに保存される（相手の端末には届かない）。</p></div>`;
+ return`<div class="box">${H}<p style="font-size:14px">このコードの端末どうしで同期中。相手にLINEなどで送れば同じグループに入れる。</p>
+ <p class="inp" style="margin-top:10px;font:700 14px/1.4 ui-monospace,monospace;word-break:break-all;user-select:all">${esc(g)}</p>
+ <p style="margin-top:10px"><button class="btn" data-act="gcopy">招待コードをコピー</button></p>
+ <div class="row" style="margin-top:14px"><input class="inp" id="gin" ${W} placeholder="別の招待コード" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn g" data-act="gswitch">このコードに切り替える</button></div>
+ <p class="note">切り替えても、この端末の記録は消えない。新しいグループの相手の分と合わせて同期される。</p></div>`}
 function importCode(t){
  let x;try{x=JSON.parse(decodeURIComponent(escape(atob(t.trim()))))}catch(e){return toast('コードが読めない')}
  const o=OTHER[st.me];
@@ -771,6 +789,10 @@ document.addEventListener('click',e=>{
  if(a==='addlog'){const dd=$('#ld').value;if(!dd)return toast('日付を選んで');st.log.push({id:$('#ls').value,date:dd});save();all();toast('行った記録をつけた')}
  if(a==='copy'){navigator.clipboard.writeText(code()).then(()=>toast('コピーした'),()=>{$('#imp').value=code();toast('欄に出したので手でコピー')})}
  if(a==='import')importCode($('#imp').value);
+ if(a==='gnew'){if(grp())return;setGroup(newCode(),'グループを作った。コードを相手に送って')}
+ if(a==='gjoin'||a==='gswitch'){const c=$('#gin').value.trim();if(!okCode(c))return toast('招待コードが正しくない');if(c===grp())return toast('いまのコードと同じ');
+  if(a==='gswitch'&&!confirm('このコードのグループに切り替える？この端末の記録は残る。'))return;setGroup(c,a==='gjoin'?'グループに参加した':'切り替えた')}
+ if(a==='gcopy'){const g=grp();navigator.clipboard.writeText(g).then(()=>toast('コピーした'),()=>toast('コードを長押しでコピーして'))}
  if(a==='reset'&&confirm('この端末の記録・行きたい・候補日を消して初期状態に戻す？')){localStorage.removeItem(KEY);init0();all();toast('戻した')}
 });
 document.addEventListener('change',e=>{const sel=e.target.closest('[data-rvname]');if(!sel)return;const box=sel.closest('[data-rvf]');const free=box.querySelector('[data-rvfree]');free.classList.toggle('on',sel.value==='__other');if(sel.value==='__other')free.focus()});
