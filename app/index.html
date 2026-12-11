@@ -266,6 +266,7 @@ section.enter{position:relative;z-index:1;min-height:100vh}
 .srch input{width:0;opacity:0;border:0;outline:0;background:transparent;padding:0;font-size:16px;color:var(--nv);transition:width .38s cubic-bezier(.2,.8,.2,1),opacity .25s,padding .38s}
 .srch.open input{width:min(46vw,260px);opacity:1;padding:0 4px 0 14px}
 .srch.open .gear{background:transparent;color:var(--bl)}
+.top:has(.srch.open) .logo .wd{display:none}.tr{min-width:0}@media(max-width:640px){.top:has(.srch.open) .logo{display:none}.top:has(.srch.open) .tr{flex:1;justify-content:flex-end}.srch.open input{width:min(48vw,260px)}}
 #sres{position:absolute;left:12px;right:12px;top:64px;z-index:60;background:#fff;color:var(--nv);border-radius:18px;box-shadow:0 12px 40px rgba(0,15,46,.3);overflow:hidden;display:none;max-height:60vh;overflow-y:auto}
 #sres.on{display:block;animation:fi .2s ease}
 #sres button{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 14px;border-bottom:1px solid rgba(0,15,46,.08)}
