@@ -1018,15 +1018,15 @@
      "addr": "神奈川県横浜市鶴見区下末吉2-25-23 おふろの国内"
     },
     {
-     "name": "すき家 1国鶴見下末吉店",
-     "genre": "牛丼",
-     "walk": null,
-     "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%8D%E5%AE%B6%201%E5%9B%BD%E9%B6%B4%E8%A6%8B%E4%B8%8B%E6%9C%AB%E5%90%89%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%B6%B4%E8%A6%8B%E5%8C%BA%E4%B8%8B%E6%9C%AB%E5%90%894-4-18%20%E3%82%B3%E3%83%BC%E3%83%9D%E9%B6%B4%E7%9F%B31F",
-     "note": "下末吉4-4-18",
-     "img": "img/food-sukiya-gyudon.jpg",
-     "img_credit": "すき家公式サイト",
-     "img_src": "https://www.sukiya.jp/sp/menu/in/gyudon/100100/",
-     "addr": "神奈川県横浜市鶴見区下末吉4-4-18 コーポ鶴石1F"
+     "name": "資さんうどん 尻手店",
+     "genre": "うどん",
+     "walk": "徒歩約8分",
+     "url": "https://www.google.com/maps/search/?api=1&query=%E8%B3%87%E3%81%95%E3%82%93%E3%81%86%E3%81%A9%E3%82%93%20%E5%B0%BB%E6%89%8B%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%B6%B4%E8%A6%8B%E5%8C%BA%E5%B0%BB%E6%89%8B2-1-18",
+     "note": "おふろの国から約600m。国道1号沿い、24時間営業（公式）",
+     "img": "img/food-sukesan-shitte.jpg",
+     "img_credit": "横浜ウォッチャー",
+     "img_src": "https://travelyokohama.jp/entry/sukesan-udon-shitte-20260107",
+     "addr": "神奈川県横浜市鶴見区尻手2-1-18"
     },
     {
      "name": "家系ラーメン 鶴見 幸家",
