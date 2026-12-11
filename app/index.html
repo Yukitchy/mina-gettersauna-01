@@ -117,6 +117,19 @@ dl.sp dd.na{color:var(--vi);font-weight:500}
 .offi{margin-left:auto;font-size:13px;font-weight:900;text-decoration:none;border-bottom:2px solid currentColor}
 .c.o .offi{color:var(--nv)}
 .ck{font-size:12px;color:var(--vi);margin-top:10px}
+/* 行った動線案2 下部アクションバー */
+.abar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 16px;border-top:1px solid rgba(0,15,46,.1);background:rgba(0,15,46,.03)}
+.c.d .abar{background:rgba(0,103,229,.07);border-top-color:rgba(0,103,229,.18)}.c.o .abar{background:rgba(255,255,255,.35)}
+.abar .as{display:flex;align-items:center;gap:8px;min-width:0}
+.abar .as i{flex:none;width:26px;height:26px;border-radius:50%;border:2px dashed rgba(0,15,46,.25);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:14px}
+.c.d .abar .as i{border:0;background:var(--bl);color:#fff}
+.abar .as span{min-width:0}.abar .as b{display:block;font-size:13px;font-weight:900;line-height:1.3}
+.abar .as small{display:block;font-size:12px;font-weight:700;color:var(--vi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c.d .abar .as b{color:var(--bl)}
+.abar .ago{flex:none;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ye);color:var(--nv);font-size:14px;font-weight:900;white-space:nowrap;box-shadow:0 2px 0 rgba(0,15,46,.15)}
+.c.o .abar .ago{background:var(--nv);color:#fff}
+.c.d .abar .ago{background:#fff;color:var(--bl);border:2px solid var(--bl);box-shadow:none}
+.abar .ago:active{transform:scale(.95)}
 /* news */
 .feed{display:grid;gap:10px}
 .fi{display:grid;grid-template-columns:64px 1fr;gap:12px;background:var(--ow);border-radius:18px;padding:10px;text-decoration:none;color:inherit;align-items:center}
@@ -458,14 +471,15 @@ function hero(){
 }
 /* ---------- card ---------- */
 function v(x){return x==null||x===''?'<dd class="na">未確認</dd>':`<dd>${esc(x)}</dd>`}
-function card(s){
- const d=done(s.id),o=oracle(s),last=st.log.filter(l=>l.id===s.id).map(l=>l.date).sort().pop();
+function card(s,extra=''){
+ const d=done(s.id),o=oracle(s),vs=st.log.filter(l=>l.id===s.id).map(l=>l.date).sort(),last=vs[vs.length-1];
  return`<article class="c ${d?'d':o?'o':''}" id="c-${s.id}">
  <div class="ph">${s.photo?`<img src="${esc(s.photo)}" alt="${esc(s.name)}" loading="lazy">`:''}<span class="st">${d?'巡礼済 '+esc(last.slice(5).replace('-','/')):esc(stat(s)[1])}</span>${s.photo?`<span class="cr">${esc(s.photo_credit||(s.photo_src?'写真: 公式サイト':''))}</span>`:''}<button type="button" class="shr" data-share="${esc(s.id)}" aria-label="${esc(s.name)}のリンクを共有"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></div>
  <div class="cb"><div class="h"><div><p class="ar">${esc(s.area)}</p><h3>${esc(s.name)}</h3></div>${s.water_min!=null?`<p class="wt">${s.water_min}°<small>水風呂</small></p>`:''}</div>
  ${SPEC(s)}
  ${s.url?`<div class="act"><a class="offi" href="${esc(s.url)}" target="_blank" rel="noopener">公式サイト</a></div>`:''}
- <p class="ck">${/ikitai|nifty/.test(JSON.stringify(s.src||{}))?'一部の項目は公式に記載がなく、サウナイキタイ等の掲載値。':''}公式情報の確認日 ${esc(s.checked||D.checked)}。料金や時間は変わるので、行く前に公式で再確認。</p></div></article>`;
+ <p class="ck">${/ikitai|nifty/.test(JSON.stringify(s.src||{}))?'一部の項目は公式に記載がなく、サウナイキタイ等の掲載値。':''}公式情報の確認日 ${esc(s.checked||D.checked)}。料金や時間は変わるので、行く前に公式で再確認。</p>${extra}</div>
+ <div class="abar">${d?`<p class="as"><i aria-hidden="true">✓</i><span><b>巡礼済</b><small>${vs.length}回・最終 ${esc(last.slice(5).replace('-','/'))}</small></span></p>`:`<p class="as"><i aria-hidden="true"></i><span><b>まだ行ってない</b><small>行ったらここから記録</small></span></p>`}<button type="button" class="ago" data-went="${esc(s.id)}" aria-label="${esc(s.name)}に${d?'また':''}行った記録をつける">${d?'また行った':'行った！'}</button></div></article>`;
 }
 /* ---------- news ---------- */
 function news(){
@@ -528,7 +542,7 @@ addEventListener('resize',()=>document.body.classList.contains('mapmode')&&mlayo
 function area(){
  $('#af').innerHTML=[['all','すべて'],...D.regions.map(r=>[r.k,r.name])].map(([k,n])=>`<button data-af="${k}" aria-pressed="${afilter===k}">${n}</button>`).join('');
  $('#areas').innerHTML=D.regions.filter(r=>afilter==='all'||afilter===r.k).map(r=>{const L2=S.filter(s=>s.region===r.k);if(!L2.length)return'';
-  return`<div class="reg"><h3 class="sub">${r.name}<span style="font-size:13px;color:var(--vi);margin-left:8px">${[...new Set(L2.map(s=>s.area))].join('・')}</span></h3><div class="cards g2">${L2.map(s=>card(s).replace('</div></article>',`${nearHtml(s)}</div></article>`)).join('')}</div></div>`}).join('');
+  return`<div class="reg"><h3 class="sub">${r.name}<span style="font-size:13px;color:var(--vi);margin-left:8px">${[...new Set(L2.map(s=>s.area))].join('・')}</span></h3><div class="cards g2">${L2.map(s=>card(s,nearHtml(s))).join('')}</div></div>`}).join('');
 }
 function nearHtml(s){const n=s.near||[];if(!n.length)return'';
  return`<div class="near"><p class="k">徒歩圏のサ飯</p><ul>${n.map(x=>`<li>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:`<b>${esc(x.name)}</b>`}<span>${esc([x.genre,x.walk].filter(Boolean).join('・'))}</span>${x.note?`<span>${esc(x.note)}</span>`:''}</li>`).join('')}</ul></div>`}
