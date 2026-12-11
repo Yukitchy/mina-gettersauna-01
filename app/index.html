@@ -260,10 +260,37 @@ section.enter{position:relative;z-index:1;min-height:100vh}
 @keyframes in{from{opacity:0;transform:translateX(calc(var(--d)*72px))}}@keyframes out{to{opacity:0;transform:translateX(calc(var(--d)*-32px))}}
 #ind{position:fixed;z-index:41;bottom:calc(3px + env(safe-area-inset-bottom));height:3px;width:28px;border-radius:2px;background:var(--ye);transition:left .38s cubic-bezier(.2,.8,.2,1),width .38s;pointer-events:none}
 @media(min-width:960px){#ind{display:none}}
+</style><style>/* 検索案1 横に伸びるバー＋行った動線案1 */
+.srch{display:flex;align-items:center;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden;transition:background .3s}
+.srch.open{background:#fff}
+.srch input{width:0;opacity:0;border:0;outline:0;background:transparent;padding:0;font-size:16px;color:var(--nv);transition:width .38s cubic-bezier(.2,.8,.2,1),opacity .25s,padding .38s}
+.srch.open input{width:min(46vw,260px);opacity:1;padding:0 4px 0 14px}
+.srch.open .gear{background:transparent;color:var(--bl)}
+#sres{position:absolute;left:12px;right:12px;top:calc(100% - 52px);z-index:60;background:#fff;color:var(--nv);border-radius:18px;box-shadow:0 12px 40px rgba(0,15,46,.3);overflow:hidden;display:none;max-height:60vh;overflow-y:auto}
+#sres.on{display:block;animation:fi .2s ease}
+#sres button{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 14px;border-bottom:1px solid rgba(0,15,46,.08)}
+#sres img{width:52px;height:52px;border-radius:10px;object-fit:cover;background:#dfe6f2}
+#sres b{display:block;font-size:15px;line-height:1.35}#sres small{color:var(--vi);font-weight:700;font-size:12px}
+#sres .tg{font-size:12px;font-weight:900;border-radius:999px;padding:2px 9px;background:var(--cr)}#sres .tg.d{background:var(--bl);color:#fff}
+#sres .none{padding:16px;font-weight:700;color:var(--vi)}
+.hero{overflow:visible}
+.went{background:var(--ye);color:var(--nv);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:900}
+.c.d .went{background:var(--bl);color:#fff}
+#rec{position:fixed;inset:0;z-index:80;background:rgba(0,15,46,.45);display:none}
+#rec.on{display:block;animation:fi .25s ease}
+#rec .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--ow);border-radius:24px 24px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom));animation:up .34s cubic-bezier(.2,.8,.2,1);max-width:560px;margin:0 auto}
+#rec .grab{width:44px;height:5px;border-radius:3px;background:rgba(0,15,46,.25);margin:4px auto 14px}
+#rec h3{font-size:20px;font-weight:900}#rec .sub2{font-size:13px;color:var(--vi);font-weight:700;margin-bottom:14px}
+#rec label{display:block;font-size:12px;font-weight:900;color:var(--vi);margin:12px 0 4px}
+#rec .inp{width:100%;border:2px solid rgba(0,15,46,.12)}
+#rec .stars{display:flex;gap:14px;flex-wrap:wrap}#rec .stars span{font-weight:900;font-size:14px}
+#rec .star button{font-size:24px}
+#rec .rowb{display:flex;gap:10px;margin-top:20px}#rec .rowb .btn{flex:1;padding:13px}
+@media(min-width:960px){#rec .sheet{bottom:auto;top:12vh;border-radius:24px}}
 </style></head><body>
 <header class="hero"><div class="in">
- <div class="top"><a class="logo" href="#news"><img class="ic ko" src="img/logo-i1.png" alt=""><img class="wd ko" src="img/logo-t2w.png" alt="ゲッターザウナ Göttersauna"></a><nav class="pcnav" id="pcnav"></nav><span class="tr"><button class="gear hb" id="bgmb" aria-label="BGMを再生" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><i>♪</i><i>♫</i></button><button class="gear hb" id="rld" aria-label="再読み込み"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button><audio id="bgm" src="bgm.mp3" loop preload="none"></audio><button class="gear" id="gear" data-go="set" aria-label="設定"></button></span></div>
- <div class="nx" id="nx"></div>
+ <div class="top"><a class="logo" href="#news"><img class="ic ko" src="img/logo-i1.png" alt=""><img class="wd ko" src="img/logo-t2w.png" alt="ゲッターザウナ Göttersauna"></a><nav class="pcnav" id="pcnav"></nav><span class="tr"><span class="srch" id="srch"><input id="sin" type="search" placeholder="施設名・駅名・エリア" aria-label="サウナ検索" autocomplete="off"><button class="gear hb" id="sbtn" aria-label="検索"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></span><button class="gear hb" id="bgmb" aria-label="BGMを再生" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><i>♪</i><i>♫</i></button><button class="gear hb" id="rld" aria-label="再読み込み"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button><audio id="bgm" src="bgm.mp3" loop preload="none"></audio><button class="gear" id="gear" data-go="set" aria-label="設定"></button></span></div>
+ <div class="nx" id="nx"></div><div id="sres" role="listbox"></div>
 </div></header>
 <main>
  <section data-tab="news"><h2>新着サウナ情報</h2><p class="lead">リニューアル・新規開店・閉店・移転・大規模改装情報のみ。</p><div class="feed" id="feed"></div></section>
@@ -276,7 +303,7 @@ section.enter{position:relative;z-index:1;min-height:100vh}
  <section data-tab="set" class="set"><h2>設定</h2><p class="lead">この端末の持ち主と、2人の間のデータ共有。</p><div id="setv"></div></section>
 </main>
 <nav class="bn" id="bn" aria-label="メニュー"></nav>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast"></div><div id="rec"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 /* 施設詳細の情報エリア＝detail/ ボード案4「タブで3つに分ける」 */
@@ -372,7 +399,7 @@ function card(s){
  <div class="ph">${s.photo?`<img src="${esc(s.photo)}" alt="${esc(s.name)}" loading="lazy">`:''}<span class="st">${d?'巡礼済 '+esc(last.slice(5).replace('-','/')):esc(stat(s)[1])}</span>${s.photo?`<span class="cr">${s.photo_src?`<a href="${esc(s.photo_src)}" target="_blank" rel="noopener">${esc(s.photo_credit||'写真: 公式サイト')}</a>`:esc(s.photo_credit||'')}</span>`:''}</div>
  <div class="cb"><div class="h"><div><p class="ar">${esc(s.area)}</p><h3>${esc(s.name)}</h3></div>${s.water_min!=null?`<p class="wt">${s.water_min}°<small>水風呂</small></p>`:''}</div>
  ${SPEC(s)}
- <div class="act">${['y','m'].map(p=>`<button class="want" data-want="${p}:${s.id}" aria-pressed="${st.want[p].includes(s.id)}">${WHO[p]} 行きたい</button>`).join('')}${s.url?`<a class="offi" href="${esc(s.url)}" target="_blank" rel="noopener">公式サイト</a>`:''}</div>
+ <div class="act"><button class="went" data-went="${s.id}">${d?'もう一度行った！':'行った！'}</button>${['y','m'].map(p=>`<button class="want" data-want="${p}:${s.id}" aria-pressed="${st.want[p].includes(s.id)}">${WHO[p]} 行きたい</button>`).join('')}${s.url?`<a class="offi" href="${esc(s.url)}" target="_blank" rel="noopener">公式サイト</a>`:''}</div>
  <p class="ck">${/ikitai|nifty/.test(JSON.stringify(s.src||{}))?'一部の項目は公式に記載がなく、サウナイキタイ等の掲載値。':''}公式情報の確認日 ${esc(s.checked||D.checked)}。料金や時間は変わるので、行く前に公式で再確認。</p></div></article>`;
 }
 /* ---------- news ---------- */
@@ -551,6 +578,42 @@ function roll(){ // 日付を過ぎた次回サ活は巡礼記録へ移す
 function all(keep){if(!$('#mcr').onscroll)$('#mcr').onscroll=mscroll;roll();hero();news();mf();drawPins();area();plan();cal();setv();if(!keep)nav()}
 function init0(){st={me:'y',want:{y:[],m:[]},votes:{y:{d:{},s:{}},m:{d:{},s:{}}},dates:[],next:null,nextAt:0,log:D.seedLog.map(l=>({...l})),at:0}}
 fetch('data/saunas.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;S=j.saunas;st=load();if(!st)init0();all();show();syncNow().then(()=>all(true));});
+
+/* ---------- 検索案1＋行った動線案1 ---------- */
+const norm=s=>String(s||'').toLowerCase().replace(/[\s　・＆&]/g,'');
+function sClose(){$('#srch').classList.remove('open');$('#sres').classList.remove('on');$('#sin').value=''}
+function sRun(q){const box=$('#sres');q=norm(q);if(!q){box.classList.remove('on');return}
+ const rn=k=>(D.regions.find(r=>r.k===k)||{}).name||'';
+ const hit=S.filter(s=>norm(s.name+s.short+s.area+s.addr+rn(s.region)).includes(q));
+ box.innerHTML=hit.length?hit.map(s=>{const[c,t]=stat(s);return`<button data-sgo="${s.id}" role="option">${s.photo?`<img src="${esc(s.photo)}" alt="">`:'<span></span>'}<span><b>${esc(s.name)}</b><small>${esc(s.area)}・${esc(rn(s.region))}</small></span><span class="tg ${c}">${esc(t)}</span></button>`}).join(''):'<p class="none">見つからない。別の名前で試して。</p>';
+ box.classList.add('on')}
+$('#sbtn').onclick=e=>{e.stopPropagation();const w=$('#srch');if(w.classList.contains('open')){sClose()}else{w.classList.add('open');setTimeout(()=>$('#sin').focus(),80)}};
+$('#sin').addEventListener('input',e=>sRun(e.target.value));
+$('#sin').addEventListener('keydown',e=>{if(e.key==='Escape')sClose();if(e.key==='Enter'){const f=$('#sres [data-sgo]');if(f)f.click()}});
+document.addEventListener('click',e=>{if(!e.target.closest('#srch,#sres'))$('#sres').classList.remove('on')});
+let recId=null,recStar={y:0,m:0};
+function recOpen(id){recId=id;recStar={y:0,m:0};const s=by(id),t=ds(today());
+ $('#rec').innerHTML=`<div class="sheet" role="dialog" aria-label="行った記録"><div class="grab"></div>
+ <h3>${esc(s.name)}</h3><p class="sub2">行った記録を残す。2人の端末に同期される。</p>
+ <label>日付</label><input class="inp" type="date" id="rdate" value="${t}" max="${t}">
+ <label>評価</label><div class="stars">${['y','m'].map(p=>`<span>${WHO[p]} <span class="star">${[1,2,3,4,5].map(k=>`<button data-rstar="${p}|${k}" aria-label="${WHO[p]} ${k}">☆</button>`).join('')}</span></span>`).join('')}</div>
+ <label>一言メモ</label><input class="inp" id="rmemo" placeholder="例 めしあぴと。熱波がすごかった">
+ <div class="rowb"><button class="btn g" data-rclose>やめる</button><button class="btn y" data-rsave>記録する</button></div></div>`;
+ $('#rec').classList.add('on')}
+function recClose(){$('#rec').classList.remove('on');$('#rec').innerHTML=''}
+$('#rec').addEventListener('click',e=>{if(e.target.id==='rec')recClose()});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.sgo){sClose();afilter='all';go('area');area();setTimeout(()=>{const el=document.getElementById('c-'+d.sgo);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.style.outline='3px solid var(--ye)';setTimeout(()=>el.style.outline='',1600)}},60);return}
+ if(d.went){recOpen(d.went);return}
+ if(d.rstar){const[p,k]=d.rstar.split('|');recStar[p]=+k;t.parentElement.querySelectorAll('button').forEach((b,i)=>b.textContent=i<+k?'★':'☆');return}
+ if('rclose' in d){recClose();return}
+ if('rsave' in d){const date=$('#rdate').value;if(!date)return toast('日付を選んで');
+  const memo=$('#rmemo').value.trim();let l=st.log.find(x=>x.id===recId&&x.date===date);
+  if(!l){l={id:recId,date};st.log.push(l)}
+  if(recStar.y)l.y=recStar.y;if(recStar.m)l.m=recStar.m;if(memo)l.memo=memo;
+  ['y','m'].forEach(p=>st.want[p]=st.want[p].filter(x=>x!==recId));
+  save();recClose();all(true);if($('#msh').dataset.id)sheet($('#msh').dataset.id);toast('巡礼を記録した');return}
+});
 /* ---------- header: bgm / reload ---------- */
 {const a=$('#bgm'),b=$('#bgmb');a.volume=.5;
 b.onclick=e=>{e.stopPropagation();a.paused?a.play().catch(()=>{}):a.pause()};
