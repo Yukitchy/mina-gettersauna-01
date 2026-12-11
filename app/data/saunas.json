@@ -59,22 +59,34 @@
      "name": "コガネキッチン",
      "genre": "カフェ・バーガー",
      "walk": "同じ建物2F",
-     "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%82%AC%E3%83%8D%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3+%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A2%A8%E7%94%B0%E5%8C%BA%E5%A4%AA%E5%B9%B34-14-6",
-     "note": "太平4-14-6"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%82%AC%E3%83%8D%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A2%A8%E7%94%B0%E5%8C%BA%E5%A4%AA%E5%B9%B34-14-6%20%E9%87%91%E6%BE%A4%E3%83%9E%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%B32F",
+     "note": "太平4-14-6",
+     "img": "img/food-kogane-kitchen.jpg",
+     "img_credit": "サウナイキタイ",
+     "img_src": "https://sauna-ikitai.com/saunas/9134/foods/menus/126370",
+     "addr": "東京都墨田区太平4-14-6 金澤マンション2F"
     },
     {
      "name": "錦糸町中華そば さん式",
      "genre": "ラーメン",
      "walk": null,
-     "url": "https://www.google.com/maps/search/?api=1&query=%E9%8C%A6%E7%B3%B8%E7%94%BA%E4%B8%AD%E8%8F%AF%E3%81%9D%E3%81%B0+%E3%81%95%E3%82%93%E5%BC%8F+%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A2%A8%E7%94%B0%E5%8C%BA%E5%A4%AA%E5%B9%B34-2-1",
-     "note": "太平4-2-1"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E9%8C%A6%E7%B3%B8%E7%94%BA%E4%B8%AD%E8%8F%AF%E3%81%9D%E3%81%B0%20%E3%81%95%E3%82%93%E5%BC%8F%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A2%A8%E7%94%B0%E5%8C%BA%E5%A4%AA%E5%B9%B34-2-1%20%E9%83%BD%E5%96%B6%E5%A4%AA%E5%B9%B3%E5%8D%97%E3%82%A2%E3%83%91%E3%83%BC%E3%83%881F",
+     "note": "太平4-2-1",
+     "img": "img/food-sanshiki-kinshicho.jpg",
+     "img_credit": "Just Visit（livedoor Blog）",
+     "img_src": "https://teishabatest.blog.jp/archives/52358694.html",
+     "addr": "東京都墨田区太平4-2-1 都営太平南アパート1F"
     },
     {
      "name": "麺処直久 オリナス錦糸町店",
      "genre": "ラーメン",
      "walk": null,
-     "url": "https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E5%87%A6%E7%9B%B4%E4%B9%85+%E3%82%AA%E3%83%AA%E3%83%8A%E3%82%B9%E9%8C%A6%E7%B3%B8%E7%94%BA%E5%BA%97+%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A2%A8%E7%94%B0%E5%8C%BA%E5%A4%AA%E5%B9%B34-1-2+%E3%82%AA%E3%83%AA%E3%83%8A%E3%82%B9%E3%83%A2%E3%83%BC%E3%83%AB3F",
-     "note": "オリナスモール3F（太平4-1-2）"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E5%87%A6%E7%9B%B4%E4%B9%85%20%E3%82%AA%E3%83%AA%E3%83%8A%E3%82%B9%E9%8C%A6%E7%B3%B8%E7%94%BA%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A2%A8%E7%94%B0%E5%8C%BA%E5%A4%AA%E5%B9%B34-1-2%20%E3%82%AA%E3%83%AA%E3%83%8A%E3%82%B9%E3%83%A2%E3%83%BC%E3%83%AB3F",
+     "note": "オリナスモール3F（太平4-1-2）",
+     "img": "img/food-naokyu-orinas-kinshicho.jpg",
+     "img_credit": "Amebaブログ RYUのグルメ日記",
+     "img_src": "https://ameblo.jp/ryukabublog/entry-12884867478.html",
+     "addr": "東京都墨田区太平4-1-2 オリナスモール3F"
     }
    ],
    "region": "東"
@@ -115,22 +127,34 @@
      "name": "江戸蕎麦 ほそ川",
      "genre": "蕎麦",
      "walk": "徒歩約1分",
-     "url": "https://tabelog.com/tokyo/A1312/A131201/13002967/",
-     "note": "蕎麦店。定休日は月・火曜（食べログ）"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E6%B1%9F%E6%88%B8%E8%95%8E%E9%BA%A6%20%E3%81%BB%E3%81%9D%E5%B7%9D%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A2%A8%E7%94%B0%E5%8C%BA%E4%BA%80%E6%B2%A21-6-5",
+     "note": "蕎麦店。定休日は月・火曜（食べログ）",
+     "img": "img/food-hosokawa-ryogoku.jpg",
+     "img_credit": "おとなの週末Web",
+     "img_src": "https://otonano-shumatsu.com/articles/577944",
+     "addr": "東京都墨田区亀沢1-6-5"
     },
     {
      "name": "文殊 両国本店",
      "genre": "蕎麦",
      "walk": "徒歩約4分",
-     "url": "https://tabelog.com/tokyo/A1312/A131201/13047508/",
-     "note": "蕎麦店。定休日は土・日曜（食べログ）"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E6%96%87%E6%AE%8A%20%E4%B8%A1%E5%9B%BD%E6%9C%AC%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A2%A8%E7%94%B0%E5%8C%BA%E4%B8%A1%E5%9B%BD4-34-1%20%E6%B8%A1%E5%BC%95%E3%83%93%E3%83%AB1F",
+     "note": "蕎麦店。定休日は土・日曜（食べログ）",
+     "img": "img/food-monju-ryogoku.jpg",
+     "img_credit": "はてなブログ 麺とパン、ときどきカレーとお菓子",
+     "img_src": "https://mentopan-aroundtokyo.hatenablog.com/entry/2025/07/24/083859",
+     "addr": "東京都墨田区両国4-34-1 渡引ビル1F"
     },
     {
      "name": "江戸そば 炭火焼 元",
      "genre": "蕎麦・炭火焼",
      "walk": "徒歩約7分",
-     "url": "https://tabelog.com/tokyo/A1312/A131201/13030597/",
-     "note": "蕎麦と炭火焼。定休日は日曜・祝日（食べログ）"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E6%B1%9F%E6%88%B8%E3%81%9D%E3%81%B0%20%E7%82%AD%E7%81%AB%E7%84%BC%20%E5%85%83%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A2%A8%E7%94%B0%E5%8C%BA%E4%B8%A1%E5%9B%BD2-21-5%20%E3%83%80%E3%82%A4%E3%82%AB%E3%83%B3%E3%83%97%E3%83%A9%E3%82%B61F",
+     "note": "蕎麦と炭火焼。定休日は日曜・祝日（食べログ）",
+     "img": "img/food-moto-ryogoku.jpg",
+     "img_credit": "FooTinder",
+     "img_src": "https://japan.footinder.app/6446a5bb89e21266cce81b88/",
+     "addr": "東京都墨田区両国2-21-5 ダイカンプラザ1F"
     }
    ],
    "region": "東"
@@ -171,22 +195,34 @@
      "name": "一蘭 上野山下口店",
      "genre": "ラーメン",
      "walk": "徒歩2分",
-     "url": "https://ichiran.com/shop/tokyo/atre-ueno/",
-     "note": "アトレ上野内（上野7-1-1）。とんこつラーメン専門・カウンター36席"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%80%E8%98%AD%20%E4%B8%8A%E9%87%8E%E5%B1%B1%E4%B8%8B%E5%8F%A3%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8F%B0%E6%9D%B1%E5%8C%BA%E4%B8%8A%E9%87%8E7-1-1%20%E3%82%A2%E3%83%88%E3%83%AC%E4%B8%8A%E9%87%8E1F",
+     "note": "アトレ上野内（上野7-1-1）。とんこつラーメン専門・カウンター36席",
+     "img": "img/food-ichiran-ueno.jpg",
+     "img_credit": "Amebaブログ SaraswatiLIDIのブログ",
+     "img_src": "https://ameblo.jp/saraswatiami/entry-12893466377.html",
+     "addr": "東京都台東区上野7-1-1 アトレ上野1F"
     },
     {
      "name": "富士そば 上野店",
      "genre": "そば",
      "walk": "徒歩1分",
-     "url": "https://www.fujisoba.co.jp/shop/",
-     "note": "上野駅浅草口前（上野7-2-1）。北欧の公式アクセス案内に目印として登場"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%A3%AB%E3%81%9D%E3%81%B0%20%E4%B8%8A%E9%87%8E%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8F%B0%E6%9D%B1%E5%8C%BA%E4%B8%8A%E9%87%8E7-2-1%20%E4%B8%8A%E9%87%8E%E9%A7%85%E5%89%8D%E6%98%AD%E6%A0%84%E3%83%93%E3%83%AB",
+     "note": "上野駅浅草口前（上野7-2-1）。北欧の公式アクセス案内に目印として登場",
+     "img": "img/food-fujisoba-ueno.jpg",
+     "img_credit": "ビリオンログ",
+     "img_src": "https://billion-log.com/fujisoba-menu-r/",
+     "addr": "東京都台東区上野7-2-1 上野駅前昭栄ビル"
     },
     {
      "name": "北欧 5階レストラン",
      "genre": "館内食堂",
      "walk": "館内",
-     "url": "https://www.saunahokuou.com/food",
-     "note": "6:30〜翌4:00（L.O.3:00）。北欧特製カレーライスが看板"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E6%AC%A7%205%E9%9A%8E%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8F%B0%E6%9D%B1%E5%8C%BA%E4%B8%8A%E9%87%8E7-2-16%20%E3%82%B5%E3%82%A6%E3%83%8A%EF%BC%86%E3%82%AB%E3%83%97%E3%82%BB%E3%83%AB%E3%83%9B%E3%83%86%E3%83%AB%E5%8C%97%E6%AC%A75F",
+     "note": "6:30〜翌4:00（L.O.3:00）。北欧特製カレーライスが看板",
+     "img": "img/food-hokuo-curry.jpg",
+     "img_credit": "サウナイキタイ",
+     "img_src": "https://sauna-ikitai.com/saunners/43801/posts/4711434",
+     "addr": "東京都台東区上野7-2-16 サウナ＆カプセルホテル北欧5F"
     }
    ],
    "region": "東"
@@ -227,22 +263,34 @@
      "name": "ラーメン長山",
      "genre": "ラーメン",
      "walk": "徒歩約3分",
-     "url": "https://tabelog.com/tokyo/A1311/A131104/13045680/",
-     "note": "鶯谷駅南口から徒歩圏のラーメン店。定休日は月曜（食べログ）"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E9%95%B7%E5%B1%B1%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8F%B0%E6%9D%B1%E5%8C%BA%E6%A0%B9%E5%B2%B81-3-21",
+     "note": "鶯谷駅南口から徒歩圏のラーメン店。定休日は月曜（食べログ）",
+     "img": "img/food-nagayama-uguisudani.jpg",
+     "img_credit": "ikkos-films.com",
+     "img_src": "https://ikkos-films.com/%E3%80%90%E6%9D%B1%E4%BA%AC%E3%83%BB%E9%B6%AF%E8%B0%B7%E3%80%91%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E9%95%B7%E5%B1%B1%E3%80%8C%E3%81%9F%E3%81%B6%E3%82%93%E9%85%92%E9%A3%B2%E3%82%93%E3%81%A0%E5%BE%8C/",
+     "addr": "東京都台東区根岸1-3-21"
     },
     {
      "name": "関西風手打うどん いらっしゃい",
      "genre": "うどん",
      "walk": "徒歩約1分",
-     "url": "https://tabelog.com/tokyo/A1311/A131104/13042758/",
-     "note": "手打ちうどん。定休日は日曜（食べログ）"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E9%96%A2%E8%A5%BF%E9%A2%A8%E6%89%8B%E6%89%93%E3%81%86%E3%81%A9%E3%82%93%20%E3%81%84%E3%82%89%E3%81%A3%E3%81%97%E3%82%83%E3%81%84%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8F%B0%E6%9D%B1%E5%8C%BA%E4%B8%8B%E8%B0%B71-13-10%20%E4%B8%8B%E8%B0%B7%E5%B2%A9%E7%80%AC%E3%83%93%E3%83%AB",
+     "note": "手打ちうどん。定休日は日曜（食べログ）",
+     "img": "img/food-irasshai-uguisudani.jpg",
+     "img_credit": "Retty",
+     "img_src": "https://retty.me/area/PRE13/ARE9/SUB901/100000081075/photos/",
+     "addr": "東京都台東区下谷1-13-10 下谷岩瀬ビル"
     },
     {
      "name": "レストラン香味屋",
      "genre": "洋食",
      "walk": "徒歩約5分",
-     "url": "https://tabelog.com/tokyo/A1311/A131104/13003752/",
-     "note": "洋食店。定休日は水・木曜（食べログ）"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%E9%A6%99%E5%91%B3%E5%B1%8B%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8F%B0%E6%9D%B1%E5%8C%BA%E6%A0%B9%E5%B2%B83-18-18",
+     "note": "洋食店。定休日は水・木曜（食べログ）",
+     "img": "img/food-kamiya-uguisudani.jpg",
+     "img_credit": "さんたつ by 散歩の達人",
+     "img_src": "https://san-tatsu.jp/articles/91891/",
+     "addr": "東京都台東区根岸3-18-18"
     }
    ],
    "region": "東"
@@ -283,22 +331,34 @@
      "name": "ラーメン・餃子・定食 小次郎 池袋店",
      "genre": "ラーメン・定食",
      "walk": "徒歩約1分",
-     "url": "https://tabelog.com/tokyo/A1305/A130501/13113036/",
-     "note": "24時間営業。ラーメン・餃子・定食が揃う（食べログ掲載）"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E3%83%BB%E9%A4%83%E5%AD%90%E3%83%BB%E5%AE%9A%E9%A3%9F%20%E5%B0%8F%E6%AC%A1%E9%83%8E%20%E6%B1%A0%E8%A2%8B%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA%E6%B1%A0%E8%A2%8B2-5-1",
+     "note": "24時間営業。ラーメン・餃子・定食が揃う（食べログ掲載）",
+     "img": "img/food-kojiro-ikebukuro.jpg",
+     "img_credit": "サウナイキタイ",
+     "img_src": "https://sauna-ikitai.com/restaurants/4119?page=3",
+     "addr": "東京都豊島区池袋2-5-1"
     },
     {
      "name": "麺堂にしき 池袋西口",
      "genre": "ラーメン",
      "walk": "徒歩約4分",
-     "url": "https://tabelog.com/tokyo/A1305/A130501/13306454/",
-     "note": "池袋西口のラーメン店（食べログ掲載）"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E5%A0%82%E3%81%AB%E3%81%97%E3%81%8D%20%E6%B1%A0%E8%A2%8B%E8%A5%BF%E5%8F%A3%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA%E8%A5%BF%E6%B1%A0%E8%A2%8B1-13-8",
+     "note": "池袋西口のラーメン店（食べログ掲載）",
+     "img": "img/food-nishiki-ikebukuro.jpg",
+     "img_credit": "Just Visit（livedoor Blog）",
+     "img_src": "https://teishabatest.blog.jp/archives/2025-05.html",
+     "addr": "東京都豊島区西池袋1-13-8"
     },
     {
      "name": "環七土佐っ子ラーメン",
      "genre": "ラーメン",
      "walk": "徒歩約5分",
-     "url": "https://tabelog.com/tokyo/A1305/A130501/13016969/",
-     "note": "背脂チャッチャ系ラーメン（食べログ掲載）"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E7%92%B0%E4%B8%83%E5%9C%9F%E4%BD%90%E3%81%A3%E5%AD%90%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA%E8%A5%BF%E6%B1%A0%E8%A2%8B1-39-4%20%E4%BD%90%E4%B9%85%E9%96%93%E3%83%93%E3%83%AB1F",
+     "note": "背脂チャッチャ系ラーメン（食べログ掲載）",
+     "img": "img/food-tosakko-ikebukuro.jpg",
+     "img_credit": "Amebaブログ 麺活と山活、ときどき息切れ",
+     "img_src": "https://ameblo.jp/artmets/entry-12954973747.html",
+     "addr": "東京都豊島区西池袋1-39-4 佐久間ビル1F"
     }
    ],
    "region": "北"
@@ -339,22 +399,34 @@
      "name": "海老山",
      "genre": "海老カツ丼",
      "walk": "徒歩約2分",
-     "url": "https://www.google.com/maps/search/?api=1&query=%E6%B5%B7%E8%80%81%E5%B1%B1+%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%9D%B12-23-6",
-     "note": "東2-23-6"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E6%B5%B7%E8%80%81%E5%B1%B1%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%9D%B12-23-6%20%E7%AC%AC2%E6%B1%A0%E7%94%B0%E3%83%93%E3%83%AB%201F",
+     "note": "東2-23-6",
+     "img": "img/food-01-ebiyama.jpg",
+     "img_credit": "東京一人旅男子",
+     "img_src": "https://tabidan.tokyo/ebiyama/",
+     "addr": "東京都渋谷区東2-23-6 第2池田ビル 1F"
     },
     {
      "name": "麺飯食堂 なかじま",
      "genre": "担々麺・中華",
      "walk": null,
-     "url": "https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E9%A3%AF%E9%A3%9F%E5%A0%82+%E3%81%AA%E3%81%8B%E3%81%98%E3%81%BE+%E6%B8%8B%E8%B0%B7",
-     "note": "渋谷駅方面"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E9%A3%AF%E9%A3%9F%E5%A0%82%20%E3%81%AA%E3%81%8B%E3%81%98%E3%81%BE%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%B8%8B%E8%B0%B73-18-7%20%E3%83%8A%E3%83%AB%E3%82%BB%E3%83%93%E3%83%AB%201F",
+     "note": "渋谷駅方面",
+     "img": "img/food-02-nakajima.jpg",
+     "img_credit": "FooTinder",
+     "img_src": "https://japan.footinder.app/6446d9c089e21266ccea946c/",
+     "addr": "東京都渋谷区渋谷3-18-7 ナルセビル 1F"
     },
     {
      "name": "長岡生姜ラーメン しょうがの湯",
      "genre": "ラーメン",
      "walk": null,
-     "url": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E5%B2%A1%E7%94%9F%E5%A7%9C%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3+%E3%81%97%E3%82%87%E3%81%86%E3%81%8C%E3%81%AE%E6%B9%AF+%E6%B8%8B%E8%B0%B7",
-     "note": "渋谷駅方面"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E5%B2%A1%E7%94%9F%E5%A7%9C%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%20%E3%81%97%E3%82%87%E3%81%86%E3%81%8C%E3%81%AE%E6%B9%AF%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%B8%8B%E8%B0%B73-10-12",
+     "note": "渋谷駅方面",
+     "img": "img/food-03-shoga-no-yu.jpg",
+     "img_credit": "Amebaブログ",
+     "img_src": "https://ameblo.jp/heka-betelgeuse/entry-12580195011.html",
+     "addr": "東京都渋谷区渋谷3-10-12"
     }
    ],
    "region": "南"
@@ -394,22 +466,34 @@
      "name": "中華ソバ 櫻坂",
      "genre": "ラーメン",
      "walk": "徒歩約4分",
-     "url": "https://tabelog.com/tokyo/A1303/A130301/13008320/",
-     "note": "魚介と節の中華ソバ。11:00〜22:00（食べログ）"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E8%8F%AF%E3%82%BD%E3%83%90%20%E6%AB%BB%E5%9D%82%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E6%A1%9C%E4%B8%98%E7%94%BA17-10%20%E5%90%89%E9%87%8E%E3%83%93%E3%83%AB%201F",
+     "note": "魚介と節の中華ソバ。11:00〜22:00（食べログ）",
+     "img": "img/food-04-sakurazaka.jpg",
+     "img_credit": "しょのくんブログ",
+     "img_src": "https://shonokunblog.com/sakurazaka",
+     "addr": "東京都渋谷区桜丘町17-10 吉野ビル 1F"
     },
     {
      "name": "博多天神 渋谷南口店",
      "genre": "博多ラーメン",
      "walk": "徒歩約5分",
-     "url": "https://s.tabelog.com/en/tokyo/A1303/A130301/13004828/",
-     "note": "替え玉と朝まで営業の博多ラーメン（Retty記載）"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E5%8D%9A%E5%A4%9A%E5%A4%A9%E7%A5%9E%20%E6%B8%8B%E8%B0%B7%E5%8D%97%E5%8F%A3%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E9%81%93%E7%8E%84%E5%9D%821-5-4%20%E7%85%A7%E5%8A%9B%E3%83%93%E3%83%AB%201F",
+     "note": "替え玉と朝まで営業の博多ラーメン（Retty記載）",
+     "img": "img/food-05-hakata-tenjin.jpg",
+     "img_credit": "Amebaブログ",
+     "img_src": "https://ameblo.jp/indyaki12/entry-12680207501.html",
+     "addr": "東京都渋谷区道玄坂1-5-4 照力ビル 1F"
     },
     {
      "name": "麺屋 大和田",
      "genre": "家系ラーメン",
      "walk": "徒歩約5分",
-     "url": "https://tabelog.com/tokyo/A1303/A130301/13273449/",
-     "note": "醤油豚骨の家系。予算1,000円以下（食べログ記載）"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E5%B1%8B%20%E5%A4%A7%E5%92%8C%E7%94%B0%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E9%81%93%E7%8E%84%E5%9D%821-5-5%20%E8%97%A4%E6%9C%A8%E3%83%93%E3%83%AB%201F",
+     "note": "醤油豚骨の家系。予算1,000円以下（食べログ記載）",
+     "img": "img/food-06-menya-owada.jpg",
+     "img_credit": "スガラの今日の一杯",
+     "img_src": "https://ramendiet.net/tokyo-shibuya/post-13981/",
+     "addr": "東京都渋谷区道玄坂1-5-5 藤木ビル 1F"
     }
    ],
    "checked": "2026-12-06",
@@ -451,22 +535,34 @@
      "name": "万豚記 池尻大橋店",
      "genre": "ラーメン",
      "walk": "徒歩約2分",
-     "url": "https://tabelog.com/tokyo/A1317/A131705/13020589/",
-     "note": "ラーメン店（食べログ掲載）"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%87%E8%B1%9A%E8%A8%98%20%E6%B1%A0%E5%B0%BB%E5%A4%A7%E6%A9%8B%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%9B%AE%E9%BB%92%E5%8C%BA%E6%9D%B1%E5%B1%B13-13-3",
+     "note": "ラーメン店（食べログ掲載）",
+     "img": "img/food-07-wantanki.jpg",
+     "img_credit": "LaVieTaste",
+     "img_src": "https://www.lavietaste.com/zh/restaurant/89895",
+     "addr": "東京都目黒区東山3-13-3"
     },
     {
      "name": "町田商店 池尻大橋店",
      "genre": "家系ラーメン",
      "walk": "徒歩約3分",
-     "url": "https://tabelog.com/tokyo/A1317/A131705/13315838/",
-     "note": "家系ラーメン（食べログ掲載）"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E7%94%BA%E7%94%B0%E5%95%86%E5%BA%97%20%E6%B1%A0%E5%B0%BB%E5%A4%A7%E6%A9%8B%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%9B%AE%E9%BB%92%E5%8C%BA%E6%9D%B1%E5%B1%B13-15-2",
+     "note": "家系ラーメン（食べログ掲載）",
+     "img": "img/food-08-machida-shoten.jpg",
+     "img_credit": "식신핫",
+     "img_src": "https://www.siksinhot.com/search?keywords=마치",
+     "addr": "東京都目黒区東山3-15-2"
     },
     {
      "name": "酒と麺 タイノタイ 池尻本店",
      "genre": "麺・居酒屋",
      "walk": "徒歩約3分",
-     "url": "https://tabelog.com/tokyo/A1317/A131705/13284171/",
-     "note": "定休日は月曜（食べログ）"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E9%85%92%E3%81%A8%E9%BA%BA%20%E3%82%BF%E3%82%A4%E3%83%8E%E3%82%BF%E3%82%A4%20%E6%B1%A0%E5%B0%BB%E6%9C%AC%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%9B%AE%E9%BB%92%E5%8C%BA%E6%9D%B1%E5%B1%B13-1-19%20%E3%82%B7%E3%83%86%E3%82%A3%E3%83%93%E3%83%AB%E6%B1%A0%E5%B0%BB%E5%A4%A7%E6%A9%8B%201F",
+     "note": "定休日は月曜（食べログ）",
+     "img": "img/food-09-tainotai.jpg",
+     "img_credit": "グルカレ by 東京カレンダー",
+     "img_src": "https://gourmet-calendar.com/articles/705",
+     "addr": "東京都目黒区東山3-1-19 シティビル池尻大橋 1F"
     }
    ],
    "region": "南"
@@ -507,22 +603,34 @@
      "name": "日高屋 阪急大井町ガーデン店",
      "genre": "中華食堂",
      "walk": "徒歩1分",
-     "url": "https://tabelog.com/tokyo/A1315/A131501/13127374/",
-     "note": "同じ阪急大井町ガーデン1階（大井1-50-5）。食べログ記載の営業時間は平日9:45〜翌2:30"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E9%AB%98%E5%B1%8B%20%E9%98%AA%E6%80%A5%E5%A4%A7%E4%BA%95%E7%94%BA%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%93%81%E5%B7%9D%E5%8C%BA%E5%A4%A7%E4%BA%951-50-5%20%E9%98%AA%E6%80%A5%E5%A4%A7%E4%BA%95%E7%94%BA%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%201F",
+     "note": "同じ阪急大井町ガーデン1階（大井1-50-5）。食べログ記載の営業時間は平日9:45〜翌2:30",
+     "img": "img/food-10-hidakaya.jpg",
+     "img_credit": "apese.net",
+     "img_src": "https://apese.net/?id=52826",
+     "addr": "東京都品川区大井1-50-5 阪急大井町ガーデン 1F"
     },
     {
      "name": "武蔵家 大井町店",
      "genre": "家系ラーメン",
      "walk": "徒歩3分",
-     "url": "https://tabelog.com/tokyo/A1315/A131501/13090508/",
-     "note": "東大井5-4-10。食べログ記載の営業時間 11:00〜翌2:00・予算〜¥999"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E6%AD%A6%E8%94%B5%E5%AE%B6%20%E5%A4%A7%E4%BA%95%E7%94%BA%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%93%81%E5%B7%9D%E5%8C%BA%E6%9D%B1%E5%A4%A7%E4%BA%955-4-10",
+     "note": "東大井5-4-10。食べログ記載の営業時間 11:00〜翌2:00・予算〜¥999",
+     "img": "img/food-11-musashiya.jpg",
+     "img_credit": "スガラの今日の一杯",
+     "img_src": "https://ramendiet.net/tokyo-shinagawa/post-53408/",
+     "addr": "東京都品川区東大井5-4-10"
     },
     {
      "name": "麺壱 吉兆",
      "genre": "ラーメン",
      "walk": "徒歩4分",
-     "url": "https://tabelog.com/tokyo/A1315/A131501/13134691/",
-     "note": "東大井5-6-6。水〜日営業・月火定休（食べログ記載）・7席ほどの店"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E5%A3%B1%20%E5%90%89%E5%85%86%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%93%81%E5%B7%9D%E5%8C%BA%E6%9D%B1%E5%A4%A7%E4%BA%955-6-6",
+     "note": "東大井5-6-6。水〜日営業・月火定休（食べログ記載）・7席ほどの店",
+     "img": "img/food-12-menichi-kiccho.jpg",
+     "img_credit": "ほろよい散歩",
+     "img_src": "https://horoyoi-sanpo.com/oimachi-gourmet-ramen-good-omen/",
+     "addr": "東京都品川区東大井5-6-6"
     }
    ],
    "region": "南"
@@ -563,22 +671,34 @@
      "name": "つけ麺 しろぼし",
      "genre": "つけ麺",
      "walk": null,
-     "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%A4%E3%81%91%E9%BA%BA+%E3%81%97%E3%82%8D%E3%81%BC%E3%81%97+%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E9%87%8E%E5%8C%BA%E6%9D%B1%E4%B8%AD%E9%87%8E5-6-8",
-     "note": "東中野5-6-8"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%A4%E3%81%91%E9%BA%BA%20%E3%81%97%E3%82%8D%E3%81%BC%E3%81%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E9%87%8E%E5%8C%BA%E6%9D%B1%E4%B8%AD%E9%87%8E5-6-8%20%E4%B8%89%E5%92%8C%E3%83%9E%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%B3%201F",
+     "note": "東中野5-6-8",
+     "img": "img/food-13-shiroboshi.jpg",
+     "img_credit": "Postcard",
+     "img_src": "https://www.postcard.inc/places/つけ麺しろぼし-tokyo-u6VEcwmLGDg",
+     "addr": "東京都中野区東中野5-6-8 三和マンション 1F"
     },
     {
      "name": "中華そば 児ノ木",
      "genre": "煮干しラーメン",
      "walk": null,
-     "url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E8%8F%AF%E3%81%9D%E3%81%B0+%E5%85%90%E3%83%8E%E6%9C%A8+%E6%9D%B1%E4%B8%AD%E9%87%8E",
-     "note": "東中野"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E8%8F%AF%E3%81%9D%E3%81%B0%20%E5%85%90%E3%83%8E%E6%9C%A8%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E4%B8%8A%E8%90%BD%E5%90%881-5-3",
+     "note": "東中野",
+     "img": "img/food-14-chigonoki.jpg",
+     "img_credit": "4travel.jp",
+     "img_src": "https://4travel.jp/dm_shisetsu/11432025",
+     "addr": "東京都新宿区上落合1-5-3"
     },
     {
      "name": "メンドコロ キナリ",
      "genre": "ラーメン",
      "walk": "徒歩約12分",
-     "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%A1%E3%83%B3%E3%83%89%E3%82%B3%E3%83%AD+%E3%82%AD%E3%83%8A%E3%83%AA+%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E9%87%8E%E5%8C%BA%E6%9D%B1%E4%B8%AD%E9%87%8E1-51-4",
-     "note": "東中野1-51-4"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%A1%E3%83%B3%E3%83%89%E3%82%B3%E3%83%AD%20%E3%82%AD%E3%83%8A%E3%83%AA%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E9%87%8E%E5%8C%BA%E6%9D%B1%E4%B8%AD%E9%87%8E1-51-4%20%E5%A4%A7%E7%B7%8F%E3%83%93%E3%83%AB%201F",
+     "note": "東中野1-51-4",
+     "img": "img/food-15-kinari.jpg",
+     "img_credit": "東京食べ歩き",
+     "img_src": "https://tokyo-tabearuki.com/kinari-higashinakano",
+     "addr": "東京都中野区東中野1-51-4 大総ビル 1F"
     }
    ],
    "region": "西"
@@ -618,22 +738,34 @@
      "name": "熊本ラーメン ひごもんず 西荻窪店",
      "genre": "熊本ラーメン",
      "walk": "徒歩約2分",
-     "url": "https://tabelog.com/tokyo/A1319/A131907/13000650/",
-     "note": "11:00〜翌2:00（食べログ）。サウナ後の遅い時間にも"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E7%86%8A%E6%9C%AC%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%20%E3%81%B2%E3%81%94%E3%82%82%E3%82%93%E3%81%9A%20%E8%A5%BF%E8%8D%BB%E7%AA%AA%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%89%E4%B8%A6%E5%8C%BA%E8%A5%BF%E8%8D%BB%E5%8C%973-19-13%201F",
+     "note": "11:00〜翌2:00（食べログ）。サウナ後の遅い時間にも",
+     "img": "img/food-higomonzu-ramen.jpg",
+     "img_credit": "熊本ラーメン ひごもんず公式サイト",
+     "img_src": "https://www.higomonzu.com/menu.html",
+     "addr": "東京都杉並区西荻北3-19-13 1F"
     },
     {
      "name": "丸福中華そば 西荻店",
      "genre": "中華そば",
      "walk": "徒歩約2分",
-     "url": "https://tabelog.com/tokyo/A1319/A131907/13011823/",
-     "note": "11:30〜22:00（食べログ）"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%B8%E7%A6%8F%E4%B8%AD%E8%8F%AF%E3%81%9D%E3%81%B0%20%E8%A5%BF%E8%8D%BB%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%89%E4%B8%A6%E5%8C%BA%E8%A5%BF%E8%8D%BB%E5%8D%973-25-7",
+     "note": "11:30〜22:00（食べログ）",
+     "img": "img/food-marufuku-chukasoba.jpg",
+     "img_credit": "空パパの戯言（exblog）",
+     "img_src": "https://sorapapa.exblog.jp/34910706/",
+     "addr": "東京都杉並区西荻南3-25-7"
     },
     {
      "name": "コタン",
      "genre": "ラーメン",
      "walk": "徒歩約3分",
-     "url": "https://tabelog.com/tokyo/A1319/A131907/13065850/",
-     "note": "昼夜営業（11:45〜14:00 / 18:00〜翌1:00、食べログ）"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%82%BF%E3%83%B3%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%89%E4%B8%A6%E5%8C%BA%E8%A5%BF%E8%8D%BB%E5%8C%973-22-20-101",
+     "note": "昼夜営業（11:45〜14:00 / 18:00〜翌1:00、食べログ）",
+     "img": "img/food-kotan-ramen.jpg",
+     "img_credit": "La Vie Taste",
+     "img_src": "https://www.lavietaste.com/en/restaurant/115115",
+     "addr": "東京都杉並区西荻北3-22-20-101"
     }
    ],
    "checked": "2026-12-06",
@@ -674,22 +806,34 @@
      "name": "長浜や 笹塚店",
      "genre": "博多ラーメン",
      "walk": "徒歩約1分",
-     "url": "https://tabelog.com/tokyo/A1318/A131808/13019974/",
-     "note": "隣接ビル。11:00〜翌4:00（食べログ）"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E6%B5%9C%E3%82%84%20%E7%AC%B9%E5%A1%9A%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%AC%B9%E5%A1%9A1-58-7",
+     "note": "隣接ビル。11:00〜翌4:00（食べログ）",
+     "img": "img/food-nagahamaya-ramen.jpg",
+     "img_credit": "Amebaブログ",
+     "img_src": "https://ameblo.jp/aktgamoko/entry-12888079528.html",
+     "addr": "東京都渋谷区笹塚1-58-7"
     },
     {
      "name": "とんくる",
      "genre": "豚骨ラーメン",
      "walk": "徒歩約5分",
-     "url": "https://tabelog.com/tokyo/A1318/A131808/13151488/",
-     "note": "11:00〜15:30 / 17:30〜20:00（月曜、食べログ）"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%82%93%E3%81%8F%E3%82%8B%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%AC%B9%E5%A1%9A2-11-7",
+     "note": "11:00〜15:30 / 17:30〜20:00（月曜、食べログ）",
+     "img": "img/food-tonkuru-ramen.jpg",
+     "img_credit": "gourmet.tsuku2.jp",
+     "img_src": "http://gourmet.tsuku2.jp/shop/0000070183",
+     "addr": "東京都渋谷区笹塚2-11-7"
     },
     {
      "name": "麺屋福丸",
      "genre": "ラーメン",
      "walk": "徒歩約10分",
-     "url": "https://tabelog.com/tokyo/A1318/A131808/13208773/",
-     "note": "火曜は7:30〜21:30（食べログ）。月曜定休"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E5%B1%8B%E7%A6%8F%E4%B8%B8%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E5%B9%A1%E3%83%B6%E8%B0%B71-9-6%20%E3%83%AA%E3%83%83%E3%83%84%E5%B9%A1%E3%83%B6%E8%B0%B71%E9%9A%8E",
+     "note": "火曜は7:30〜21:30（食べログ）。月曜定休",
+     "img": "img/food-fukumaru-ramen.jpg",
+     "img_credit": "ラーメンデイズ",
+     "img_src": "https://ramendays.jp/restaurant/A8jbuTz2Z4v8evj2",
+     "addr": "東京都渋谷区幡ヶ谷1-9-6 リッツ幡ヶ谷1階"
     }
    ],
    "checked": "2026-12-06",
@@ -731,22 +875,34 @@
      "name": "らーめん 虎たん",
      "genre": "ラーメン・つけ麺",
      "walk": "館内3階",
-     "url": "https://tabelog.com/en/tokyo/A1328/A132802/13236102/",
-     "note": "スパジャポ館内。食べログ掲載住所は施設と同じ上の原2-7-7"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%89%E3%83%BC%E3%82%81%E3%82%93%20%E8%99%8E%E3%81%9F%E3%82%93%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%B1%E4%B9%85%E7%95%99%E7%B1%B3%E5%B8%82%E4%B8%8A%E3%81%AE%E5%8E%9F2-7-7%20%E3%82%B9%E3%83%91%E3%82%B8%E3%82%A2%E3%83%A0%E3%82%B8%E3%83%A3%E3%83%9D%E3%83%B3%E5%86%85",
+     "note": "スパジャポ館内。食べログ掲載住所は施設と同じ上の原2-7-7",
+     "img": "img/food-toratan-ramen.jpg",
+     "img_credit": "サウナイキタイ",
+     "img_src": "https://sauna-ikitai.com/saunas/5483/posts?page=501",
+     "addr": "東京都東久留米市上の原2-7-7 スパジアムジャポン内"
     },
     {
      "name": "味の民芸 アクロスプラザ東久留米店",
      "genre": "和食",
      "walk": null,
-     "url": "https://gurunavi.com/en/gczk149/rst",
-     "note": "上の原1-4-32。営業11:00-21:30（L.O.21:00）。徒歩分数は未確認"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E5%91%B3%E3%81%AE%E6%B0%91%E8%8A%B8%20%E3%82%A2%E3%82%AF%E3%83%AD%E3%82%B9%E3%83%97%E3%83%A9%E3%82%B6%E6%9D%B1%E4%B9%85%E7%95%99%E7%B1%B3%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%B1%E4%B9%85%E7%95%99%E7%B1%B3%E5%B8%82%E4%B8%8A%E3%81%AE%E5%8E%9F1-4-32",
+     "note": "上の原1-4-32。営業11:00-21:30（L.O.21:00）。徒歩分数は未確認",
+     "img": "img/food-ajinominzei-udon.jpg",
+     "img_credit": "EPARK",
+     "img_src": "https://epark.jp/shopinfo/jsp628591/",
+     "addr": "東京都東久留米市上の原1-4-32"
     },
     {
      "name": "SAVOY スパジャポ店",
      "genre": "ピザ・イタリアン",
      "walk": "館内",
-     "url": "https://www.google.com/maps/search/?api=1&query=SAVOY+%E3%82%B9%E3%83%91%E3%82%B8%E3%83%A3%E3%83%9D%E5%BA%97+%E3%82%B9%E3%83%91%E3%82%B8%E3%82%A2%E3%83%A0%E3%82%B8%E3%83%A3%E3%83%9D%E3%83%B3+%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%B1%E4%B9%85%E7%95%99%E7%B1%B3%E5%B8%82%E4%B8%8A%E3%81%AE%E5%8E%9F2-7-7",
-     "note": "スパジャポ館内のフードコート"
+     "url": "https://www.google.com/maps/search/?api=1&query=SAVOY%20%E3%82%B9%E3%83%91%E3%82%B8%E3%83%A3%E3%83%9D%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%9D%B1%E4%B9%85%E7%95%99%E7%B1%B3%E5%B8%82%E4%B8%8A%E3%81%AE%E5%8E%9F2-7-7%20%E3%82%B9%E3%83%91%E3%82%B8%E3%82%A2%E3%83%A0%E3%82%B8%E3%83%A3%E3%83%9D%E3%83%B33F",
+     "note": "スパジャポ館内のフードコート",
+     "img": "img/food-savoy-pizza.jpg",
+     "img_credit": "Amebaブログ",
+     "img_src": "https://ameblo.jp/jeanpierre/entry-12955682068.html",
+     "addr": "東京都東久留米市上の原2-7-7 スパジアムジャポン3F"
     }
    ],
    "region": "西"
@@ -786,22 +942,34 @@
      "name": "玉泉亭 横浜ポルタ店",
      "genre": "町中華・ラーメン",
      "walk": "徒歩約5分（ポルタB1F）",
-     "url": "https://ssl.tabelog.com/en/kanagawa/A1401/A140101/14001089/",
-     "note": "看板はサンマーメン。横浜駅から徒歩3分と食べログに記載"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E7%8E%89%E6%B3%89%E4%BA%AD%20%E6%A8%AA%E6%B5%9C%E3%83%9D%E3%83%AB%E3%82%BF%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E8%A5%BF%E5%8C%BA%E9%AB%98%E5%B3%B62-16-1%20%E6%A8%AA%E6%B5%9C%E3%83%9D%E3%83%AB%E3%82%BFB1F",
+     "note": "看板はサンマーメン。横浜駅から徒歩3分と食べログに記載",
+     "img": "img/food-gyokusentei-sanmamen.jpg",
+     "img_credit": "ねとらぼリサーチ",
+     "img_src": "https://nlab.itmedia.co.jp/research/articles/1332026/",
+     "addr": "神奈川県横浜市西区高島2-16-1 横浜ポルタB1F"
     },
     {
      "name": "浪花ろばた 八角 横浜ポルタ店",
      "genre": "定食・居酒屋",
      "walk": "徒歩約5分（ポルタB1F）",
-     "url": "https://gurunavi.com/en/g053009/rst",
-     "note": "アジフライ・チキンカツ定食。朝7時から営業（ぐるなび記載）"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E6%B5%AA%E8%8A%B1%E3%82%8D%E3%81%B0%E3%81%9F%20%E5%85%AB%E8%A7%92%20%E6%A8%AA%E6%B5%9C%E3%83%9D%E3%83%AB%E3%82%BF%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E8%A5%BF%E5%8C%BA%E9%AB%98%E5%B3%B62-16%20%E6%A8%AA%E6%B5%9C%E3%83%9D%E3%83%AB%E3%82%BFB1F",
+     "note": "アジフライ・チキンカツ定食。朝7時から営業（ぐるなび記載）",
+     "img": "img/food-hakkaku-yakizakana.jpg",
+     "img_credit": "グルコミ",
+     "img_src": "https://apese.net/?id=10491203",
+     "addr": "神奈川県横浜市西区高島2-16 横浜ポルタB1F"
     },
     {
      "name": "吾照里 横浜東口ポルタ店",
      "genre": "韓国料理",
      "walk": "徒歩約5分（ポルタB1F）",
-     "url": "https://tabelog.com/kanagawa/A1401/A140101/14035240/",
-     "note": "自家製カンジャンケジャンが看板。家庭料理中心"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E5%90%BE%E7%85%A7%E9%87%8C%20%E6%A8%AA%E6%B5%9C%E6%9D%B1%E5%8F%A3%E3%83%9D%E3%83%AB%E3%82%BF%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E8%A5%BF%E5%8C%BA%E9%AB%98%E5%B3%B62-16%20%E5%9C%B0%E4%B8%8B1%E9%9A%8E%20%E6%A8%AA%E6%B5%9C%E9%A7%85%E6%9D%B1%E5%8F%A3%E3%83%9D%E3%83%AB%E3%82%BF%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%E8%A1%97",
+     "note": "自家製カンジャンケジャンが看板。家庭料理中心",
+     "img": "img/food-osori-korean.jpg",
+     "img_credit": "グルコミ",
+     "img_src": "https://apese.net/?id=7355792",
+     "addr": "神奈川県横浜市西区高島2-16 地下1階 横浜駅東口ポルタレストラン街"
     }
    ],
    "checked": "2026-12-06",
@@ -842,22 +1010,34 @@
      "name": "風呂丸食堂",
      "genre": "食堂",
      "walk": "館内",
-     "url": "https://www.google.com/maps/search/?api=1&query=%E9%A2%A8%E5%91%82%E4%B8%B8%E9%A3%9F%E5%A0%82+%E3%81%8A%E3%81%B5%E3%82%8D%E3%81%AE%E5%9B%BD+%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%B6%B4%E8%A6%8B%E5%8C%BA%E4%B8%8B%E6%9C%AB%E5%90%892-25-23",
-     "note": "おふろの国の館内食堂"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E9%A2%A8%E5%91%82%E4%B8%B8%E9%A3%9F%E5%A0%82%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%B6%B4%E8%A6%8B%E5%8C%BA%E4%B8%8B%E6%9C%AB%E5%90%892-25-23%20%E3%81%8A%E3%81%B5%E3%82%8D%E3%81%AE%E5%9B%BD%E5%86%85",
+     "note": "おふろの国の館内食堂",
+     "img": "img/food-furomaru-karaage.jpg",
+     "img_credit": "サウナイキタイ",
+     "img_src": "https://sauna-ikitai.com/saunas/2146/posts?page=741",
+     "addr": "神奈川県横浜市鶴見区下末吉2-25-23 おふろの国内"
     },
     {
      "name": "すき家 1国鶴見下末吉店",
      "genre": "牛丼",
      "walk": null,
-     "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%8D%E5%AE%B6+1%E5%9B%BD%E9%B6%B4%E8%A6%8B%E4%B8%8B%E6%9C%AB%E5%90%89%E5%BA%97+%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%B6%B4%E8%A6%8B%E5%8C%BA%E4%B8%8B%E6%9C%AB%E5%90%894-4-18",
-     "note": "下末吉4-4-18"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%8D%E5%AE%B6%201%E5%9B%BD%E9%B6%B4%E8%A6%8B%E4%B8%8B%E6%9C%AB%E5%90%89%E5%BA%97%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%B6%B4%E8%A6%8B%E5%8C%BA%E4%B8%8B%E6%9C%AB%E5%90%894-4-18%20%E3%82%B3%E3%83%BC%E3%83%9D%E9%B6%B4%E7%9F%B31F",
+     "note": "下末吉4-4-18",
+     "img": "img/food-sukiya-gyudon.jpg",
+     "img_credit": "すき家公式サイト",
+     "img_src": "https://www.sukiya.jp/sp/menu/in/gyudon/100100/",
+     "addr": "神奈川県横浜市鶴見区下末吉4-4-18 コーポ鶴石1F"
     },
     {
      "name": "家系ラーメン 鶴見 幸家",
      "genre": "家系ラーメン",
      "walk": null,
-     "url": "https://www.google.com/maps/search/?api=1&query=%E5%AE%B6%E7%B3%BB%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3+%E9%B6%B4%E8%A6%8B+%E5%B9%B8%E5%AE%B6+%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%B6%B4%E8%A6%8B%E5%8C%BA%E9%B6%B4%E8%A6%8B%E4%B8%AD%E5%A4%AE4-6-1",
-     "note": "鶴見中央4-6-1"
+     "url": "https://www.google.com/maps/search/?api=1&query=%E5%AE%B6%E7%B3%BB%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%20%E9%B6%B4%E8%A6%8B%20%E5%B9%B8%E5%AE%B6%20%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E9%B6%B4%E8%A6%8B%E5%8C%BA%E9%B6%B4%E8%A6%8B%E4%B8%AD%E5%A4%AE4-6-1",
+     "note": "鶴見中央4-6-1",
+     "img": "img/food-sachiya-ramen.jpg",
+     "img_credit": "湘南 食の雑記（FC2ブログ）",
+     "img_src": "https://rahmenbishoku.blog.fc2.com/blog-entry-150.html",
+     "addr": "神奈川県横浜市鶴見区鶴見中央4-6-1"
     }
    ],
    "checked": "2026-12-10",
