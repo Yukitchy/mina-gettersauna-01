@@ -101,6 +101,8 @@ body.mapmode main{padding:0}
 .ph .cr a{color:#fff}
 .ph .st{position:absolute;left:10px;top:10px;font-size:12px;font-weight:900;background:var(--nv);color:#fff;border-radius:999px;padding:3px 10px}
 .c.d .ph .st{background:var(--bl)}.c.o .ph .st{background:var(--ye);color:var(--nv)}
+.ph .shr{position:absolute;right:8px;top:8px;z-index:4;width:40px;height:40px;border-radius:50%;background:rgba(0,15,46,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,15,46,.25)}
+.ph .shr:active{transform:scale(.92)}.ph .shr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cb{padding:14px 16px 16px}
 .c .h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .c h3{font-size:19px;font-weight:900;line-height:1.35}.c .ar{font-size:12px;font-weight:700;color:var(--vi)}
@@ -457,7 +459,7 @@ function v(x){return x==null||x===''?'<dd class="na">未確認</dd>':`<dd>${esc(
 function card(s){
  const d=done(s.id),o=oracle(s),last=st.log.filter(l=>l.id===s.id).map(l=>l.date).sort().pop();
  return`<article class="c ${d?'d':o?'o':''}" id="c-${s.id}">
- <div class="ph">${s.photo?`<img src="${esc(s.photo)}" alt="${esc(s.name)}" loading="lazy">`:''}<span class="st">${d?'巡礼済 '+esc(last.slice(5).replace('-','/')):esc(stat(s)[1])}</span>${s.photo?`<span class="cr">${s.photo_src?`<a href="${esc(s.photo_src)}" target="_blank" rel="noopener">${esc(s.photo_credit||'写真: 公式サイト')}</a>`:esc(s.photo_credit||'')}</span>`:''}</div>
+ <div class="ph">${s.photo?`<img src="${esc(s.photo)}" alt="${esc(s.name)}" loading="lazy">`:''}<span class="st">${d?'巡礼済 '+esc(last.slice(5).replace('-','/')):esc(stat(s)[1])}</span>${s.photo?`<span class="cr">${s.photo_src?`<a href="${esc(s.photo_src)}" target="_blank" rel="noopener">${esc(s.photo_credit||'写真: 公式サイト')}</a>`:esc(s.photo_credit||'')}</span>`:''}<button type="button" class="shr" data-share="${esc(s.id)}" aria-label="${esc(s.name)}のリンクを共有"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button></div>
  <div class="cb"><div class="h"><div><p class="ar">${esc(s.area)}</p><h3>${esc(s.name)}</h3></div>${s.water_min!=null?`<p class="wt">${s.water_min}°<small>水風呂</small></p>`:''}</div>
  ${SPEC(s)}
  ${s.url?`<div class="act"><a class="offi" href="${esc(s.url)}" target="_blank" rel="noopener">公式サイト</a></div>`:''}
@@ -599,6 +601,7 @@ function importCode(t){
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,[data-go]');if(!t)return;const d=t.dataset;
+ if(d.share){e.preventDefault();e.stopPropagation();return shareSauna(d.share)}
  if(d.go)return go(d.go);
  if(d.want){const[p,id]=d.want.split(':'),a=st.want[p];a.includes(id)?a.splice(a.indexOf(id),1):a.push(id);save();const y=scrollY;all(true);scrollTo(0,y);if($('#msh').dataset.id)sheet($('#msh').dataset.id);if(oracle(by(id)))toast('2人がそろった。神託が降りた');return}
  if(d.mf){mfilter=d.mf;sheet();mf();drawPins(true);return}
@@ -660,7 +663,19 @@ function roll(){ // 日付を過ぎた次回サ活は巡礼記録へ移す
  const N=st.next;if(N&&N.date&&N.id&&new Date(N.date+'T23:59')<today()){if(!st.log.some(l=>l.id===N.id&&l.date===N.date))st.log.push({id:N.id,date:N.date});st.next=null;st.nextAt=Date.now();save()}}
 function all(keep){if(!$('#mcr').onscroll)$('#mcr').onscroll=mscroll;roll();hero();news();mf();drawPins();area();plan();cal();setv();if(!keep)nav()}
 function init0(){st={me:'y',want:{y:[],m:[]},votes:{y:{d:{},s:{}},m:{d:{},s:{}}},dates:[],next:null,nextAt:0,log:D.seedLog.map(l=>({...l})),at:0}}
-fetch('data/saunas.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;S=j.saunas;st=load();if(!st)init0();all();show();syncNow().then(()=>all(true));});
+/* ---------- 施設リンク共有（?sauna=<id> で直接その施設カードへ） ---------- */
+const SHARE_ID=new URLSearchParams(location.search).get('sauna');
+if(SHARE_ID&&location.hash!=='#area')history.replaceState(null,'',location.pathname+location.search+'#area');
+const saunaUrl=id=>location.origin+location.pathname+'?sauna='+encodeURIComponent(id);
+function copyUrl(u){const ok=()=>toast('リンクをコピーした'),ng=()=>{prompt('このリンクをコピーして共有',u)};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(u).then(ok,ng);else ng()}
+async function shareSauna(id){const s=by(id);if(!s)return;const url=saunaUrl(id);
+ if(navigator.share){try{await navigator.share({title:`${s.name}｜ゲッターザウナ`,text:`${s.name}（${s.area}）`,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+ copyUrl(url)}
+function jumpCard(id,bh){const el=document.getElementById('c-'+id);if(el){el.scrollIntoView({behavior:bh||'smooth',block:'start'});el.style.outline='3px solid var(--ye)';setTimeout(()=>el.style.outline='',1600)}}
+fetch('data/saunas.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;S=j.saunas;st=load();if(!st)init0();all();show();
+ if(SHARE_ID&&by(SHARE_ID)){afilter='all';area();setTimeout(()=>jumpCard(SHARE_ID,'auto'),60)}
+ syncNow().then(()=>all(true));});
 
 /* ---------- 検索案1＋行った動線案1 ---------- */
 const norm=s=>String(s||'').toLowerCase().replace(/[\s　・＆&]/g,'');
@@ -686,7 +701,7 @@ function recOpen(id){recId=id;recStar={y:0,m:0};const s=by(id),t=ds(today());
 function recClose(){$('#rec').classList.remove('on');$('#rec').innerHTML=''}
 $('#rec').addEventListener('click',e=>{if(e.target.id==='rec')recClose()});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
- if(d.sgo){sClose();afilter='all';go('area');area();setTimeout(()=>{const el=document.getElementById('c-'+d.sgo);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.style.outline='3px solid var(--ye)';setTimeout(()=>el.style.outline='',1600)}},60);return}
+ if(d.sgo){sClose();afilter='all';go('area');area();setTimeout(()=>jumpCard(d.sgo),60);return}
  if(d.went){recOpen(d.went);return}
  if(d.rstar){const[p,k]=d.rstar.split('|');recStar[p]=+k;t.parentElement.querySelectorAll('button').forEach((b,i)=>b.textContent=i<+k?'★':'☆');return}
  if('rclose' in d){recClose();return}
