@@ -387,6 +387,109 @@ body.areamode .fab{display:inline-flex}
 @media(min-width:960px){#flt .ff{justify-content:center}#flt .ff .btn.go{flex:0 1 360px}}
 .aempty{background:var(--ow);border-radius:22px;padding:22px 18px;text-align:center}
 .aempty p{font-weight:700;color:var(--vi);margin-bottom:12px}
+</style><style>/* 2026-12-15 ダメ出し7つの修正＋サ活日記・次の1軒・決まったら送る */
+/* ダメ出し3: 真ん中の丸は日程調整を開いている時だけ黄色 */
+.bn .mid .r{background:#26345c;color:#aab3d6}
+.bn .mid>span:last-child{color:#aab3d6}
+.bn .mid[aria-current=page] .r{background:var(--ye);color:var(--nv)}
+.bn .mid[aria-current=page]>span:last-child{color:var(--ye)}
+@media(min-width:960px){.pcnav button.mid{background:none;color:#fff;opacity:.85}.pcnav button.mid[aria-current=page]{background:var(--ye);color:var(--nv);opacity:1;box-shadow:none}}
+.nx .strip.dec{padding:9px 16px}
+/* ダメ出し5: 浮かぶボタンをやめて見出し横の「絞り込む」 */
+#areas{padding-bottom:0}
+.ahd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 4px}.ahd h2{margin:0}
+.ahd+p.lead{font-size:13px;color:var(--vi);margin-bottom:14px}
+.fbtn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;background:var(--ow);border-radius:999px;padding:0 16px;font-weight:900;font-size:14px;line-height:1;box-shadow:inset 0 0 0 1.5px rgba(0,15,46,.14)}
+.fbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.fbtn.on{background:var(--nv);color:#fff;box-shadow:none}.fbtn i{font:800 13px/1 var(--O);font-style:normal;color:var(--ye)}
+/* ダメ出し2: 料金はコースごとに1行 */
+.v4 .ptb{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:13px}
+.v4 .ptb th{font-size:11px;font-weight:900;color:var(--vi);text-align:right;padding:8px 10px 4px;white-space:nowrap}
+.v4 .ptb th:first-child{text-align:left}
+.v4 .ptb td{padding:9px 10px;border-top:1px solid rgba(0,15,46,.08);vertical-align:top}
+.v4 .ptb td.cn{font-weight:900;line-height:1.35}.v4 .ptb td.cn span{display:block;font-size:11px;font-weight:700;color:var(--vi);margin-top:2px}
+.v4 .ptb td.y{font:800 17px/1.3 var(--O);text-align:right;white-space:nowrap;color:var(--nv)}.v4 .ptb td.y.we{color:var(--bl)}
+.v4 .ptb td.y.na{font:500 13px/1.3 "Zen Kaku Gothic New";color:var(--vi)}
+/* ダメ出し6: 営業時間は一言＋色の帯 */
+.v4 .hr .hs{font-size:12px;font-weight:900;color:var(--bl);margin-top:2px}
+.v4 .hb i.off{background:repeating-linear-gradient(45deg,#8f98bd 0 3px,#d8dcea 3px 6px);border-radius:0}
+.v4 .hb i.res{background:var(--ye);border-radius:0}
+.v4 .hleg{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;font-weight:800;color:var(--vi);margin-top:6px}
+.v4 .hleg i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:4px;vertical-align:0}
+.v4 .hleg .o{background:var(--bl)}.v4 .hleg .c{background:repeating-linear-gradient(45deg,#8f98bd 0 3px,#d8dcea 3px 6px)}.v4 .hleg .r{background:var(--ye)}
+/* 共通: アバター・チップ・切り替え */
+.av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--vi);color:#fff;font-weight:900;font-size:13px;line-height:1;flex:none}
+.av.y{background:var(--bl)}.av.m{background:#e0548a}
+table.vt th .av{width:26px;height:26px;font-size:12px}
+.chip{display:inline-flex;align-items:center;border-radius:999px;font-size:12px;font-weight:800;line-height:1.2;padding:4px 10px;background:#ece5cf;color:var(--vi);white-space:nowrap}
+.chip.b{background:#e3ecff;color:var(--bl)}.chip.n{background:var(--nv);color:#fff}
+.seg{display:flex;background:rgba(0,15,46,.07);border-radius:999px;padding:4px;margin:0 0 14px;max-width:360px}
+.seg button{flex:1;min-height:38px;border-radius:999px;font-weight:900;font-size:14px;color:var(--vi)}
+.seg button[aria-pressed=true]{background:var(--nv);color:#fff}
+.btn.w{background:#fff;color:var(--bl);box-shadow:inset 0 0 0 2px var(--bl)}.btn.ln{background:#06c755;color:#fff}
+.row2{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;margin-top:10px}
+.row2 .btn,a.btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;min-height:46px;line-height:1.25}
+/* 案1 サ活日記カード */
+.ask{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--nv);color:#fff;border-radius:18px;padding:12px 12px 12px 16px;margin-bottom:12px;font-size:13px;font-weight:700}
+.ask b{display:block;font-size:15px;font-weight:900}.ask .btn{flex:none}
+.dtop{margin-bottom:12px}
+.dlist{display:grid;gap:14px}
+.dc{background:var(--ow);border-radius:22px;overflow:hidden}
+.dc .dph{position:relative;height:118px;background:#dfe6f2 center/cover no-repeat}
+.dc .dph .pl{position:absolute;left:12px;top:12px;background:var(--ye);color:var(--nv);font-size:12px;font-weight:900;line-height:1;border-radius:999px;padding:6px 11px}
+.dc .dcb{padding:12px 16px 14px}
+.dc .tt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.dc .tt b{font-size:18px;font-weight:900;line-height:1.3;min-width:0}
+.dc .tt span{font:800 13px var(--O);color:var(--bl);white-space:nowrap}
+.dc .who{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;margin-top:10px;font-size:14px;line-height:1.5}
+.dc .who>div{min-height:28px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.dc .who p{flex-basis:100%;overflow-wrap:anywhere}
+.dc .stars{color:#f5a623;letter-spacing:1px;font-size:15px;line-height:1}
+.dc .acts{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+.dc .wr{background:var(--ye);color:var(--nv);border-radius:999px;padding:0 18px;min-height:40px;font-weight:900;font-size:14px}
+.cdet .dc{margin-bottom:14px}
+@media(min-width:960px){.dlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 書くシート（行った登録・感想・好み・送る） */
+.fs .lb{font-size:12px;font-weight:900;letter-spacing:.04em;color:var(--vi);margin:14px 0 6px 2px}
+.fs .bigst{display:flex;justify-content:center;gap:2px;margin-top:4px}
+.fs .bigst button{width:50px;height:52px;font-size:40px;line-height:1;color:#d9d3bd;display:grid;place-items:center}
+.fs .bigst button.on{color:#f5b400}
+.fs .ch{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:6px}
+.fs .ch.fl{display:flex;flex-wrap:wrap}
+.fs .ch button{min-height:40px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(0,15,46,.14);font-weight:900;font-size:13px;line-height:1.2;white-space:nowrap;padding:0 6px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.fs .ch.fl button{padding:0 14px}
+.fs .ch button[aria-pressed=true]{background:var(--nv);color:#fff;box-shadow:none}
+.fs .row{display:flex;gap:8px;align-items:center}
+.fs select.inp,.fs input.inp{border:1.5px solid rgba(0,15,46,.14);width:100%}
+.fs textarea.inp{display:block;width:100%;height:72px;font:500 16px/1.5 "Zen Kaku Gothic New",sans-serif;border:1.5px solid rgba(0,15,46,.14);resize:none}
+.fs .free{display:none}.fs .free.on{display:block;margin-top:6px}
+.fs .dtw{display:none;margin-top:6px}.fs .dtw.on{display:block}
+.fs .go{display:block;width:100%;margin-top:18px;padding:15px;font-size:16px}
+/* 案4 次の1軒 */
+.likes .k2{font-size:12px;font-weight:900;color:var(--vi);letter-spacing:.04em}
+.likes .ln{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.rk{display:grid;grid-template-columns:62px minmax(0,1fr) 48px;gap:4px 12px;align-items:center;background:var(--ow);border-radius:18px;padding:10px;margin-top:10px}
+.rk img{grid-row:1/3;width:62px;height:62px;border-radius:12px;object-fit:cover;background:#dfe6f2;display:block}
+.rk .tx{min-width:0}.rk .tx b{display:block;font-weight:900;font-size:15px;line-height:1.3}
+.rk .f{display:block;font-size:12px;color:var(--vi);font-weight:700;line-height:1.45}.rk .why{display:block;font-size:12px;color:var(--bl);font-weight:800;line-height:1.45}
+.rk .sc{grid-row:1/3;grid-column:3;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:800 18px/1 var(--O);background:var(--bl);color:#fff}
+.rk.top{box-shadow:0 0 0 3px var(--ye)}.rk.top .sc{background:var(--ye);color:var(--nv)}
+.rk .add{grid-column:2;justify-self:start;font-size:13px;font-weight:900;color:var(--bl);padding:4px 0}
+.rk .add[aria-pressed=true]{color:var(--vi)}
+.more{margin-top:10px}
+.more summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;background:#fff;font-weight:900;font-size:14px;box-shadow:inset 0 0 0 1.5px rgba(0,15,46,.14)}
+.more summary::-webkit-details-marker{display:none}
+.more[open] summary{margin-bottom:6px}
+.more .ad{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid rgba(0,15,46,.08)}
+.more .ad span{flex:1;min-width:0;font-weight:900;font-size:14px;line-height:1.35}.more .ad small{display:block;font-size:12px;color:var(--vi);font-weight:700}
+.more .ad button{flex:none;background:var(--cr);border-radius:999px;padding:0 14px;min-height:36px;font-weight:900;font-size:13px}
+/* 案5 決まったら送る */
+.dec2{background:var(--nv);color:#fff;border-radius:18px;padding:14px 16px}
+.dec2 small{display:block;font-size:12px;font-weight:900;color:var(--ye)}
+.dec2 b{display:block;font-size:20px;font-weight:900;line-height:1.3;margin-top:2px}.dec2 span{font-size:13px;font-weight:700;color:#cfd6f0}
+.lnbox{background:#8cabd8;border-radius:16px;padding:12px;margin-top:12px}
+.lnbox .bub{background:#fff;border-radius:16px;padding:10px 13px;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.shp .box{background:#fff}
 </style></head><body>
 <header class="hero"><div class="in">
  <div class="top"><a class="logo" href="#news"><img class="ic ko" src="img/logo-i1.png" alt=""><img class="wd ko" src="img/logo-t2w.png" alt="ゲッターザウナ Göttersauna"></a><nav class="pcnav" id="pcnav"></nav><span class="tr"><span class="srch" id="srch"><input id="sin" type="search" placeholder="施設名・駅名・エリア" aria-label="サウナ検索" autocomplete="off"><button class="gear hb" id="sbtn" aria-label="検索"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></span><button class="gear hb" id="bgmb" aria-label="BGMを再生" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><i>♪</i><i>♫</i></button><button class="gear hb" id="rld" aria-label="再読み込み"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button><audio id="bgm" src="bgm.mp3" loop preload="none"></audio><button class="gear" id="gear" data-go="set" aria-label="設定"></button></span></div>
@@ -397,15 +500,12 @@ body.areamode .fab{display:inline-flex}
  <section data-tab="fav"><h2>お気に入り</h2><p class="lead">ハートを付けた施設。</p><div id="favv"></div></section>
  <section data-tab="map"><h2 class="vh">サウナマップ</h2><div class="mstage" id="mstage"><div id="map"></div><div class="chipsel" id="mf"></div><div class="mcr" id="mcr"></div><div class="msh" id="msh"><div class="in" id="mshi"></div></div></div></section>
  <section data-tab="plan"><h2>日程調整</h2><p class="lead">候補日とサウナに2人で○△×を付けて、次回サ活を決める。</p><div class="plan"><div id="plan1"></div><div id="plan2"></div></div></section>
- <section data-tab="cal"><div class="split"><div><h2>サ活カレンダー</h2><p class="lead">行ったサ活と、これからの予定。日にちを押すと詳細。</p><div class="cal" id="calv"></div>
-  <div class="cleg"><span class="ev e-log">行った</span><span class="ev e-next">次回サ活</span><span class="ev e-cand">候補日</span></div></div>
-  <div class="side" id="cdet"></div></div></section>
- <section data-tab="area"><h2>店舗一覧</h2><p class="lead" id="alead">全15施設。右下のフィルタでエリアや条件で絞れる。</p><div id="areas"></div></section>
+ <section data-tab="cal"><h2>サ活日記</h2><p class="lead">行ったサ活と2人の感想。カレンダーでも見られる。</p><div class="seg" id="seg"></div><div id="calw"></div></section>
+ <section data-tab="area"><div class="ahd"><h2>店舗一覧</h2><button type="button" class="fbtn" id="fbtn" data-fx="open" aria-haspopup="dialog" aria-label="店舗を絞り込む"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5h17l-6.5 8v5.5l-4 2V13z"/></svg>絞り込む<i id="fabl"></i></button></div><p class="lead" id="alead">全15施設。「絞り込む」でエリアや条件で絞れる。</p><div id="areas"></div></section>
  <section data-tab="set" class="set"><h2>設定</h2><p class="lead">この端末の持ち主と、2人の間のデータ共有。</p><div id="setv"></div></section>
 </main>
 <nav class="bn" id="bn" aria-label="メニュー"></nav>
 <div class="toast" id="toast"></div><div id="rec"></div>
-<button type="button" class="fab" id="fab" data-fx="open" aria-label="店舗を絞り込む" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5h17l-6.5 8v5.5l-4 2V13z"/></svg><i class="dot" id="fabl" aria-hidden="true"></i></button>
 <div id="flt" role="dialog" aria-modal="true" aria-label="店舗の絞り込み"><div class="fh"><b>絞り込む</b><button type="button" class="fx" data-fx="close" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="fb" id="fltb"></div><div class="ff"><button type="button" class="btn g" data-fx="reset">リセット</button><button type="button" class="btn go" data-fx="show" id="fltgo">15件を表示</button></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -431,11 +531,26 @@ const SP={
 const SPEC=s=>{const P=SP.price(s.price),h=SP.hours(s.hours),T=SP.temps(s.sauna),W=SP.temps(s.water).filter(t=>t.t!=null),n='t'+s.id+Math.random().toString(36).slice(2,6);
  const tab=(i,l)=>`<input type="radio" name="${n}" id="${n}${i}" ${i===0?'checked':''}><label for="${n}${i}">${l}</label>`;
  return`<div class="v4">${tab(0,'料金・時間')}${tab(1,'サウナ・水・外気')}${tab(2,'飲食店')}
- <div class="pn"><div class="row">${P.rows.map(r=>`<div class="pc"><p class="k">${esc(r.k)}</p><p class="big">${esc(r.y)}</p>${r.r?`<p class="sub">${esc(r.r)}</p>`:''}</div>`).join('')}</div>${P.note?`<p class="sub nt">${esc(P.note)}</p>`:''}
-  <div class="hr"><p class="k">${SP.i('hours')}営業時間</p><p class="m">${esc(h&&!h.all?h.a+' 〜 '+h.b:s.hours)}</p>${SP.bar(h)}<p class="sub">${esc(s.closed||'')}</p></div></div>
+ <div class="pn">${s.price_rows?priceTable(s):`<div class="row">${P.rows.map(r=>`<div class="pc"><p class="k">${esc(r.k)}</p><p class="big">${esc(r.y)}</p>${r.r?`<p class="sub">${esc(r.r)}</p>`:''}</div>`).join('')}</div>${P.note?`<p class="sub nt">${esc(P.note)}</p>`:''}`}
+  ${hoursBox(s,h)}</div>
  <div class="pn">${T.map(t=>`<div class="sr"><b>${t.t!=null?t.t+'°':'–'}</b><span>${esc(t.n)}${t.r?`<em>${esc(t.r)}</em>`:''}</span></div>`).join('')}<div class="hr"><p class="k">${SP.i('loyly')}ロウリュ</p><p>${SP.v(s.loyly)}</p></div>
  ${W.length>1&&s.water_min==null?W.map(t=>`<div class="sr cw"><b>${t.t}°</b><span>${esc(t.n)}${t.r?`<em>約${t.t}℃${esc(t.r)}</em>`:''}</span></div>`).join(''):`<div class="sr cw"><b>${s.water_min!=null?s.water_min+'°':'–'}</b><span>水風呂<em>${SP.v(s.water)}</em></span></div>`}<div class="hr"><p class="k">${SP.i('out')}外気浴</p><p>${SP.v(s.outdoor)}</p></div></div>
  <div class="pn">${nearHtml(s)}</div></div>`};
+/* ダメ出し2: 料金はデータの price_rows（コース名・平日・土日祝・入館時間）をコースごとに1行で出す */
+function priceTable(s){const R=s.price_rows,two=R.some(r=>r.wd||r.we);
+ const td=(x,c)=>x?`<td class="y ${c}">${esc(x)}</td>`:`<td class="y na">–</td>`;
+ return`<table class="ptb">${two?'<tr><th>コース</th><th>平日</th><th>土日祝</th></tr>':''}${R.map(r=>`<tr><td class="cn">${esc(r.k)}${r.note?`<span>${esc(r.note)}</span>`:''}</td>${r.p?`<td class="y" ${two?'colspan="2"':''}>${esc(r.p)}</td>`:td(r.wd,'')+td(r.we,'we')}</tr>`).join('')}</table>${s.price_note?`<p class="sub nt">${esc(s.price_note)}</p>`:''}`}
+/* ダメ出し6: 大きく出すのは一言（hours_main）だけ。清掃・予約制は時間バーの色の帯、全文は小さい注記 */
+const hm=x=>{const[a,b]=String(x).split(':');return +a*60+ +(b||0)};
+function hoursBox(s,h){const H=s.hb;
+ const main=s.hours_main||(h?(h.all?'24時間':h.a+' 〜 '+h.b):SP.cut((s.hours||'').split(/[（(／\/]/)[0]));
+ let bar=SP.bar(h),leg='';
+ if(H){const seg=(a,b,c)=>{let o=hm(a),e=hm(b);if(e<=o)e+=1440;const st0=((o-360)%1440+1440)%1440,len=Math.min(e-o,1440),x=[];
+   x.push(`<i class="${c}" style="left:${st0/14.4}%;width:${Math.min(len,1440-st0)/14.4}%"></i>`);if(st0+len>1440)x.push(`<i class="${c}" style="left:0;width:${(st0+len-1440)/14.4}%"></i>`);return x.join('')};
+  const off=H.off||[];
+  bar=`<div class="hb">${(H.open||[]).map(([a,b])=>seg(a,b,'')).join('')}${off.map(o=>seg(o.a,o.b,o.k==='res'?'res':'off')).join('')}</div><div class="ht"><span>6</span><span>12</span><span>18</span><span>24</span><span>翌6</span></div>`;
+  leg=`<p class="hleg"><span><i class="o"></i>営業</span>${off.some(o=>o.k!=='res')?'<span><i class="c"></i>清掃で入れない</span>':''}${off.some(o=>o.k==='res')?'<span><i class="r"></i>完全予約制</span>':''}</p>`}
+ return`<div class="hr"><p class="k">${SP.i('hours')}営業時間</p><p class="m">${esc(main)}</p>${s.hours_sub?`<p class="hs">${esc(s.hours_sub)}</p>`:''}${bar}${leg}<p class="sub">${s.hours&&s.hours!==main?esc(s.hours):''}${s.closed?`${s.hours&&s.hours!==main?'<br>':''}休み: ${esc(s.closed)}`:''}</p></div>`}
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const WHO={y:'ユウキ',m:'めしあぴ'},OTHER={y:'m',m:'y'};
 const IC={news:'<path d="M4 5h12v14H6a2 2 0 0 1-2-2zM16 9h4v8a2 2 0 0 1-2 2h-2M7 9h6M7 13h6"/>',
@@ -444,8 +559,8 @@ const IC={news:'<path d="M4 5h12v14H6a2 2 0 0 1-2-2zM16 9h4v8a2 2 0 0 1-2 2h-2M7
  area:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
  set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>'};
 IC.fav='<path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.8 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.4 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/>';
-IC.cal='<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h2M14 14h2M8 17h2"/>';
-const TABS=[['news','新着'],['fav','お気に入り'],['map','マップ'],['plan','日程調整'],['cal','カレンダー'],['area','店舗一覧'],['set','設定']];
+IC.cal='<path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15h11M9 8.5h6M9 11.5h4"/>';
+const TABS=[['news','新着'],['fav','お気に入り'],['map','マップ'],['plan','日程調整'],['cal','日記'],['area','店舗一覧'],['set','設定']];
 const BN=['fav','map','plan','cal','area']; // 設定はスマホでは右上の歯車。新着は左上ロゴから
 let calM=null,calSel=null;
 let D,S,st,map,markers={},mfilter='all',sel=null;
@@ -461,9 +576,11 @@ function mergeRemote(x){
  if(x.want&&x.want[o])st.want[o]=x.want[o];
  if(x.votes&&x.votes[o])st.votes[o]=x.votes[o];
  if(x.fav&&x.fav[o])st.fav[o]=x.fav[o];
+ if(x.pref&&x.pref[o])st.pref[o]=x.pref[o];
+ st.cand=[...new Set([...st.cand,...(x.cand||[])])];
  st.dates=[...new Set([...st.dates,...(x.dates||[])])];
  const k=l=>l.id+l.date;const m=new Map(st.log.map(l=>[k(l),l]));
- (x.log||[]).forEach(l=>{const a=m.get(k(l));if(!a)m.set(k(l),l);else{a[o]=l[o]??a[o];if(!a.memo&&l.memo)a.memo=l.memo;mergeRev(a,l)}});
+ (x.log||[]).forEach(l=>{const a=m.get(k(l));if(!a)m.set(k(l),l);else{a[o]=l[o]??a[o];if(!a.memo&&l.memo)a.memo=l.memo;if(!a.band&&l.band)a.band=l.band;mergeRev(a,l)}});
  st.log=[...m.values()];
  if((x.nextAt||0)>(st.nextAt||0)&&x.next!==undefined){st.next=x.next;st.nextAt=x.nextAt||0}
 }
@@ -498,22 +615,119 @@ function mergeRev(a,l){const seen=new Set((a.reviews||[]).map(revKey));a.reviews
 const BANDS=['午前','昼','夕方','夜','深夜'];
 const md=d=>{const t=new Date(d+'T00:00:00');return`${t.getMonth()+1}/${t.getDate()}`};
 const mdw=d=>`${md(d)}（${'日月火水木金土'[new Date(d+'T00:00:00').getDay()]}）`;
-let revStar={};
-function revHTML(l,i){
- const rs=l.reviews||[];
- const bubbles=rs.length?rs.map(r=>`<div class="b ${r.name==='ユウキ'?'me':''}"><span class="who">${esc(r.name)} <span class="st2">${stars(r.star)}</span>${r.date||r.band?`<span class="wh">${[r.date?mdw(r.date):'',esc(r.band||'')].filter(Boolean).join('・')}</span>`:''}</span>${esc(r.text)}</div>`).join(''):'<p class="none">感想はまだない。下から書いてね。</p>';
- const T=today(),t0=ds(T),dd=n=>ds(new Date(T.getFullYear(),T.getMonth(),T.getDate()-n));
- const days=[[t0,'今日 '+md(t0)],[dd(1),'昨日 '+md(dd(1))],[dd(2),'一昨日 '+md(dd(2))],['other','それ以前…']];
- const init=[t0,dd(1),dd(2)].includes(l.date)?l.date:'other';
- return `<div class="rv">${bubbles}</div><div class="rvf" data-rvf="${i}" data-selday="${init}" data-selband="">
-  <div class="row"><select class="inp nm" data-rvname="${i}" aria-label="名前"><option value="ユウキ">ユウキ</option><option value="めしあぴ">めしあぴ</option><option value="__other">その他（自由入力）</option></select>
-  <input class="inp free" type="text" data-rvfree="${i}" placeholder="名前を入力" maxlength="20">
-  <span class="star">${[1,2,3,4,5].map(k=>`<button type="button" data-rvstar="${i}|${k}" aria-label="星${k}">☆</button>`).join('')}</span></div>
-  <p class="lb">行った日</p><div class="chips">${days.map(([k,lab])=>`<button type="button" data-rvday="${k}" aria-pressed="${k===init}">${lab}</button>`).join('')}</div>
-  <div class="dtw${init==='other'?' on':''}"><input class="inp dt" type="date" data-rvdate value="${esc(l.date||'')}" max="${t0}" aria-label="行った日"></div>
-  <p class="lb">時間帯</p><div class="chips b5">${BANDS.map(b=>`<button type="button" data-rvband="${b}" aria-pressed="false">${b}</button>`).join('')}</div>
-  <div class="row tx" style="margin-top:12px"><input class="inp txt"type="text" data-rvtext="${i}" placeholder="感想を書く" maxlength="200"><button class="send" data-rvsend="${i}">送る</button></div></div>`;
-}
+const AV=(p,name)=>p?`<span class="av ${p}" aria-label="${WHO[p]}">${WHO[p][0]}</span>`:`<span class="av" aria-label="${esc(name)}">${esc(String(name||'?')[0])}</span>`;
+/* ---------- 案1 サ活日記カード（ダメ出し1・7） ---------- */
+const AGAIN={'◎':'◎ また行く','○':'○ たまに','△':'△ 1回でいい'};
+const personRev=(l,name)=>{const r=(l.reviews||[]).filter(r=>r.name===name);return r.length?r[r.length-1]:null};
+const temps=s=>[s.sauna_max!=null?s.sauna_max+'°':'',s.water_min!=null?s.water_min+'°':''].filter(Boolean).join(' / ');
+function dcard(l){const i=st.log.indexOf(l),s=by(l.id)||{name:l.id},band=l.band||(l.reviews||[]).map(r=>r.band).find(Boolean)||'';
+ const others=[...new Set((l.reviews||[]).map(r=>r.name).filter(n=>n&&n!=='ユウキ'&&n!=='めしあぴ'))];
+ const row=(p,name)=>{const r=personRev(l,name),star=(r&&r.star)||(p?l[p]:0)||0;
+  if(!r&&!star)return`<div class="who">${AV(p,name)}<div><span class="chip">まだ書いてない</span></div></div>`;
+  return`<div class="who">${AV(p,name)}<div>${star?`<span class="stars" aria-label="星${star}">${'★'.repeat(star)}</span>`:''}${r&&r.sets?`<span class="chip b">${esc(r.sets)}セット</span>`:''}${r&&r.again?`<span class="chip b">${esc(AGAIN[r.again]||r.again)}</span>`:''}${r&&r.text?`<p>${esc(r.text)}</p>`:''}</div></div>`};
+ const mine=personRev(l,WHO[st.me]);
+ return`<article class="dc"><div class="dph" style="background-image:url('${esc(s.photo||'')}')"><span class="pl">${mdw(l.date)}${band?' · '+esc(band):''}</span></div>
+ <div class="dcb"><div class="tt"><b>${esc(s.name)}</b>${temps(s)?`<span>${temps(s)}</span>`:''}</div>${row('y','ユウキ')}${row('m','めしあぴ')}${others.map(n=>row(null,n)).join('')}
+ <div class="acts"><button type="button" class="wr" data-rev="${i}">${mine?'感想を足す':'感想を書く'}</button><button type="button" class="del" data-dellog="${i}">記録を消す</button></div></div></article>`}
+function diary(){const L=[...st.log].sort((a,b)=>b.date.localeCompare(a.date)),t=ds(today()),T=today(),lim=ds(new Date(T.getFullYear(),T.getMonth(),T.getDate()-3));
+ const ask=L.find(l=>l.date>=lim&&l.date<=t&&!personRev(l,WHO[st.me])&&!l[st.me]);
+ return`${ask?`<div class="ask"><span>行ってきた？<b>${md(ask.date)} ${esc(by(ask.id)?.short||by(ask.id)?.name||'')}</b></span><button type="button" class="btn y" data-rev="${st.log.indexOf(ask)}">感想を書く</button></div>`:''}
+ <div class="dtop"><button type="button" class="btn" data-act="addlog2">＋ 行った記録を足す</button></div>
+ <div class="dlist">${L.map(dcard).join('')||'<p class="empty">まだ記録はない。店舗一覧の「✓ 行った登録」から付けられる。</p>'}</div>`}
+/* 書くシート: 行った登録（id だけ）・感想（id+date）・記録を足す（施設も選ぶ） */
+function sheetOpen(html){$('#rec').innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;$('#rec').classList.add('on');$('#rec .sheet').scrollTop=0}
+function recClose(){$('#rec').classList.remove('on');$('#rec').innerHTML=''}
+function revOpen(o){const T=today(),t=ds(T),dd=n=>ds(new Date(T.getFullYear(),T.getMonth(),T.getDate()-n)),me=WHO[st.me]||'ユウキ',s=o.id?by(o.id):null;
+ const days=[[t,'今日'],[dd(1),'昨日'],[dd(2),'一昨日'],['other','それ以前']];
+ const C=(key,opts,n,cls)=>`<div class="ch ${cls||''}" style="--n:${n}">${opts.map(([v,l])=>`<button type="button" data-fk2="${key}" data-fv2="${esc(v)}" aria-pressed="${key==='day'&&v===t}">${esc(l)}</button>`).join('')}</div>`;
+ sheetOpen(`<h3>${s?esc(s.name):'行った記録を足す'}</h3><p class="sub2">${o.date?`${mdw(o.date)} のサ活。2人の端末に同期される。`:'行った記録を残す。感想はあとからでもいい。'}</p>
+ <div class="fs" id="fs" data-id="${esc(o.id||'')}" data-date="${esc(o.date||'')}" data-day="${t}" data-star="0" data-new="${o.date?'':'1'}">
+ ${s?'':`<p class="lb">行った施設</p><select class="inp" id="fsid">${S.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select>`}
+ ${o.date?'':`<p class="lb">行った日</p>${C('day',days,4)}<div class="dtw"><input class="inp" type="date" id="fsdate" max="${t}" aria-label="行った日"></div>`}
+ <p class="lb">書く人</p><select class="inp" data-rvname aria-label="書く人">${['ユウキ','めしあぴ'].map(n=>`<option value="${n}"${n===me?' selected':''}>${n}</option>`).join('')}<option value="__other">その他（自由入力）</option></select><input class="inp free" type="text" data-rvfree placeholder="名前を入力" maxlength="20">
+ <p class="lb">星</p><div class="bigst">${[1,2,3,4,5].map(k=>`<button type="button" data-st5="${k}" aria-label="星${k}">★</button>`).join('')}</div>
+ <p class="lb">時間帯</p>${C('band',BANDS.map(b=>[b,b]),5)}
+ <p class="lb">セット数</p>${C('sets',[['1','1'],['2','2'],['3','3'],['4','4'],['5+','5+']],5)}
+ <p class="lb">また行く？</p>${C('again',Object.entries(AGAIN),3)}
+ <p class="lb">ひとこと</p><textarea class="inp" id="fstext" maxlength="200" placeholder="なくてもいい"></textarea>
+ <button type="button" class="btn y go" data-act="revsave">${o.date?'ひとこと書いて閉じる':'行った記録をつける'}</button></div>
+ <div class="rowb"><button type="button" class="btn g" data-rclose>やめる</button></div>`)}
+function revSave(){const box=$('#fs');if(!box)return;const id=box.dataset.id||$('#fsid')?.value;if(!id)return;
+ let date=box.dataset.date;if(!date){const dk=box.dataset.day||'other';date=dk==='other'?$('#fsdate').value:dk}
+ if(!date)return toast('行った日を選んで');if(date>ds(today()))return toast('未来の日は選べない');
+ const sel=box.querySelector('[data-rvname]').value,name=sel==='__other'?box.querySelector('[data-rvfree]').value.trim():sel;
+ const star=+box.dataset.star||0,band=box.dataset.band||'',sets=box.dataset.sets||'',again=box.dataset.again||'',text=$('#fstext').value.trim();
+ const any=star||text||sets||again;
+ if(!box.dataset.new&&!any&&!band)return toast('星かひとことを入れて');
+ if(any&&!name)return toast('名前を入力して');
+ let l=st.log.find(x=>x.id===id&&x.date===date);if(!l){l={id,date};st.log.push(l)}
+ if(band)l.band=band;
+ if(name==='ユウキ'&&star)l.y=star;if(name==='めしあぴ'&&star)l.m=star;
+ if(any)l.reviews=[...(l.reviews||[]),{name,star,text,at:Date.now(),date,band,sets,again}];
+ if(box.dataset.new)['y','m'].forEach(p=>st.want[p]=st.want[p].filter(x=>x!==id));
+ save();recClose();all(true);if($('#msh').dataset.id)sheet($('#msh').dataset.id);toast(box.dataset.new?'行った記録をつけた':'感想を書いた')}
+/* ---------- 案4 次の1軒おすすめ ---------- */
+const PREF={heat:['サウナの熱さ',[['hot','熱め（95℃〜）'],['mid','ふつう（85〜95℃）'],['any','気にしない']]],
+ water:['水風呂',[['cold','冷たく（14℃まで）'],['mid','ふつう（15〜17℃）'],['any','気にしない']]],
+ out:['外気浴',[['must','必須'],['want','あるとうれしい'],['any','気にしない']]],
+ loyly:['アウフグース・熱波',[['like','好き'],['any','気にしない']]],
+ far:['遠さ',[['near','都内だけ'],['any','横浜・川崎も行く']]]};
+const PL={heat:{hot:'熱め',mid:'ほどよい熱さ'},water:{cold:'水風呂は冷たく',mid:'水風呂ふつう'},out:{must:'外気浴は必須',want:'外気浴あると◎'},loyly:{like:'アウフグース好き'},far:{near:'都内だけ'}};
+function fit(s,p){const P=st.pref[p];let v=60;const why=[],t=s.sauna_max,w=s.water_min;
+ if(P.heat==='hot'){if(t==null)v-=4;else if(t>=95){v+=18;why.push('熱め')}else if(t>=90)v+=6;else v-=12}
+ if(P.heat==='mid'&&t!=null&&t>=85&&t<=95){v+=10;why.push('ほどよい熱さ')}
+ if(P.water==='cold'){if(w==null)v-=4;else if(w<=13){v+=18;why.push('冷たい水風呂')}else if(w<=14)v+=12;else if(w<=15)v+=6;else if(w>=17)v-=12}
+ if(P.water==='mid'&&w!=null&&w>=15&&w<=17){v+=10;why.push('ほどよい水風呂')}
+ if(P.out==='must'){if(F.out(s)){v+=14;why.push('外気浴')}else v-=s.outdoor==null?8:25}
+ if(P.out==='want'&&F.out(s)){v+=7;why.push('外気浴')}
+ if(P.loyly==='like'&&/アウフグース|熱波/.test(s.loyly||'')){v+=10;why.push('アウフグース')}
+ if(P.far==='near'&&areaOf(s.id).k==='yokohama')v-=22;
+ return{v,why}}
+function recs(){const ps=['y','m'].filter(p=>st.pref[p]);if(!ps.length)return null;
+ const avg=s=>{const v=st.log.filter(l=>l.id===s.id).flatMap(l=>[l.y,l.m]).filter(Boolean);return v.length?v.reduce((a,b)=>a+b)/v.length:0};
+ const liked=S.filter(s=>done(s.id)&&avg(s)>=4);
+ return S.filter(s=>!done(s.id)).map(s=>{const r=ps.map(p=>({p,...fit(s,p)}));let v=r.reduce((a,x)=>a+x.v,0)/r.length;
+  const sim=liked.find(x=>x.sauna_max!=null&&s.sauna_max!=null&&x.water_min!=null&&s.water_min!=null&&Math.abs(x.sauna_max-s.sauna_max)<=4&&Math.abs(x.water_min-s.water_min)<=2);
+  if(sim)v+=6;
+  const why=r.filter(x=>x.why.length).map(x=>`${WHO[x.p]}の${x.why.slice(0,2).join('・')}`).join('、');
+  return{s,v:Math.max(0,Math.min(99,Math.round(v))),why:[why?why+'に合う':'',sim?`星4以上の${sim.short||sim.name}に近い`:''].filter(Boolean).join('。'),lack:s.sauna_max==null||s.water_min==null}}).sort((a,b)=>b.v-a.v||a.lack-b.lack)}
+const facts=s=>[s.sauna_max!=null?s.sauna_max+'℃':'温度は未確認',s.water_min!=null?'水風呂'+s.water_min+'℃':'水風呂は未確認',F.out(s)?'外気浴あり':''].filter(Boolean).join(' · ');
+function recHtml(inC){const R=recs();
+ if(!R)return`<h3 class="sub">次の1軒おすすめ</h3><div class="box"><p style="font-size:14px">熱さ・水風呂・外気浴の好みを選ぶと、まだ行っていない施設から2人に合う順に3軒出す。</p><p style="margin-top:10px"><button type="button" class="btn" data-act="pref">好みを選ぶ</button></p></div>`;
+ const top=R.slice(0,3);
+ return`<h3 class="sub">次の1軒おすすめ</h3><div class="box likes"><p class="k2">ふたりの好み</p>${['y','m'].map(p=>`<div class="ln">${AV(p)}${st.pref[p]?(Object.entries(st.pref[p]).map(([k,v])=>PL[k]?.[v]).filter(Boolean).map(x=>`<span class="chip b">${esc(x)}</span>`).join('')||'<span class="chip">こだわりなし</span>'):'<span class="chip">まだ選んでない</span>'}</div>`).join('')}</div>
+ ${top.map((r,i)=>`<div class="rk ${i===0?'top':''}">${r.s.photo?`<img src="${esc(r.s.photo)}" alt="" loading="lazy">`:'<img alt="">'}<div class="tx"><b>${esc(r.s.name)}</b><span class="f">${esc(facts(r.s))}${r.lack?' · <span class="chip">情報不足</span>':''}</span>${r.why?`<span class="why">${esc(r.why)}</span>`:''}</div><span class="sc" aria-label="相性${r.v}点">${r.v}</span><button type="button" class="add" data-cadd="${esc(r.s.id)}" aria-pressed="${inC(r.s)}">${inC(r.s)?'候補に入ってる':'＋ 候補に入れる'}</button></div>`).join('')}
+ <div class="row2"><button type="button" class="btn w" data-act="pref">好みを変える</button><button type="button" class="btn" data-cadd="${top.map(r=>r.s.id).join(',')}">上の3軒を候補に</button></div>`}
+function prefOpen(){const me=st.me,o=OTHER[me],P={heat:'any',water:'any',out:'any',loyly:'any',far:'any',...(st.pref[me]||{})};
+ sheetOpen(`<h3>${WHO[me]}の好み</h3><p class="sub2">選んだ好みで、まだ行っていない施設に相性の点をつける。${WHO[o]}の分は${WHO[o]}の端末で選ぶ（同期で届く）。</p>
+ <div class="fs" id="pf">${Object.entries(PREF).map(([k,[t,opts]])=>`<p class="lb">${t}</p><div class="ch fl">${opts.map(([v,l])=>`<button type="button" data-pk="${k}" data-pv="${v}" aria-pressed="${P[k]===v}">${l}</button>`).join('')}</div>`).join('')}
+ <button type="button" class="btn y go" data-act="prefsave">これで決める</button></div><div class="rowb"><button type="button" class="btn g" data-rclose>やめる</button></div>`)}
+/* ---------- 案5 決まったらLINEで一発 ---------- */
+function priceLine(s,date){const r=(s.price_rows||[])[0];if(!r)return'';const we=[0,6].includes(new Date(date+'T00:00:00').getDay());
+ const y=r.p||(we?r.we:r.wd)||r.wd||r.we;return`${r.k} ${r.p?'':we?'土日祝 ':'平日 '}${y}${s.price_note&&s.price_note.length<=16?'（'+s.price_note+'）':''}`}
+function lineText(){const N=st.next,s=by(N.id);
+ return['次のサ活決定🔥',`${mdw(N.date)}${N.time?' '+N.time+'〜':''}`,s?s.name:'サウナ未定',N.meet?'集合 '+N.meet:'',s?priceLine(s,N.date):'',
+  s?[s.sauna_max!=null?'サウナ'+s.sauna_max+'℃':'',s.water_min!=null?'水風呂'+s.water_min+'℃':''].filter(Boolean).join('・'):'',s?.addr||'',s?'地図 https://maps.google.com/?q='+encodeURIComponent(s.addr||s.name):'','※料金・時間は行く前に公式で再確認'].filter(Boolean).join('\n')}
+function nextTime(){const m=(st.next.time||'').match(/(\d{1,2})\s*[:：時]\s*(\d{2})?/);return m&&+m[1]<24?+m[1]*60+ +(m[2]||0):null}
+function icsUrl(){const N=st.next,s=by(N.id),d=N.date.replace(/-/g,''),t0=nextTime();
+ const E=x=>String(x||'').replace(/\\/g,'\\\\').replace(/[,;]/g,c=>'\\'+c).replace(/\n/g,'\\n');
+ const plus=n=>{const x=new Date(N.date+'T00:00:00');x.setDate(x.getDate()+n);return ds(x).replace(/-/g,'')};
+ const f=x=>pad(Math.floor(x/60)%24)+pad(x%60)+'00';
+ const when=t0==null?[`DTSTART;VALUE=DATE:${d}`,`DTEND;VALUE=DATE:${plus(1)}`]:[`DTSTART:${d}T${f(t0)}`,`DTEND:${t0+180>=1440?plus(1):d}T${f(t0+180)}`];
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Gottersauna//JP','CALSCALE:GREGORIAN','BEGIN:VEVENT',`UID:gs-${d}-${N.id}@gottersauna`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').slice(0,15)}Z`,...when,
+  `SUMMARY:${E('サ活 '+(s?s.name:''))}`,s?.addr?`LOCATION:${E(s.addr)}`:'',`DESCRIPTION:${E(lineText())}`,s?`URL:${saunaUrl(s.id)}`:'',
+  'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${E('明日はサ活 '+(s?s.name:''))}`,`TRIGGER:-PT${(t0||0)+180}M`,'END:VALARM','END:VEVENT','END:VCALENDAR'].filter(Boolean);
+ const fold=x=>{const o=[];let cur='',n=0;for(const ch of x){const k=new TextEncoder().encode(ch).length;if(n+k>73){o.push(cur);cur=' ';n=1}cur+=ch;n+=k}o.push(cur);return o.join('\r\n')};
+ return'data:text/calendar;charset=utf-8,'+encodeURIComponent(L.map(fold).join('\r\n'))}
+let shTab='line';
+function shPane(){const N=st.next,s=by(N.id),txt=lineText();
+ if(shTab==='cal')return`<div class="box" style="margin-top:12px"><b>iPhoneのカレンダーに入れる</b><p class="note">${nextTime()==null?'時刻が未定なので終日の予定で入る。':'3時間の予定で入る。'}前日21:00に通知。</p><p style="margin-top:10px"><a class="btn" href="${icsUrl()}" download="sakatsu-${esc(N.date)}.ics">カレンダーに入れる</a></p></div>`;
+ if(shTab==='link')return s?`<div class="box" style="margin-top:12px"><b>${esc(s.name)}のページ</b><p class="note" style="overflow-wrap:anywhere">${esc(saunaUrl(s.id))}</p><div class="row2"><button type="button" class="btn w" data-act="copylink">リンクをコピー</button><button type="button" class="btn" data-share="${esc(s.id)}">共有する</button></div></div>`:'<p class="empty">サウナが未定。</p>';
+ return`<div class="lnbox"><div class="bub">${esc(txt)}</div></div><div class="row2"><button type="button" class="btn w" data-act="copyline">文をコピー</button><a class="btn ln" href="https://line.me/R/share?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">LINEで送る</a></div><p class="note">LINEは送り先を選ぶ画面が開くだけ。送るのは自分で押す。</p>`}
+function shareOpen(first){const N=st.next;if(!N||!N.date)return;const s=by(N.id);shTab='line';
+ sheetOpen(`<div class="dec2"><small>${first?'決まった！ ':''}次回サ活</small><b>${mdw(N.date)}${N.time?' '+esc(N.time):''}</b><span>${esc(s?s.name:'サウナ未定')}</span></div>
+ <div class="seg" style="margin:12px 0 0;max-width:none" id="shseg"></div><div class="shp" id="shp"></div><div class="rowb"><button type="button" class="btn g" data-rclose>閉じる</button></div>`);shDraw()}
+function shDraw(){$('#shseg').innerHTML=[['line','LINE'],['cal','カレンダー'],['link','リンク']].map(([k,l])=>`<button type="button" data-shtab="${k}" aria-pressed="${shTab===k}">${l}</button>`).join('');$('#shp').innerHTML=shPane()}
 const fmtD=d=>{if(!d)return'';const t=new Date(d+'T00:00:00');return`${t.getMonth()+1}月${t.getDate()}日（${'日月火水木金土'[t.getDay()]}）`};
 const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
 
@@ -522,7 +736,8 @@ function hero(){
  const N=st.next;
  if(N&&N.date&&new Date(N.date+'T23:59')>=today()){
   const s=by(N.id);
-  $('#nx').innerHTML=`<div class="strip"><span class="k">次の予定</span><span class="tx">${fmtD(N.date)}${N.time?' '+esc(N.time):''} ${esc(s?s.name:'サウナ未定')} <small>${N.with?esc(N.with)+'と・':''}${s?esc(s.area):''}${N.meet?'・集合 '+esc(N.meet):''}</small></span><button class="go" data-go="plan">日程調整</button></div>`;
+  // ダメ出し3: 決まったら予定の表示だけ（ボタンは未定の時だけ）
+  $('#nx').innerHTML=`<div class="strip dec"><span class="k">次の予定</span><span class="tx">${md(N.date)}${N.time?' '+esc(N.time):''} ${esc(s?(s.short||s.name):'サウナ未定')} <small>${N.with?esc(N.with)+'と・':''}${s?esc(s.area):''}${N.meet?'・集合 '+esc(N.meet):''}</small></span></div>`;
  }else{
   $('#nx').innerHTML=`<div class="strip"><span class="k">次の予定</span><span class="tx">未定 <small>2人で候補を出し合う</small></span><button class="go" data-go="plan">日程調整を開く</button></div>`;
  }
@@ -643,12 +858,12 @@ function fltRender(){
   +G('状態','',fChip('dn','d','行った')+fChip('dn','n','まだ行ってない')+fChip('fav',1,'お気に入り')+fChip('or',1,'2人とも行きたい'))
   +G('男女','',fChip('g','mix','男女どちらも入れる')+fChip('g','men','男性のみ'));
  $('#fltgo').textContent=`${fList().length}件を表示`}
-function fab(){const n=fOn(),b=$('#fab');b.classList.toggle('on',!!n);$('#fabl').textContent=n?fList().length:'';b.setAttribute('aria-label',n?`絞り込み中 ${fList().length}件。条件を変える`:'店舗を絞り込む')}
+function fab(){const n=fOn(),b=$('#fbtn');b.classList.toggle('on',!!n);$('#fabl').textContent=n?fList().length+'件':'';b.setAttribute('aria-label',n?`絞り込み中 ${fList().length}件。条件を変える`:'店舗を絞り込む')}
 function fltOpen(){fltRender();$('#flt').classList.add('on');document.body.style.overflow='hidden';$('#fltb').scrollTop=0}
 function fltClose(){if(!$('#flt').classList.contains('on'))return;$('#flt').classList.remove('on');document.body.style.overflow=''}
 function area(){
  const L=fList(),n=fOn();
- $('#alead').textContent=n?`全${S.length}施設中 ${L.length}件を表示中。右下のフィルタで条件を変えられる。`:`全${S.length}施設。右下のフィルタでエリアや条件で絞れる。`;
+ $('#alead').textContent=n?`全${S.length}施設中 ${L.length}件を表示中。「絞り込む」で条件を変えられる。`:`全${S.length}施設。「絞り込む」でエリアや条件で絞れる。`;
  const groups=[...AREAS,OTHER_AREA].map(a=>({a,L2:L.filter(s=>areaOf(s.id)===a)})).filter(g=>g.L2.length);
  $('#areas').innerHTML=groups.length?groups.map(({a,L2})=>`<div class="reg"><h3 class="sub">${esc(a.name)}<span class="n">${L2.length}件</span></h3><div class="cards g2">${L2.map(s=>card(s)).join('')}</div></div>`).join('')
   :'<div class="aempty"><p>この条件に合う施設はない。</p><button type="button" class="btn" data-fx="reset">絞り込みをリセット</button></div>';
@@ -667,20 +882,22 @@ function plan(){
  const N=st.next,s=N&&by(N.id);
  const dates=st.dates.filter(d=>new Date(d+'T23:59')>=today()).sort();
  const bestD=dates.length?dates.reduce((a,b)=>score('d',b)>score('d',a)?b:a):null;
- const cands=S.filter(x=>!done(x.id)).sort((a,b)=>score('s',b.id)-score('s',a.id)||oracle(b)-oracle(a));
- const bestS=cands.find(x=>score('s',x.id)>=0)||null;
- $('#plan1').innerHTML=`<div class="next"><p class="k">次回サ活</p>${N&&N.date?`<h3>${esc(s?s.name:'サウナ未定')}</h3><p>${fmtD(N.date)} ${esc(N.time||'')}${N.with?'　'+esc(N.with)+'と':''}${N.meet?'　集合 '+esc(N.meet):''}</p><p style="margin-top:10px"><button class="del" data-act="clearnext">取り消す</button></p>`:`<h3>未定</h3><p>下の候補で2人とも○の組み合わせが出たら「これで決定」。</p>`}</div>
+ const all0=S.filter(x=>!done(x.id)).sort((a,b)=>score('s',b.id)-score('s',a.id)||oracle(b)-oracle(a));
+ // ダメ出し4: 表に出すのは「候補に入れた・どちらかが○△×を付けた・行きたい・お気に入り」の施設だけ
+ const inC=x=>st.cand.includes(x.id)||['y','m'].some(p=>st.votes[p].s[x.id]!=null||st.want[p].includes(x.id)||(st.fav[p]||[]).includes(x.id));
+ const cands=all0.filter(inC),rest=all0.filter(x=>!inC(x));
+ const bestS=all0.find(x=>score('s',x.id)>=0)||cands[0]||null;
+ $('#plan1').innerHTML=`<div class="next"><p class="k">次回サ活</p>${N&&N.date?`<h3>${esc(s?s.name:'サウナ未定')}</h3><p>${fmtD(N.date)} ${esc(N.time||'')}${N.with?'　'+esc(N.with)+'と':''}${N.meet?'　集合 '+esc(N.meet):''}</p><p class="row" style="margin-top:12px;gap:14px"><button class="btn y" data-act="sendnext">LINE・カレンダーに送る</button><button class="del" data-act="clearnext" style="color:#cfd6ee">取り消す</button></p>`:`<h3>未定</h3><p>下の候補で2人とも○の組み合わせが出たら「これで決定」。</p>`}</div>
  <h3 class="sub">候補日</h3><div class="box"><div class="row"><input class="inp" type="date" id="nd" min="${new Date().toISOString().slice(0,10)}"><button class="btn" data-act="adddate">候補日を足す</button></div>
- ${dates.length?`<table class="vt" style="margin-top:12px"><tr><th>日付</th><th>ユウキ</th><th>めしあぴ</th><th></th></tr>${dates.map(d=>`<tr class="${d===bestD&&score('d',d)>=2?'best':''}"><td>${fmtD(d)}</td><td>${vbtn('d',d,'y')}</td><td>${vbtn('d',d,'m')}</td><td><button class="del" data-deldate="${d}">消す</button></td></tr>`).join('')}</table>`:'<p class="empty" style="margin-top:10px">候補日はまだない。</p>'}
+ ${dates.length?`<table class="vt" style="margin-top:12px"><tr><th>日付</th><th>${AV('y')}</th><th>${AV('m')}</th><th></th></tr>${dates.map(d=>`<tr class="${d===bestD&&score('d',d)>=2?'best':''}"><td>${fmtD(d)}</td><td>${vbtn('d',d,'y')}</td><td>${vbtn('d',d,'m')}</td><td><button class="del" data-deldate="${d}">消す</button></td></tr>`).join('')}</table>`:'<p class="empty" style="margin-top:10px">候補日はまだない。</p>'}
  <p class="note">○を押すたびに ○→△→×→未回答 と変わる。2人とも○の日に色が付く。</p></div>
  <h3 class="sub">決める</h3><div class="box"><div class="row"><select class="inp" id="pd">${dates.map(d=>`<option value="${d}" ${d===bestD?'selected':''}>${fmtD(d)}</option>`).join('')||'<option value="">候補日なし</option>'}</select>
- <select class="inp" id="ps">${cands.map(x=>`<option value="${x.id}" ${bestS&&x.id===bestS.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
+ <select class="inp" id="ps">${[...cands,...rest].map(x=>`<option value="${x.id}" ${bestS&&x.id===bestS.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
  <div class="row" style="margin-top:8px"><input class="inp" id="pt" placeholder="時刻 例 13:00" style="width:9em"><input class="inp" id="pm" placeholder="集合場所" style="flex:1"></div>
  <p style="margin-top:12px"><button class="btn y" data-act="decide">これで決定</button></p></div>`;
- $('#plan2').innerHTML=`<h3 class="sub">候補サウナ</h3><div class="box"><table class="vt"><tr><th>まだ行ってないサウナ</th><th>ユウキ</th><th>めしあぴ</th></tr>${cands.map(x=>`<tr class="${oracle(x)?'best':''}"><td>${oracle(x)?'◆ ':''}${esc(x.name)}<br><span style="font-size:12px;color:var(--vi);font-weight:700">${esc(x.area)}${x.water_min!=null?'・水風呂 '+x.water_min+'°':''}</span></td><td>${vbtn('s',x.id,'y')}</td><td>${vbtn('s',x.id,'m')}</td></tr>`).join('')}</table><p class="note">◆は2人とも「行きたい」を付けたサウナ。</p></div>
- <h3 class="sub">行った記録</h3><div class="box" style="margin-bottom:12px"><div class="row"><input class="inp" type="date" id="ld" max="${new Date().toISOString().slice(0,10)}"><select class="inp" id="ls" style="flex:1">${S.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></div><p style="margin-top:8px"><button class="btn" data-act="addlog">記録を足す</button></p></div>
- <div class="lg">${[...st.log].sort((a,b)=>b.date.localeCompare(a.date)).map(l=>{const i=st.log.indexOf(l);return`<div class="e"><span class="d">${esc(l.date.replace(/-/g,'/'))}</span><div><b>${esc(by(l.id)?.name||l.id)}</b>
- <p class="s">${['y','m'].map(p=>WHO[p]+' '+stars(l[p])).join('　')}${l.memo?'<br>'+esc(l.memo):''}</p>${revHTML(l,i)}<p><button class="del" data-dellog="${i}">記録を消す</button></p></div></div>`}).join('')||'<p class="empty" style="color:#cfd6ee;padding:14px 0">まだない。</p>'}</div>`;
+ // ダメ出し1: 行った記録は日程調整から外し、日記タブへ
+ $('#plan2').innerHTML=`${recHtml(inC)}<h3 class="sub">候補サウナ</h3><div class="box">${cands.length?`<table class="vt"><tr><th>候補</th><th>${AV('y')}</th><th>${AV('m')}</th></tr>${cands.map(x=>`<tr class="${oracle(x)?'best':''}"><td>${oracle(x)?'◆ ':''}${esc(x.name)}<br><span style="font-size:12px;color:var(--vi);font-weight:700">${esc(x.area)}${x.water_min!=null?'・水風呂 '+x.water_min+'°':''}</span></td><td>${vbtn('s',x.id,'y')}</td><td>${vbtn('s',x.id,'m')}</td></tr>`).join('')}</table><p class="note">◆は2人とも「行きたい」を付けたサウナ。○を押すたびに ○→△→×→未回答。</p>`:'<p class="empty">まだ候補はない。上のおすすめか、下の「ほかの施設を足す」から入れる。</p>'}
+ ${rest.length?`<details class="more"><summary>ほかの施設を足す（${rest.length}）</summary>${rest.map(x=>`<div class="ad"><span>${esc(x.name)}<small>${esc(x.area)}${x.water_min!=null?'・水風呂 '+x.water_min+'°':''}</small></span><button type="button" data-cadd="${esc(x.id)}">＋ 候補に</button></div>`).join('')}</details>`:''}</div>`;
 }
 /* ---------- calendar ---------- */
 const pad=n=>String(n).padStart(2,'0'),ds=t=>`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;
@@ -691,7 +908,11 @@ function evs(){
  return E.sort((a,b)=>a.date.localeCompare(b.date));
 }
 const evName=e=>e.k==='cand'?'候補':(by(e.id)?.short||by(e.id)?.name||'未定');
+let calMode='diary';
 function cal(){
+ $('#seg').innerHTML=[['diary','日記'],['cal','カレンダー']].map(([k,l])=>`<button type="button" data-cmode="${k}" aria-pressed="${calMode===k}">${l}</button>`).join('');
+ if(calMode==='diary'){$('#calw').innerHTML=diary();return}
+ if(!$('#calv'))$('#calw').innerHTML=`<div class="split"><div><div class="cal" id="calv"></div><div class="cleg"><span class="ev e-log">行った</span><span class="ev e-next">次回サ活</span><span class="ev e-cand">候補日</span></div></div><div class="side" id="cdet"></div></div>`;
  if(!calM){const b=st.next?.date?new Date(st.next.date+'T00:00'):today();calM=new Date(b.getFullYear(),b.getMonth(),1)}
  const E=evs(),y=calM.getFullYear(),m=calM.getMonth(),first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),td=ds(today());
  const cnt=E.filter(e=>e.k==='log'&&e.date.startsWith(`${y}-${pad(m+1)}`)).length;
@@ -703,8 +924,8 @@ function cal(){
  if(sel&&sel.length){$('#cdet').innerHTML=`<div class="cdet">${sel.map(e=>{const s=by(e.id);
   if(e.k==='cand')return`<div><p class="ck2">候補日</p><p class="dh">${fmtD(e.date)}</p><div class="box"><p>${['y','m'].map(p=>WHO[p]+' '+(st.votes[p].d[e.date]==null?'未回答':VS[st.votes[p].d[e.date]])).join('　')}</p><p style="margin-top:10px"><button class="btn" data-go="plan">日程調整で決める</button></p></div></div>`;
   const head=e.k==='next'?`<p class="ck2">次回サ活</p><p class="dh">${fmtD(e.date)}${e.N.time?' '+esc(e.N.time):''}${e.N.with?'　'+esc(e.N.with)+'と':''}</p>`
-   :revHTML(e.l,e.i);
-  return`<div>${head}${s?card(s).replace(/ id="c-[^"]+"/,''):'<p class="empty">サウナ未定</p>'}</div>`}).join('')}</div>`}
+   :dcard(e.l);
+  return`<div>${head}${e.k==='log'?'':s?card(s).replace(/ id="c-[^"]+"/,''):'<p class="empty">サウナ未定</p>'}</div>`}).join('')}</div>`}
  else{const ms=E.filter(e=>e.date.startsWith(`${y}-${pad(m+1)}`));
   $('#cdet').innerHTML=`<h3 class="sub">${m+1}月のサ活</h3>${ms.length?`<div class="dl">${ms.map(e=>`<button data-day="${e.date}"><span class="d">${e.date.slice(5).replace('-','/')}</span><span><b>${esc(e.k==='cand'?'候補日':by(e.id)?.name||'未定')}</b> <span style="font-size:12px;color:var(--vi);font-weight:700">${e.k==='log'?'行った':e.k==='next'?'次回サ活':'未決定'}</span></span></button>`).join('')}</div>`:'<p class="empty">この月の記録・予定はない。</p>'}`}
 }
@@ -756,37 +977,32 @@ document.addEventListener('click',e=>{
   area();return}
  if(d.vote){const[k,key,p]=d.vote.split('|'),cur=st.votes[p][k][key],nx=cur==null?2:cur===0?null:cur-1;if(nx==null)delete st.votes[p][k][key];else st.votes[p][k][key]=nx;save();plan();return}
  if(d.deldate){st.dates=st.dates.filter(x=>x!==d.deldate);save();plan();return}
- if(d.rvstar){const[i,k]=d.rvstar.split('|');revStar[i]=+k;t.parentElement.querySelectorAll('button').forEach((b,j)=>b.textContent=j<+k?'★':'☆');return}
- if(d.rvday!==undefined){const box=t.closest('[data-rvf]');if(!box)return;box.dataset.selday=d.rvday;box.querySelectorAll('[data-rvday]').forEach(b=>b.setAttribute('aria-pressed',b===t?'true':'false'));box.querySelector('.dtw').classList.toggle('on',d.rvday==='other');return}
- if(d.rvband!==undefined){const box=t.closest('[data-rvf]');if(!box)return;const on=box.dataset.selband!==d.rvband;box.dataset.selband=on?d.rvband:'';box.querySelectorAll('[data-rvband]').forEach(b=>b.setAttribute('aria-pressed',on&&b===t?'true':'false'));return}
- if(d.rvsend!==undefined){const i=+d.rvsend,l=st.log[i];if(!l)return;const box=t.closest('[data-rvf]');
-  const sel=box.querySelector('[data-rvname]').value;
-  const name=sel==='__other'?box.querySelector('[data-rvfree]').value.trim():sel;
-  const text=box.querySelector('[data-rvtext]').value.trim();
-  if(!name)return toast('名前を入力して');
-  if(!text)return toast('感想を書いて');
-  const dk=box.dataset.selday||'other',date=dk==='other'?box.querySelector('[data-rvdate]').value:dk;
-  if(!date)return toast('行った日を選んで');
-  if(date>ds(today()))return toast('未来の日は選べない');
-  const band=box.dataset.selband||'';
-  const star=revStar[i]||0;
-  let g=l;
-  if(date!==l.date){g=st.log.find(x=>x.id===l.id&&x.date===date);if(!g){g={id:l.id,date};st.log.push(g)}}
-  g.reviews=[...(g.reviews||[]),{name,star,text,at:Date.now(),date,band}];
-  if(name==='ユウキ'&&star)g.y=star;
-  if(name==='めしあぴ'&&star)g.m=star;
-  revStar[i]=0;save();const y=scrollY;all(true);scrollTo(0,y);toast('感想を送った');return}
- if(d.star){const[i,p,k]=d.star.split('|');st.log[i][p]=+k;save();plan();return}
- if(d.memo){const l=st.log[d.memo],m=prompt('一言',l.memo||'');if(m!==null){l.memo=m.trim();save();plan()}return}
- if(d.dellog){if(confirm('この記録を消す？')){st.log.splice(d.dellog,1);save();all()}return}
+ /* 書くシートの選択チップ（同じ組は1つだけ、もう一度押すと外れる。行った日は外れない） */
+ if(d.fk2){const box=t.closest('.fs'),k=d.fk2,on=k==='day'||box.dataset[k]!==d.fv2;box.dataset[k]=on?d.fv2:'';
+  box.querySelectorAll(`[data-fk2="${k}"]`).forEach(b=>b.setAttribute('aria-pressed',String(on&&b===t)));
+  if(k==='day')box.querySelector('.dtw').classList.toggle('on',d.fv2==='other');return}
+ if(d.st5){const box=t.closest('.fs'),k=box.dataset.star===d.st5?0:+d.st5;box.dataset.star=k;box.querySelectorAll('[data-st5]').forEach((b,j)=>b.classList.toggle('on',j<k));return}
+ if(d.pk){t.closest('.ch').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===t)));return}
+ if(d.rev!==undefined){const l=st.log[+d.rev];if(l)revOpen({id:l.id,date:l.date});return}
+ if(d.cmode){calMode=d.cmode;calSel=null;cal();return}
+ if(d.shtab){shTab=d.shtab;shDraw();return}
+ if(d.cadd){const ids=d.cadd.split(',');ids.forEach(id=>{if(!st.cand.includes(id))st.cand.push(id)});const mo=$('.more')?.open;save();plan();if(mo&&$('.more'))$('.more').open=true;toast(ids.length>1?'3軒を候補に入れた':'候補に入れた');return}
+ if('rclose' in d){recClose();return}
+ if(d.dellog){if(confirm('この記録を消す？')){st.log.splice(d.dellog,1);save();all(true)}return}
  if(d.me){st.me=d.me;save();setv();return}
  if(d.cm){calM=new Date(calM.getFullYear(),calM.getMonth()+ +d.cm,1);calSel=null;cal();return}
  if(d.day){calSel=calSel===d.day?null:d.day;cal();if(calSel&&innerWidth<960)$('#cdet').scrollIntoView({behavior:'smooth',block:'start'});return}
  const a=d.act;
  if(a==='adddate'){const v2=$('#nd').value;if(!v2)return toast('日付を選んで');if(!st.dates.includes(v2))st.dates.push(v2);save();plan()}
- if(a==='decide'){const dd=$('#pd').value,ss=$('#ps').value;if(!dd)return toast('先に候補日を足して');st.next={date:dd,id:ss,time:$('#pt').value.trim(),meet:$('#pm').value.trim()};st.nextAt=Date.now();save();all();toast('次回サ活が決まった')}
- if(a==='clearnext'){st.next=null;st.nextAt=Date.now();save();all()}
- if(a==='addlog'){const dd=$('#ld').value;if(!dd)return toast('日付を選んで');st.log.push({id:$('#ls').value,date:dd});save();all();toast('行った記録をつけた')}
+ if(a==='decide'){const dd=$('#pd').value,ss=$('#ps').value;if(!dd)return toast('先に候補日を足して');st.next={date:dd,id:ss,time:$('#pt').value.trim(),meet:$('#pm').value.trim()};st.nextAt=Date.now();save();all(true);shareOpen(true)}
+ if(a==='sendnext')shareOpen(false);
+ if(a==='copyline'){const x=lineText();navigator.clipboard.writeText(x).then(()=>{t.textContent='コピーした';toast('文をコピーした')},()=>prompt('この文をコピーして',x))}
+ if(a==='copylink'){copyUrl(saunaUrl(st.next.id))}
+ if(a==='clearnext'){st.next=null;st.nextAt=Date.now();save();all(true)}
+ if(a==='addlog2')revOpen({});
+ if(a==='revsave')revSave();
+ if(a==='pref')prefOpen();
+ if(a==='prefsave'){const P={};document.querySelectorAll('#pf [data-pk][aria-pressed=true]').forEach(b=>P[b.dataset.pk]=b.dataset.pv);st.pref[st.me]=P;save();recClose();plan();toast('好みを保存した')}
  if(a==='copy'){navigator.clipboard.writeText(code()).then(()=>toast('コピーした'),()=>{$('#imp').value=code();toast('欄に出したので手でコピー')})}
  if(a==='import')importCode($('#imp').value);
  if(a==='gnew'){if(grp())return;setGroup(newCode(),'グループを作った。コードを相手に送って')}
@@ -795,7 +1011,7 @@ document.addEventListener('click',e=>{
  if(a==='gcopy'){const g=grp();navigator.clipboard.writeText(g).then(()=>toast('コピーした'),()=>toast('コードを長押しでコピーして'))}
  if(a==='reset'&&confirm('この端末の記録・行きたい・候補日を消して初期状態に戻す？')){localStorage.removeItem(KEY);init0();all();toast('戻した')}
 });
-document.addEventListener('change',e=>{const sel=e.target.closest('[data-rvname]');if(!sel)return;const box=sel.closest('[data-rvf]');const free=box.querySelector('[data-rvfree]');free.classList.toggle('on',sel.value==='__other');if(sel.value==='__other')free.focus()});
+document.addEventListener('change',e=>{const sel=e.target.closest('[data-rvname]');if(!sel)return;const box=sel.closest('.fs');const free=box.querySelector('[data-rvfree]');free.classList.toggle('on',sel.value==='__other');if(sel.value==='__other')free.focus()});
 function mf(){const t=S.filter(s=>!done(s.id)),n={all:S.length,todo:t.length,oracle:t.filter(oracle).length,done:S.length-t.length};
  $('#mf').innerHTML=[['all','すべて'],['done','● 行った'],['oracle','◆ 2人とも行きたい'],['todo','○ まだ行ってない']].map(([k,l])=>`<button data-mf="${k}" aria-pressed="${mfilter===k}">${l} ${n[k]}</button>`).join('')}
 function nav(){const cur=(location.hash||'#news').slice(1);
@@ -812,7 +1028,7 @@ function roll(){ // 日付を過ぎた次回サ活は行った記録へ移す
  if(D.seedNext&&st.seedNext!==D.seedNext.id+D.seedNext.date){st.next={...D.seedNext};st.nextAt=Date.now();st.seedNext=D.seedNext.id+D.seedNext.date;save()}
  const N=st.next;if(N&&N.date&&N.id&&new Date(N.date+'T23:59')<today()){if(!st.log.some(l=>l.id===N.id&&l.date===N.date))st.log.push({id:N.id,date:N.date});st.next=null;st.nextAt=Date.now();save()}}
 function all(keep){if(!$('#mcr').onscroll)$('#mcr').onscroll=mscroll;roll();hero();news();mf();drawPins();area();favv();plan();cal();setv();if(!keep)nav()}
-function init0(){st={me:'y',want:{y:[],m:[]},votes:{y:{d:{},s:{}},m:{d:{},s:{}}},fav:{y:[],m:[]},dates:[],next:null,nextAt:0,log:D.seedLog.map(l=>({...l})),at:0}}
+function init0(){st={me:'y',want:{y:[],m:[]},votes:{y:{d:{},s:{}},m:{d:{},s:{}}},fav:{y:[],m:[]},pref:{y:null,m:null},cand:[],dates:[],next:null,nextAt:0,log:D.seedLog.map(l=>({...l})),at:0}}
 /* ---------- 施設リンク共有（?sauna=<id> で直接その施設カードへ） ---------- */
 const SHARE_ID=new URLSearchParams(location.search).get('sauna');
 if(SHARE_ID&&location.hash!=='#area')history.replaceState(null,'',location.pathname+location.search+'#area');
@@ -823,7 +1039,7 @@ async function shareSauna(id){const s=by(id);if(!s)return;const url=saunaUrl(id)
  if(navigator.share){try{await navigator.share({title:`${s.name}｜ゲッターザウナ`,url});return}catch(e){if(e&&e.name==='AbortError')return}}
  copyUrl(url)}
 function jumpCard(id,bh){const el=document.getElementById('c-'+id);if(el){el.scrollIntoView({behavior:bh||'smooth',block:'start'});el.style.outline='3px solid var(--ye)';setTimeout(()=>el.style.outline='',1600)}}
-fetch('data/saunas.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;S=j.saunas;st=load();if(!st)init0();if(!st.fav)st.fav={y:[],m:[]};all();show();
+fetch('data/saunas.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;S=j.saunas;st=load();if(!st)init0();if(!st.fav)st.fav={y:[],m:[]};if(!st.pref)st.pref={y:null,m:null};if(!st.cand)st.cand=[];all();show();
  const shJump=()=>{if(SHARE_ID&&by(SHARE_ID)&&location.hash==='#area'){fReset();area();setTimeout(()=>jumpCard(SHARE_ID,'auto'),60)}};
  shJump();
  syncNow().then(()=>{all(true);shJump()});});
@@ -841,42 +1057,10 @@ $('#sin').addEventListener('input',e=>sRun(e.target.value));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#flt').classList.contains('on'))fltClose()});
 $('#sin').addEventListener('keydown',e=>{if(e.key==='Escape')sClose();if(e.key==='Enter'){const f=$('#sres [data-sgo]');if(f)f.click()}});
 document.addEventListener('click',e=>{if(!e.target.closest('#srch,#sres'))$('#sres').classList.remove('on')});
-let recId=null;
-function recOpen(id){recId=id;revStar.rec=0;const s=by(id),T=today(),t=ds(T),dd=n=>ds(new Date(T.getFullYear(),T.getMonth(),T.getDate()-n));
- const days=[[t,'今日 '+md(t)],[dd(1),'昨日 '+md(dd(1))],[dd(2),'一昨日 '+md(dd(2))],['other','それ以前…']],me=WHO[st.me]||'ユウキ';
- $('#rec').innerHTML=`<div class="sheet" role="dialog" aria-label="行った記録"><div class="grab"></div>
- <h3>${esc(s.name)}</h3><p class="sub2">行った記録を残す。2人の端末に同期される。</p>
- <div class="rvf" data-rvf="rec" data-selday="${t}" data-selband="">
-  <div class="row who"><select class="inp nm" data-rvname="rec" aria-label="名前">${['ユウキ','めしあぴ'].map(n=>`<option value="${n}"${n===me?' selected':''}>${n}</option>`).join('')}<option value="__other">その他（自由入力）</option></select>
-  <input class="inp free" type="text" data-rvfree="rec" placeholder="名前を入力" maxlength="20">
-  <span class="star">${[1,2,3,4,5].map(k=>`<button type="button" data-rvstar="rec|${k}" aria-label="星${k}">☆</button>`).join('')}</span></div>
-  <p class="lb">行った日</p><div class="chips">${days.map(([k,lab])=>`<button type="button" data-rvday="${k}" aria-pressed="${k===t}">${lab}</button>`).join('')}</div>
-  <div class="dtw"><input class="inp dt" type="date" data-rvdate max="${t}" aria-label="行った日"></div>
-  <p class="lb">時間帯</p><div class="chips b5">${BANDS.map(b=>`<button type="button" data-rvband="${b}" aria-pressed="false">${b}</button>`).join('')}</div>
-  <div class="row tx" style="margin-top:12px"><input class="inp txt" type="text" id="rtext" placeholder="感想を書く" maxlength="200"><button class="send" data-rsave>送る</button></div></div>
- <div class="rowb"><button class="btn g" data-rclose>やめる</button></div></div>`;
- $('#rec').classList.add('on')}
-function recClose(){$('#rec').classList.remove('on');$('#rec').innerHTML=''}
 $('#rec').addEventListener('click',e=>{if(e.target.id==='rec')recClose()});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.sgo){sClose();fReset();go('area');area();setTimeout(()=>jumpCard(d.sgo),60);return}
- if(d.went){recOpen(d.went);return}
- if('rclose' in d){recClose();return}
- if('rsave' in d){const box=$('#rec [data-rvf]');if(!box)return;
-  const dk=box.dataset.selday||'other',date=dk==='other'?box.querySelector('[data-rvdate]').value:dk;
-  if(!date)return toast('行った日を選んで');
-  if(date>ds(today()))return toast('未来の日は選べない');
-  const band=box.dataset.selband||'',sel=box.querySelector('[data-rvname]').value;
-  const name=sel==='__other'?box.querySelector('[data-rvfree]').value.trim():sel;
-  const text=$('#rtext').value.trim(),star=revStar.rec||0;
-  if(text&&!name)return toast('名前を入力して');
-  let l=st.log.find(x=>x.id===recId&&x.date===date);
-  if(!l){l={id:recId,date};st.log.push(l)}
-  if(name==='ユウキ'&&star)l.y=star;if(name==='めしあぴ'&&star)l.m=star;
-  if(text)l.reviews=[...(l.reviews||[]),{name,star,text,at:Date.now(),date,band}];
-  revStar.rec=0;
-  ['y','m'].forEach(p=>st.want[p]=st.want[p].filter(x=>x!==recId));
-  save();recClose();all(true);if($('#msh').dataset.id)sheet($('#msh').dataset.id);toast('行った記録をつけた');return}
+ if(d.went){revOpen({id:d.went});return}
 });
 /* ---------- header: bgm / reload ---------- */
 {const a=$('#bgm'),b=$('#bgmb');a.volume=.5;
@@ -894,6 +1078,6 @@ addEventListener('hashchange',()=>{const k=(location.hash||'#news').slice(1);if(
  sec(prev).classList.add('leave');void b.offsetWidth;sec(k).classList.add('enter');b.classList.add('sw');
  window.onSlide&&onSlide(sec(k),d);prev=k;clearTimeout(tm);tm=setTimeout(clear,800)});})();
 </script><script>/* 中身の部品に順番(--i)を振る＋下メニューの下線を押したタブへ滑らせる */
-window.onSlide=s=>{[...s.querySelectorAll(':scope>h2,:scope>.lead,:scope>.chipsel,.feed>*,#areas>*,#favv>*,.plan>*>*,.split>div>*,.split>.side,#setv>*')].filter(e=>e.offsetParent).slice(0,9).forEach((e,i)=>{e.dataset.st='';e.style.setProperty('--i',i)});ind()};
+window.onSlide=s=>{[...s.querySelectorAll(':scope>h2,:scope>.ahd,:scope>.lead,:scope>.seg,:scope>.chipsel,#calw>*,.feed>*,#areas>*,#favv>*,.plan>*>*,.split>div>*,.split>.side,#setv>*')].filter(e=>e.offsetParent).slice(0,9).forEach((e,i)=>{e.dataset.st='';e.style.setProperty('--i',i)});ind()};
 const ind=()=>{const c=document.querySelector('#bn [aria-current]'),x=document.getElementById('ind');if(!x)return;if(!c){x.style.opacity=0;return}const r=c.getBoundingClientRect();x.style.opacity=1;x.style.left=(r.left+r.width/2-14)+'px'};
 document.body.insertAdjacentHTML('beforeend','<i id="ind"></i>');setTimeout(()=>{document.getElementById('ind').style.transition='none';ind();requestAnimationFrame(()=>document.getElementById('ind').style.transition='')},900);addEventListener('resize',ind);</script></body></html>
