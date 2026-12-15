@@ -30,9 +30,9 @@ html{background:var(--bl)}
 .pcnav{display:none}
 .nx{margin-top:10px}
 .nx .strip{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 6px 6px 16px}
-.nx .k{font-size:11px;font-weight:900;letter-spacing:.15em;opacity:.9;flex:none}
+.nx .k{font-size:12px;font-weight:900;letter-spacing:.15em;opacity:.9;flex:none}
 .nx .tx{font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
-.nx .tx small{font-weight:700;opacity:.9}
+.nx .tx small{font-weight:700;opacity:.9;font-size:12px}
 .nx .go{flex:none;margin-left:auto;background:#fff;color:var(--bl);border-radius:999px;padding:7px 14px;font-weight:900;font-size:13px;white-space:nowrap}
 /* layout */
 main{flex:1 0 auto;background:var(--cr);padding:8px 16px calc(var(--nav) + 40px + env(safe-area-inset-bottom))}
@@ -276,6 +276,53 @@ textarea.inp{width:100%;height:90px;font:500 13px/1.4 ui-monospace,monospace}
 .v4 .hr{background:#fff;border-radius:12px;padding:10px 12px;margin-top:8px}.v4 .hr .m{font:800 22px var(--O);color:var(--nv)}.v4 .hr>p:not(.k):not(.sub):not(.m){font-size:13px;font-weight:700;margin-top:4px}
 .v4 .sr{display:grid;grid-template-columns:3.2em 1fr;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:6px}
 .v4 .sr b{font:800 32px/1 var(--O);color:var(--nv)}.v4 .sr.cw b{color:var(--bl)}.v4 .sr span{font-size:14px;font-weight:900}.v4 .sr em{display:block;font-style:normal;font-size:12px;font-weight:500;color:var(--vi)}
+.np-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.np-days button{background:#fff;border-radius:14px;padding:6px 0 5px;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.1}
+.np-days small{font-size:12px;font-weight:800;color:var(--vi)}.np-days .we small{color:#c0392b}
+.np-days b{font:800 18px/1.1 var(--O)}
+.np-days i{width:6px;height:6px;border-radius:50%;display:block}.np-days i.nxd{background:var(--ye)}.np-days i.cd{background:var(--bl)}
+.np-days button[aria-pressed=true]{background:var(--nv);color:#fff}.np-days button[aria-pressed=true] small{color:#cfd6ee}
+.np-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.np-chips.sc{margin-top:6px}
+.np-chips button{min-height:36px;border-radius:999px;padding:0 14px;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(0,15,46,.14);font-weight:900;font-size:13px;line-height:1}
+.np-chips button[aria-pressed=true]{background:var(--nv);color:#fff;box-shadow:none}
+.np-day{font-size:13px;font-weight:900;color:var(--vi);margin:14px 2px 2px}
+.np-row{display:grid;grid-template-columns:54px minmax(0,1fr) 40px;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:10px 10px 10px 12px;margin-top:8px}
+.np-row .t{font:800 19px/1 var(--O)}
+.np-row .tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+.np-row .tx b{font-size:14px;font-weight:900;line-height:1.35;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.np-row .tx>span{font-size:12px;font-weight:700;color:var(--vi)}
+.np-row .who{display:flex;align-items:center;gap:4px;margin-top:2px}.np-row .who .av{width:22px;height:22px;font-size:12px}.np-row .who em{font-style:normal;font-size:12px;font-weight:900;color:var(--bl)}
+.np-row.past{opacity:.45}
+.np-row.catch{box-shadow:inset 0 0 0 3px var(--ye)}
+.chip.y{background:var(--ye);color:var(--nv)}
+.aim{width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--bl);display:grid;place-items:center}
+.aim[aria-pressed=true]{background:var(--bl)}
+.aim[aria-pressed=true]::after{content:"";width:14px;height:8px;border:solid #fff;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+.aim:disabled{box-shadow:inset 0 0 0 2px rgba(0,15,46,.15);cursor:default}
+.np-h{font-size:13px;font-weight:900;color:var(--vi);margin:16px 2px 4px}
+.np-misc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;font-size:13px;padding:7px 2px;border-bottom:1px solid rgba(0,15,46,.08)}
+.np-misc b{font-weight:900;white-space:nowrap}.np-misc span{color:var(--vi);font-weight:700}.np-misc a{font-weight:900;font-size:13px}
+.np-misc.off span{color:#c0392b}
+.fstat{display:grid;grid-template-columns:repeat(3,1fr);background:var(--ow);border-radius:18px;padding:12px 4px;text-align:center}
+.fstat div+div{border-left:1px solid rgba(0,15,46,.1)}
+.fstat b{display:block;font:800 26px/1.1 var(--O)}.fstat span{font-size:12px;font-weight:900;color:var(--vi)}
+.kgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kc{min-height:190px;border-radius:14px;padding:10px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;min-width:0;box-shadow:0 3px 0 rgba(0,15,46,.12)}
+.kc .kn{font-weight:900;font-size:15px;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.kc small{font-size:12px;font-weight:700;line-height:1.35;opacity:.85;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kc .ft{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%}
+.kc .avs{display:flex}.kc .avs .av{width:26px;height:26px;font-size:12px;box-shadow:0 0 0 2px #fff}.kc .avs .av+.av{margin-left:-4px}
+.kc .chip{font-size:12px;padding:3px 8px}
+.kc.add{background:transparent;box-shadow:inset 0 0 0 2px rgba(0,15,46,.25);color:var(--nv);justify-content:center;align-items:center;text-align:center;font-weight:900;font-size:13px;line-height:1.4}
+.kc.add span{font:800 30px/1 var(--O);color:var(--bl)}
+.kcov{border-radius:18px;padding:20px 18px;margin-top:8px}.kcov b{display:block;font-size:22px;font-weight:900;line-height:1.3;overflow-wrap:anywhere}.kcov span{display:block;font-size:14px;font-weight:700;opacity:.88;margin-top:4px}
+.kwho{display:flex;gap:18px;margin-top:4px;font-size:14px;font-weight:900}.kwho>span{display:flex;gap:6px;align-items:center}.kwho em{font-style:normal;color:var(--vi);font-weight:700}
+.btn:disabled{opacity:.55}
+.np-more{margin-top:14px}.np-more summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;background:#fff;font-weight:900;font-size:14px;box-shadow:inset 0 0 0 1.5px rgba(0,15,46,.14)}.np-more summary::-webkit-details-marker{display:none}.np-more[open] summary{margin-bottom:6px}
+.kb{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid rgba(0,15,46,.08)}
+.kb span{flex:1;min-width:0;font-weight:900;font-size:14px;line-height:1.35}.kb small{display:block;font-size:12px;color:var(--vi);font-weight:700}
+.kb button{flex:none;background:var(--cr);border-radius:999px;padding:0 14px;min-height:36px;font-weight:900;font-size:13px}
+@media(min-width:960px){.kgrid{grid-template-columns:repeat(5,minmax(0,1fr))}#favv .fstat,#favv>.seg{max-width:520px}}
 </style><style>/* 動かす対象: 通常は section、マップだけは画面に貼り付いた .mstage（sectionを動かすと fixed が外れるため） */
 @media(max-width:959px){
 main{position:relative;overflow-x:clip}
@@ -497,7 +544,7 @@ table.vt th .av{width:26px;height:26px;font-size:12px}
 </div></header>
 <main>
  <section data-tab="news"><h2>新着サウナ情報</h2><p class="lead">リニューアル・新規開店・閉店・移転・大規模改装情報のみ。</p><div class="feed" id="feed"></div></section>
- <section data-tab="fav"><h2>お気に入り</h2><p class="lead">ハートを付けた施設。</p><div id="favv"></div></section>
+ <section data-tab="fav"><h2>お気に入り</h2><p class="lead">ハートを付けた施設と、店舗一覧の外の「行ってみたい」。</p><div id="favv"></div></section>
  <section data-tab="map"><h2 class="vh">サウナマップ</h2><div class="mstage" id="mstage"><div id="map"></div><div class="chipsel" id="mf"></div><div class="mcr" id="mcr"></div><div class="msh" id="msh"><div class="in" id="mshi"></div></div></div></section>
  <section data-tab="plan"><h2>日程調整</h2><p class="lead">候補日とサウナに2人で○△×を付けて、次回サ活を決める。</p><div class="plan"><div id="plan1"></div><div id="plan2"></div></div></section>
  <section data-tab="cal"><h2>サ活日記</h2><p class="lead">行ったサ活と2人の感想。カレンダーでも見られる。</p><div class="seg" id="seg"></div><div id="calw"></div></section>
@@ -583,6 +630,7 @@ function mergeRemote(x){
  (x.log||[]).forEach(l=>{const a=m.get(k(l));if(!a)m.set(k(l),l);else{a[o]=l[o]??a[o];if(!a.memo&&l.memo)a.memo=l.memo;if(!a.band&&l.band)a.band=l.band;mergeRev(a,l)}});
  st.log=[...m.values()];
  if((x.nextAt||0)>(st.nextAt||0)&&x.next!==undefined){st.next=x.next;st.nextAt=x.nextAt||0}
+ mergeKini(x,o);
 }
 /* 招待コード: st には入れない（共有コードのコピーで漏らさないため） */
 const GKEY='gottersauna.group';
@@ -706,7 +754,7 @@ function prefOpen(){const me=st.me,o=OTHER[me],P={heat:'any',water:'any',out:'an
 function priceLine(s,date){const r=(s.price_rows||[])[0];if(!r)return'';const we=[0,6].includes(new Date(date+'T00:00:00').getDay());
  const y=r.p||(we?r.we:r.wd)||r.wd||r.we;return`${r.k} ${r.p?'':we?'土日祝 ':'平日 '}${y}${s.price_note&&s.price_note.length<=16?'（'+s.price_note+'）':''}`}
 function lineText(){const N=st.next,s=by(N.id);
- return['次のサ活決定🔥',`${mdw(N.date)}${N.time?' '+N.time+'〜':''}`,s?s.name:'サウナ未定',N.meet?'集合 '+N.meet:'',s?priceLine(s,N.date):'',
+ return['次のサ活決定🔥',`${mdw(N.date)}${N.time?' '+N.time+'〜':''}`,s?s.name:'サウナ未定',N.meet?'集合 '+N.meet:'',aimLine(),s?priceLine(s,N.date):'',
   s?[s.sauna_max!=null?'サウナ'+s.sauna_max+'℃':'',s.water_min!=null?'水風呂'+s.water_min+'℃':''].filter(Boolean).join('・'):'',s?.addr||'',s?'地図 https://maps.google.com/?q='+encodeURIComponent(s.addr||s.name):'','※料金・時間は行く前に公式で再確認'].filter(Boolean).join('\n')}
 function nextTime(){const m=(st.next.time||'').match(/(\d{1,2})\s*[:：時]\s*(\d{2})?/);return m&&+m[1]<24?+m[1]*60+ +(m[2]||0):null}
 function icsUrl(){const N=st.next,s=by(N.id),d=N.date.replace(/-/g,''),t0=nextTime();
@@ -719,6 +767,114 @@ function icsUrl(){const N=st.next,s=by(N.id),d=N.date.replace(/-/g,''),t0=nextTi
   'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${E('明日はサ活 '+(s?s.name:''))}`,`TRIGGER:-PT${(t0||0)+180}M`,'END:VALARM','END:VEVENT','END:VCALENDAR'].filter(Boolean);
  const fold=x=>{const o=[];let cur='',n=0;for(const ch of x){const k=new TextEncoder().encode(ch).length;if(n+k>73){o.push(cur);cur=' ';n=1}cur+=ch;n+=k}o.push(cur);return o.join('\r\n')};
  return'data:text/calendar;charset=utf-8,'+encodeURIComponent(L.map(fold).join('\r\n'))}
+/* ---------- 追加5案 案2 アウフグース時間割（Peloton の予定画面の型：日付の帯・種類チップ・時刻の列・丸で狙う回・過ぎた回は薄く） ---------- */
+/* 祝日（土日祝料金・定休の祝日営業の判定用）。2026-12〜2027-12 */
+const HOL=new Set(['2027-01-01','2027-01-11','2027-02-11','2027-02-23','2027-03-22','2027-04-29','2027-05-03','2027-05-04','2027-05-05','2027-07-19','2027-08-11','2027-09-20','2027-09-23','2027-10-11','2027-11-03','2027-11-23']);
+const isWE=d=>{const w=new Date(d+'T00:00:00').getDay();return w===0||w===6||HOL.has(d)};
+/* 定休の判定。'maybe' は「休みだが営業する日もある」 */
+function isOff(s,d){const o=s.neppa?.off;if(!o)return false;const t=new Date(d+'T00:00:00'),w=t.getDay();
+ if(o.range&&d>=o.range[0]&&d<=o.range[1])return o.label||'休館';
+ if(o.hol_open&&HOL.has(d))return false;
+ if(o.dow&&o.dow.includes(w))return o.maybe?'maybe':'定休日';
+ if(o.nth&&o.nth.some(([n,dw])=>dw===w&&Math.ceil(t.getDate()/7)===n))return'定休日';
+ return false}
+const KN={auf:'アウフグース',auto:'オートロウリュ'};
+let npD=null,npK='all',npS=null,npDu=0,npSu=0;
+const hmS=x=>{const[a,b]=x.split(':');return +a*60+ +b};
+const aimKey=(d,id,t)=>`${d}|${id}|${t}`;
+const aimed=(p,k)=>(st.aim?.[p]||[]).includes(k);
+function npScope(){const N=st.next,nx=N&&N.id&&N.date&&new Date(N.date+'T23:59')>=today();
+ const cand=S.filter(x=>!done(x.id)&&(st.cand.includes(x.id)||['y','m'].some(p=>st.votes[p].s[x.id]!=null||st.want[p].includes(x.id)||(st.fav[p]||[]).includes(x.id))));
+ if(!npSu||(npS==='next'&&!nx))npS=nx?'next':cand.length?'cand':'all';
+ return{nx,cand,list:npS==='next'&&nx?[by(N.id)].filter(Boolean):npS==='cand'?cand:S}}
+function neppa(){const N=st.next,T=ds(today()),now=new Date(),nowM=now.getHours()*60+now.getMinutes();
+ const sc=npScope();
+ if(!npDu||!npD)npD=sc.nx?N.date:(st.dates.filter(d=>d>=T).sort()[0]||T);
+ if(npD<T)npD=T;
+ /* 日付の帯：今日から7日。選んだ日がその先なら選んだ日を真ん中に */
+ const base=new Date(T+'T00:00:00'),sel=new Date(npD+'T00:00:00'),off=Math.round((sel-base)/864e5);
+ const st0=off<=6?0:off-3,days=[...Array(7)].map((_,i)=>ds(new Date(base.getFullYear(),base.getMonth(),base.getDate()+st0+i)));
+ const strip=`<div class="np-days" role="group" aria-label="日付">${days.map(d=>{const t=new Date(d+'T00:00:00'),we=isWE(d);
+  return`<button type="button" data-npd="${d}" aria-pressed="${d===npD}" class="${we?'we':''}"><small>${d===T?'今日':'日月火水木金土'[t.getDay()]}</small><b>${t.getDate()}</b>${sc.nx&&N.date===d?'<i class="nxd" aria-label="次回サ活"></i>':st.dates.includes(d)?'<i class="cd" aria-label="候補日"></i>':'<i></i>'}</button>`}).join('')}</div>`;
+ const chip=(a,v,l,c)=>`<button type="button" data-np${a}="${v}" aria-pressed="${c===v}">${l}</button>`;
+ const chips=`<div class="np-chips">${chip('k','all','全部',npK)}${chip('k','auf','アウフグース',npK)}${chip('k','auto','オートロウリュ',npK)}</div>
+ <div class="np-chips sc">${sc.nx?chip('s','next','次回の施設',npS):''}${chip('s','cand',`候補の施設${sc.cand.length?' '+sc.cand.length:''}`,npS)}${chip('s','all','全'+S.length+'施設',npS)}</div>`;
+ const rows=[],misc=[],shut=[];
+ sc.list.forEach(s=>{const o=isOff(s,npD);if(o&&o!=='maybe'){shut.push([s,o]);return}
+  (s.neppa?.r||[]).filter(r=>npK==='all'||r.k===npK).forEach(r=>{const ts=r.all||(isWE(npD)?r.we:r.wd);
+   if(ts&&ts.length)ts.forEach(t=>rows.push({t,m:hmS(t),s,r,maybe:o==='maybe'}));else misc.push({s,r,maybe:o==='maybe'})})});
+ rows.sort((a,b)=>a.m-b.m||a.s.name.localeCompare(b.s.name));
+ const entry=sc.nx&&N.date===npD?nextTime():null;
+ let catchI=-1,nextI=-1;
+ if(entry!=null)catchI=rows.findIndex(x=>x.s.id===N.id&&x.m>=entry);
+ if(npD===T)nextI=rows.findIndex(x=>x.m>=nowM);
+ const list=rows.length?rows.map((x,i)=>{const k=aimKey(npD,x.s.id,x.t),past=npD===T&&x.m<nowM,mine=aimed(st.me,k),oth=aimed(OTHER[st.me],k);
+  const lab=i===catchI?`<span class="chip y">入館${esc(N.time)}なら間に合う</span>`:i===nextI&&catchI<0?'<span class="chip y">次の回</span>':'';
+  return`<div class="np-row ${past?'past':''} ${i===catchI||(i===nextI&&catchI<0)?'catch':''}"><span class="t">${esc(x.t)}</span><div class="tx"><b>${esc(x.r.n)}${lab}</b><span>${esc(x.s.name)}${x.r.fee?' · '+esc(x.r.fee):''}${x.maybe?' · この日は休みのことがある':''}</span>${oth||mine?`<span class="who">${mine?AV(st.me):''}${oth?AV(OTHER[st.me]):''}<em>${mine&&oth?'2人で狙う':'狙う'}</em></span>`:''}</div><button type="button" class="aim" data-aim="${esc(k)}" aria-pressed="${mine}" aria-label="${esc(x.t)}の${esc(x.r.n)}を狙う回にする" ${past?'disabled':''}></button></div>`}).join('')
+  :`<p class="empty">${sc.list.length?'この日に時刻が決まっている回はない。':'候補の施設がまだない。「全'+S.length+'施設」で見られる。'}</p>`;
+ const ms=[...new Set(misc.map(x=>x.s))].map(s=>({s,t:misc.filter(x=>x.s===s).map(x=>`${x.r.n}：${x.r.every||x.r.tbd}${x.r.fee?'（'+x.r.fee+'）':''}${x.maybe?'・この日は休みのことがある':''}`)}));
+ const mrow=x=>`<div class="np-misc"><b>${esc(x.s.short||x.s.name)}</b><span>${x.t.map(esc).join('<br>')}</span>${x.s.src?.loyly?`<a href="${esc(x.s.src.loyly)}" target="_blank" rel="noopener">公式</a>`:''}</div>`;
+ const miscH=!ms.length?'':ms.length<=3?`<p class="np-h">時刻が決まっていない</p>${ms.map(mrow).join('')}`:`<details class="np-more"><summary>時刻が決まっていない施設（${ms.length}）</summary>${ms.map(mrow).join('')}</details>`;
+ const shutH=shut.length?`<p class="np-h">この日は休み</p>${shut.map(([s,o])=>`<div class="np-misc off"><b>${esc(s.short||s.name)}</b><span>${esc(o)}</span></div>`).join('')}`:'';
+ return`<h3 class="sub">熱波の時間割</h3><div class="box np">${strip}${chips}<p class="np-day">${fmtD(npD)}${isWE(npD)?'・土日祝の時刻':'・平日の時刻'}</p>${list}${miscH}${shutH}
+ <p class="note">丸を押すと「狙う回」になり2人に同期。決まったら送るLINE文にも入る。時刻は施設データ（公式で確認した値）。イベントや休止で変わるので、行く前に公式で確認。</p></div>`}
+function aimLine(){const N=st.next;if(!N||!N.id)return'';const pre=`${N.date}|${N.id}|`;
+ const A=p=>(st.aim?.[p]||[]).filter(k=>k.startsWith(pre)).map(k=>k.slice(pre.length)),both=A('y').filter(t=>A('m').includes(t));
+ /* 2人とも狙う回があればそれだけ、なければどちらかが狙う回 */
+ const ts=[...new Set(both.length?both:[...A('y'),...A('m')])].sort((a,b)=>hmS(a)-hmS(b));
+ if(!ts.length)return'';const s=by(N.id),r=(s?.neppa?.r||[]).find(r=>r.k==='auf'&&(r.all||r.wd||r.we))||{n:'熱波'};
+ return ts.join('・')+'の'+r.n+'狙い'}
+/* ---------- 追加5案 案4 気になる施設リスト（Letterboxd のウォッチリストの型：件数を上に、表紙の格子、足すのは最後の空きマス） ---------- */
+let favMode='heart',kBoth=false;
+const KCOL=[['#0067e5','#fff'],['#000f2e','#fed200'],['#e0548a','#fff'],['#2f7d5b','#fff'],['#fed200','#000f2e'],['#7a4cc2','#fff'],['#c2410c','#fff']];
+const kcol=k=>{let h=0;for(const c of k.name+k.id)h=(h*31+c.charCodeAt(0))>>>0;return KCOL[h%KCOL.length]};
+const kList=()=>(st.kini||[]).filter(k=>!S.some(s=>norm(s.name)===norm(k.name)));
+const kBothOn=k=>!!(k.w?.y&&k.w?.m);
+const okUrl=u=>/^https?:\/\/[^\s]+$/i.test(u||'');
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return''}};
+function kiniHtml(){const L=kList(),V=kBoth?L.filter(kBothOn):L;
+ return`<div class="np-chips" style="margin:0 0 12px"><button type="button" data-kboth="1" aria-pressed="${kBoth}">2人とも気になる施設だけ${L.filter(kBothOn).length?' '+L.filter(kBothOn).length:''}</button></div>
+ <div class="kgrid">${V.map(k=>{const[bg,fg]=kcol(k);return`<button type="button" class="kc" data-kopen="${esc(k.id)}" style="background:${bg};color:${fg}"><span class="kn">${esc(k.name)}</span>${k.memo?`<small>${esc(k.memo)}</small>`:''}<span class="ft">${k.up?'<span class="chip n">行く・確認待ち</span>':''}<span class="avs">${['y','m'].filter(p=>k.w?.[p]).map(p=>AV(p)).join('')}</span></span></button>`}).join('')}
+ ${kBoth?'':`<button type="button" class="kc add" data-kadd="1"><span>＋</span>気になる施設を足す</button>`}</div>
+ ${!L.length?'<p class="note">SNSやサウナイキタイで見た「行ってみたい」を名前とリンクだけで残せる。足した人のアイコンが付き、相手も気になったら並ぶ。</p>':kBoth&&!V.length?'<p class="empty">2人とも気になる施設はまだない。</p>':''}`}
+function kAddOpen(){sheetOpen(`<h3>気になる施設を足す</h3><p class="sub2">名前だけで足せる。リンクは公式サイトかサウナイキタイ。写真は付けない（色と名前の表紙）。</p>
+ <div class="fs" id="kf"><p class="lb">施設の名前</p><input class="inp" id="kn" maxlength="40" placeholder="例 サウナ東京" autocomplete="off">
+ <p class="lb">リンク（なくてもいい）</p><input class="inp" id="ku" type="url" inputmode="url" placeholder="https://" autocomplete="off" autocapitalize="off">
+ <p class="lb">ひとこと（なくてもいい）</p><input class="inp" id="km" maxlength="30" placeholder="例 赤坂・水風呂が深いらしい" autocomplete="off">
+ <button type="button" class="btn y go" data-act="ksave">気になるに入れる</button></div><div class="rowb"><button type="button" class="btn g" data-rclose>やめる</button></div>`);setTimeout(()=>$('#kn')?.focus(),60)}
+function kOpen(id){const k=(st.kini||[]).find(x=>x.id===id);if(!k)return;const me=st.me,o=OTHER[me],[bg,fg]=kcol(k);
+ sheetOpen(`<div class="kcov" style="background:${bg};color:${fg}"><b>${esc(k.name)}</b>${k.memo?`<span>${esc(k.memo)}</span>`:''}</div>
+ <p class="sub2" style="margin-top:12px">${esc(WHO[k.by]||'')}が足した${k.at?' · '+md(ds(new Date(k.at))):''}</p>
+ <div class="kwho">${['y','m'].map(p=>`<span>${AV(p)}${k.w?.[p]?'気になる':'<em>まだ</em>'}</span>`).join('')}</div>
+ ${okUrl(k.url)?`<p style="margin-top:12px"><a class="btn w" href="${esc(k.url)}" target="_blank" rel="noopener">${esc(host(k.url))} を開く</a></p>`:''}
+ <div class="row2" style="grid-template-columns:1fr 1fr"><button type="button" class="btn ${k.w?.[me]?'w':''}" data-kw="${esc(k.id)}">${k.w?.[me]?'気になるを外す':'自分も気になる'}</button><button type="button" class="btn y" data-kup="${esc(k.id)}" ${k.up?'disabled':''}>${k.up?'確認待ち':'行くと決めた'}</button></div>
+ <p class="note">「行くと決めた」を押すと、料金・温度・写真を公式で確認して正式な施設に入れる作業の印が付く（入ったら店舗一覧に並び、ここから消える）。${WHO[o]}の「気になる」は${WHO[o]}の端末で押す。</p>
+ <div class="rowb"><button type="button" class="btn g" data-rclose>閉じる</button><button type="button" class="del" data-kdel="${esc(k.id)}">消す</button></div>`)}
+function mergeKini(x,o){const del=new Set([...(st.kiniDel||[]),...(x.kiniDel||[])]);st.kiniDel=[...del];
+ const m=new Map((st.kini||[]).map(k=>[k.id,k]));
+ (x.kini||[]).forEach(k=>{const a=m.get(k.id);if(!a)m.set(k.id,k);else{a.w={...(a.w||{}),[o]:!!k.w?.[o]};a.up=Math.max(a.up||0,k.up||0)}});
+ st.kini=[...m.values()].filter(k=>!del.has(k.id));
+ if(x.aim&&x.aim[o])st.aim[o]=x.aim[o]}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.npd){npD=d.npd;npDu=1;plan();return}
+ if(d.npk){npK=d.npk;plan();return}
+ if(d.nps){npS=d.nps;npSu=1;plan();return}
+ if(d.aim){const a=st.aim[st.me],i=a.indexOf(d.aim);i<0?a.push(d.aim):a.splice(i,1);
+  const T=ds(today());st.aim[st.me]=a.filter(k=>k.slice(0,10)>=T);save();plan();toast(i<0?'狙う回にした':'狙う回から外した');return}
+ if(d.fm){favMode=d.fm;favv();return}
+ if(d.kboth){kBoth=!kBoth;favv();return}
+ if(d.kadd){kAddOpen();return}
+ if(d.kopen){kOpen(d.kopen);return}
+ if(d.kw){const k=st.kini.find(x=>x.id===d.kw);if(!k)return;k.w={...(k.w||{}),[st.me]:!k.w?.[st.me]};save();favv();plan();kOpen(k.id);toast(k.w[st.me]?(kBothOn(k)?'2人とも気になる施設になった':'気になるにした'):'気になるを外した');return}
+ if(d.kup){const k=st.kini.find(x=>x.id===d.kup);if(!k)return;k.up=Date.now();save();favv();kOpen(k.id);toast('正式な施設にする印を付けた');return}
+ if(d.kdel){if(!confirm('この気になる施設を消す？相手の端末からも消える。'))return;st.kini=st.kini.filter(x=>x.id!==d.kdel);st.kiniDel=[...new Set([...(st.kiniDel||[]),d.kdel])];save();recClose();favv();plan();toast('消した');return}
+ if(d.act==='ksave'){const n=$('#kn').value.trim(),u=$('#ku').value.trim(),m=$('#km').value.trim();
+  if(!n)return toast('名前を入れて');if(u&&!okUrl(u))return toast('リンクは https:// から');
+  if(S.some(s=>norm(s.name)===norm(n)))return toast('もう店舗一覧にある施設');
+  if(st.kini.some(k=>norm(k.name)===norm(n)))return toast('もう気になるに入ってる');
+  st.kini.push({id:'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:n,url:u,memo:m,by:st.me,at:Date.now(),w:{y:st.me==='y',m:st.me==='m'},up:0});
+  save();recClose();favMode='kini';favv();plan();toast('気になるに入れた');return}
+});
 let shTab='line';
 function shPane(){const N=st.next,s=by(N.id),txt=lineText();
  if(shTab==='cal')return`<div class="box" style="margin-top:12px"><b>iPhoneのカレンダーに入れる</b><p class="note">${nextTime()==null?'時刻が未定なので終日の予定で入る。':'3時間の予定で入る。'}前日21:00に通知。</p><p style="margin-top:10px"><a class="btn" href="${icsUrl()}" download="sakatsu-${esc(N.date)}.ics">カレンダーに入れる</a></p></div>`;
@@ -739,7 +895,7 @@ function hero(){
   // ダメ出し3: 決まったら予定の表示だけ（ボタンは未定の時だけ）
   $('#nx').innerHTML=`<div class="strip dec"><span class="k">次の予定</span><span class="tx">${md(N.date)}${N.time?' '+esc(N.time):''} ${esc(s?(s.short||s.name):'サウナ未定')} <small>${N.with?esc(N.with)+'と・':''}${s?esc(s.area):''}${N.meet?'・集合 '+esc(N.meet):''}</small></span></div>`;
  }else{
-  $('#nx').innerHTML=`<div class="strip"><span class="k">次の予定</span><span class="tx">未定 <small>2人で候補を出し合う</small></span><button class="go" data-go="plan">日程調整を開く</button></div>`;
+  $('#nx').innerHTML=`<div class="strip"><span class="k">次の予定</span><span class="tx">未定</span><button class="go" data-go="plan">日程調整を開く</button></div>`;
  }
 }
 /* ---------- card ---------- */
@@ -870,8 +1026,10 @@ function area(){
  fab();if($('#flt').classList.contains('on'))fltRender();
 }
 /* ---------- お気に入り（端末の持ち主ごとに保存・同期） ---------- */
-function favv(){const L2=S.filter(s=>isFav(s.id));
- $('#favv').innerHTML=L2.length?`<div class="cards g2">${L2.map(s=>card(s).replace(/ id="c-[^"]+"/,'')).join('')}</div>`:'<p class="empty">まだお気に入りはない。施設カードの写真右上のハートを押すと、ここに並ぶ。</p>'}
+function favv(){const L2=S.filter(s=>isFav(s.id)),nd=S.filter(s=>done(s.id)).length,K=kList();
+ const top=`<div class="fstat"><div><b>${nd}</b><span>行った</span></div><div><b>${S.length-nd}</b><span>まだ</span></div><div><b>${K.length}</b><span>気になる</span></div></div>
+ <div class="seg" style="margin-top:12px">${[['heart','お気に入り '+L2.length],['kini','気になる '+K.length]].map(([k,l])=>`<button type="button" data-fm="${k}" aria-pressed="${favMode===k}">${l}</button>`).join('')}</div>`;
+ $('#favv').innerHTML=top+(favMode==='kini'?kiniHtml():L2.length?`<div class="cards g2">${L2.map(s=>card(s).replace(/ id="c-[^"]+"/,'')).join('')}</div>`:'<p class="empty">まだお気に入りはない。施設カードの写真右上のハートを押すと、ここに並ぶ。</p>')}
 function nearHtml(s){const n=s.near||[];if(!n.length)return'<p class="sub nt">飲食店は未登録。</p>';
  return`<div class="near"><ul>${n.map(x=>x.img?`<li class="ph"><div class="th"><img src="${esc(x.img)}" alt="${esc(x.name)}" width="84" height="84" loading="lazy" decoding="async">${x.img_credit?`<small>写真: ${x.img_src?`<a href="${esc(x.img_src)}" target="_blank" rel="noopener">${esc(x.img_credit)}</a>`:esc(x.img_credit)}</small>`:''}</div><div class="tx">${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:`<b>${esc(x.name)}</b>`}<span>${esc([x.genre,x.walk].filter(Boolean).join('・'))}</span>${x.note?`<span class="nt2">${esc(x.note)}</span>`:''}</div></li>`:`<li>${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:`<b>${esc(x.name)}</b>`}<span>${esc([x.genre,x.walk].filter(Boolean).join('・'))}</span>${x.note?`<span>${esc(x.note)}</span>`:''}</li>`).join('')}</ul></div>`}
 /* ---------- plan ---------- */
@@ -894,10 +1052,10 @@ function plan(){
  <h3 class="sub">決める</h3><div class="box"><div class="row"><select class="inp" id="pd">${dates.map(d=>`<option value="${d}" ${d===bestD?'selected':''}>${fmtD(d)}</option>`).join('')||'<option value="">候補日なし</option>'}</select>
  <select class="inp" id="ps">${[...cands,...rest].map(x=>`<option value="${x.id}" ${bestS&&x.id===bestS.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
  <div class="row" style="margin-top:8px"><input class="inp" id="pt" placeholder="時刻 例 13:00" style="width:9em"><input class="inp" id="pm" placeholder="集合場所" style="flex:1"></div>
- <p style="margin-top:12px"><button class="btn y" data-act="decide">これで決定</button></p></div>`;
+ <p style="margin-top:12px"><button class="btn y" data-act="decide">これで決定</button></p></div>`+neppa();
  // ダメ出し1: 行った記録は日程調整から外し、日記タブへ
  $('#plan2').innerHTML=`${recHtml(inC)}<h3 class="sub">候補サウナ</h3><div class="box">${cands.length?`<table class="vt"><tr><th>候補</th><th>${AV('y')}</th><th>${AV('m')}</th></tr>${cands.map(x=>`<tr class="${oracle(x)?'best':''}"><td>${oracle(x)?'◆ ':''}${esc(x.name)}<br><span style="font-size:12px;color:var(--vi);font-weight:700">${esc(x.area)}${x.water_min!=null?'・水風呂 '+x.water_min+'°':''}</span></td><td>${vbtn('s',x.id,'y')}</td><td>${vbtn('s',x.id,'m')}</td></tr>`).join('')}</table><p class="note">◆は2人とも「行きたい」を付けたサウナ。○を押すたびに ○→△→×→未回答。</p>`:'<p class="empty">まだ候補はない。上のおすすめか、下の「ほかの施設を足す」から入れる。</p>'}
- ${rest.length?`<details class="more"><summary>ほかの施設を足す（${rest.length}）</summary>${rest.map(x=>`<div class="ad"><span>${esc(x.name)}<small>${esc(x.area)}${x.water_min!=null?'・水風呂 '+x.water_min+'°':''}</small></span><button type="button" data-cadd="${esc(x.id)}">＋ 候補に</button></div>`).join('')}</details>`:''}</div>`;
+ ${rest.length?`<details class="more"><summary>ほかの施設を足す（${rest.length}）</summary>${rest.map(x=>`<div class="ad"><span>${esc(x.name)}<small>${esc(x.area)}${x.water_min!=null?'・水風呂 '+x.water_min+'°':''}</small></span><button type="button" data-cadd="${esc(x.id)}">＋ 候補に</button></div>`).join('')}</details>`:''}</div>${kList().filter(kBothOn).length?`<h3 class="sub">2人とも気になる（まだ店舗一覧にない）</h3><div class="box">${kList().filter(kBothOn).map(k=>`<div class="kb"><span>${esc(k.name)}<small>${esc([k.memo||host(k.url),k.up?'行く・確認待ち':''].filter(Boolean).join('・'))}</small></span><button type="button" data-fm="kini" data-go="fav">見る</button></div>`).join('')}<p class="note">行くと決めたら、施設データを公式で確認して店舗一覧に入れると日程調整で選べる。</p></div>`:''}`;
 }
 /* ---------- calendar ---------- */
 const pad=n=>String(n).padStart(2,'0'),ds=t=>`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;
@@ -957,6 +1115,7 @@ function importCode(t){
  (x.log||[]).forEach(l=>{const a=m.get(k(l));if(!a)m.set(k(l),l);else{a[o]=l[o]??a[o];if(!a.memo&&l.memo)a.memo=l.memo;mergeRev(a,l)}});
  st.log=[...m.values()];
  if((x.at||0)>(st.nextAt||0)&&x.next!==undefined){st.next=x.next;st.nextAt=x.nextAt||x.at}
+ mergeKini(x,o);
  save();all();toast(`${WHO[o]}の分を取り込んだ`);
 }
 /* ---------- events ---------- */
@@ -1028,7 +1187,7 @@ function roll(){ // 日付を過ぎた次回サ活は行った記録へ移す
  if(D.seedNext&&st.seedNext!==D.seedNext.id+D.seedNext.date){st.next={...D.seedNext};st.nextAt=Date.now();st.seedNext=D.seedNext.id+D.seedNext.date;save()}
  const N=st.next;if(N&&N.date&&N.id&&new Date(N.date+'T23:59')<today()){if(!st.log.some(l=>l.id===N.id&&l.date===N.date))st.log.push({id:N.id,date:N.date});st.next=null;st.nextAt=Date.now();save()}}
 function all(keep){if(!$('#mcr').onscroll)$('#mcr').onscroll=mscroll;roll();hero();news();mf();drawPins();area();favv();plan();cal();setv();if(!keep)nav()}
-function init0(){st={me:'y',want:{y:[],m:[]},votes:{y:{d:{},s:{}},m:{d:{},s:{}}},fav:{y:[],m:[]},pref:{y:null,m:null},cand:[],dates:[],next:null,nextAt:0,log:D.seedLog.map(l=>({...l})),at:0}}
+function init0(){st={me:'y',want:{y:[],m:[]},votes:{y:{d:{},s:{}},m:{d:{},s:{}}},fav:{y:[],m:[]},pref:{y:null,m:null},cand:[],dates:[],next:null,nextAt:0,log:D.seedLog.map(l=>({...l})),aim:{y:[],m:[]},kini:[],kiniDel:[],at:0}}
 /* ---------- 施設リンク共有（?sauna=<id> で直接その施設カードへ） ---------- */
 const SHARE_ID=new URLSearchParams(location.search).get('sauna');
 if(SHARE_ID&&location.hash!=='#area')history.replaceState(null,'',location.pathname+location.search+'#area');
@@ -1039,7 +1198,7 @@ async function shareSauna(id){const s=by(id);if(!s)return;const url=saunaUrl(id)
  if(navigator.share){try{await navigator.share({title:`${s.name}｜ゲッターザウナ`,url});return}catch(e){if(e&&e.name==='AbortError')return}}
  copyUrl(url)}
 function jumpCard(id,bh){const el=document.getElementById('c-'+id);if(el){el.scrollIntoView({behavior:bh||'smooth',block:'start'});el.style.outline='3px solid var(--ye)';setTimeout(()=>el.style.outline='',1600)}}
-fetch('data/saunas.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;S=j.saunas;st=load();if(!st)init0();if(!st.fav)st.fav={y:[],m:[]};if(!st.pref)st.pref={y:null,m:null};if(!st.cand)st.cand=[];all();show();
+fetch('data/saunas.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;S=j.saunas;st=load();if(!st)init0();if(!st.fav)st.fav={y:[],m:[]};if(!st.pref)st.pref={y:null,m:null};if(!st.cand)st.cand=[];if(!st.aim)st.aim={y:[],m:[]};if(!st.kini)st.kini=[];if(!st.kiniDel)st.kiniDel=[];all();show();
  const shJump=()=>{if(SHARE_ID&&by(SHARE_ID)&&location.hash==='#area'){fReset();area();setTimeout(()=>jumpCard(SHARE_ID,'auto'),60)}};
  shJump();
  syncNow().then(()=>{all(true);shJump()});});
